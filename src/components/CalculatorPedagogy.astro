@@ -13,6 +13,7 @@ export interface RelatedTool {
   desc: string;
   href: string;
   badge: string;
+  cta?: string;
 }
 
 interface Props {
@@ -399,7 +400,7 @@ const labels = {
           <span class="text-[10px] font-mono text-brand-blue-neon uppercase tracking-wider block">{tool.badge}</span>
           <h3 class="text-sm font-semibold text-brand-text group-hover:text-brand-blue-neon transition-colors">{tool.title}</h3>
           <p class="text-xs text-brand-text-dim line-clamp-2 leading-relaxed">{tool.desc}</p>
-          <span class="text-[11px] font-mono text-brand-blue-neon pt-1 block font-semibold">{labels.openTool} &rarr;</span>
+          <span class="text-[11px] font-mono text-brand-blue-neon pt-1 block font-semibold">{tool.cta ?? labels.openTool} &rarr;</span>
         </a>
       ))}
     </div>

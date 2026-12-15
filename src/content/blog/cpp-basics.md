@@ -8,7 +8,7 @@ category: "Computer Science & Systems"
 readTime: "10 min read"
 calculatorUrl: "/compiler"
 calculatorLabel: "SciCalcX Interactive C/C++ Code Tutor"
-related: ["debug-cpp", "pointers-cpp", "calculator-cpp"]
+related: ["debug-cpp", "pointers-cpp", "sorting-cpp"]
 tags: ["C++", "Compilers", "GCC", "Clang", "Build Systems", "Systems Programming"]
 ---
 

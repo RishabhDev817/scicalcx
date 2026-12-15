@@ -8,7 +8,7 @@ category: "Statistics & Probability"
 readTime: "9 min read"
 calculatorUrl: "/statistics"
 calculatorLabel: "SciCalcX Descriptive Statistics Engine"
-related: ["time-complexity", "calculator-cpp", "python-biomechanics"]
+related: ["time-complexity", "derivative-rules", "python-biomechanics"]
 tags: ["Statistics", "Standard Deviation", "Variance", "Data Analysis", "Mathematics"]
 ---
 

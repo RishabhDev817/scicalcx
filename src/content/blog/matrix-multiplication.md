@@ -8,7 +8,7 @@ category: "Linear Algebra"
 readTime: "10 min read"
 calculatorUrl: "/matrix"
 calculatorLabel: "SciCalcX Scientific Matrix Engine"
-related: ["standard-deviation", "time-complexity", "calculator-cpp"]
+related: ["standard-deviation", "time-complexity", "quadratic-formula"]
 tags: ["Matrix", "Linear Algebra", "Matrix Multiplication", "Mathematics", "Vectors"]
 ---
 

@@ -43,6 +43,7 @@ export interface CalculatorPedagogyData {
     desc: string;
     href: string;
     badge: string;
+    cta?: string;
   }[];
 }
 

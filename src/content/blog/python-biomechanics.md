@@ -8,7 +8,7 @@ category: "Scientific Computing"
 readTime: "11 min read"
 calculatorUrl: "/calculus"
 calculatorLabel: "SciCalcX Calculus & Numerical Differentiation Engine"
-related: ["derivative-rules", "standard-deviation", "calculator-cpp"]
+related: ["derivative-rules", "standard-deviation", "matrix-multiplication"]
 tags: ["Biomechanics", "Kinematics", "Python", "Numerical Methods", "Calculus", "Physics"]
 ---
 
