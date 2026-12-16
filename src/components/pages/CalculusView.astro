@@ -1,0 +1,1390 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations } from '../../i18n/utils';
+import type { SupportedLanguage } from '../../i18n/ui';
+import { getFaqs } from '../../i18n/content/faq';
+import { getHandbook } from '../../i18n/content/handbooks';
+import FaqSection from '../FaqSection.astro';
+import HandbookSection from '../HandbookSection.astro';
+import CalculatorPedagogy from '../CalculatorPedagogy.astro';
+import { getCalculatorPedagogy } from '../../data/calculatorData';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const faqs = getFaqs('calculus', lang);
+const handbook = getHandbook('calculus', lang);
+const pedagogy = getCalculatorPedagogy('calculus', lang);
+
+const faqHeadingMap: Record<SupportedLanguage, string> = {
+  en: 'Frequently Asked Questions',
+  es: 'Preguntas Frecuentes',
+  ja: 'よくある質問（FAQ）',
+  fr: 'Foire Aux Questions',
+  de: 'Häufig gestellte Fragen',
+  nl: 'Veelgestelde Vragen',
+  pt: 'Perguntas Frequentes',
+  ko: '자주 묻는 질문 (FAQ)',
+  it: 'Domande Frequenti',
+};
+---
+
+<Layout 
+  activeTab="calculus" 
+  lang={lang}
+  title={t('meta.calculus.title')}
+  description={t('meta.calculus.desc')}
+  keywords={t('meta.calculus.keywords')}
+>
+  <div class="w-full max-w-4xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
+        {t('calculus.eyebrow')}
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight text-brand-text">
+        {t('calculus.heading')}<span class="text-brand-blue">.</span>
+      </h1>
+      <p class="text-sm sm:text-base text-brand-text-muted max-w-prose">
+        {t('calculus.subheading')}
+      </p>
+    </div>
+
+    <!-- Interface Grid -->
+    <div class="space-y-6">
+      
+      <!-- Top Row: Differentiation & Indefinite Integration -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Card 1: Symbolic & Numerical Differentiation (Wolfram Style) -->
+        <div class="border border-brand-surface-math-border bg-brand-surface-math rounded-xl p-5 sm:p-6 space-y-4 shadow-xl backdrop-blur-sm relative hover:border-brand-border-hover transition-colors">
+          <div class="flex items-center justify-between border-b border-brand-border/40 pb-2.5">
+            <h2 class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-text flex items-center gap-2 font-mono">
+              <span class="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(255,108,0,0.6)]"></span>
+              Symbolic & Numerical Derivative (d/dx)
+            </h2>
+            <div class="flex border border-brand-border/60 rounded overflow-hidden text-xs font-mono">
+              <button id="btn-deriv-order-1" type="button" aria-label="First order derivative" class="px-2.5 py-1 bg-brand-orange text-brand-black font-bold cursor-pointer transition-colors">f'(x)</button>
+              <button id="btn-deriv-order-2" type="button" aria-label="Second order derivative" class="px-2.5 py-1 bg-brand-gray-light text-brand-text-muted hover:text-brand-text cursor-pointer border-l border-brand-border/60 transition-colors">f''(x)</button>
+            </div>
+          </div>
+
+          <div class="space-y-3 font-mono text-xs">
+            <!-- Quick Presets -->
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              <span class="text-brand-text-dim text-xs uppercase tracking-wider self-center mr-1">Examples:</span>
+              <button type="button" aria-label="Example: 4*x^3 - 5*x^2 + 2*x - 7" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="4*x^3 - 5*x^2 + 2*x - 7">4x³ - 5x² + 2x - 7</button>
+              <button type="button" aria-label="Example: 3x^2 + 2sin(x)" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="3x^2 + 2sin(x)">3x² + 2sin(x)</button>
+              <button type="button" aria-label="Example: 2e^x + ln(x)" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="2e^x + ln(x)">2eˣ + ln(x)</button>
+              <button type="button" aria-label="Example: x^-2 + 1/x" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="x^-2 + 1/x">x⁻² + 1/x</button>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="diff-expr" class="text-brand-text-dim uppercase text-xs">Function Expression f(x)</label>
+              <input 
+                type="text" 
+                id="diff-expr" 
+                placeholder="e.g. 4*x^3 - 5*x^2 + 2*x - 7" 
+                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/30"
+                value="4*x^3 - 5*x^2 + 2*x - 7"
+              />
+              <p class="text-xs text-brand-text-dim">{t('calculus.supportNote')}</p>
+            </div>
+
+            <!-- Optional Point Evaluation -->
+            <div class="flex flex-col gap-1.5">
+              <label for="diff-eval-x" class="text-brand-text-dim uppercase text-xs">Evaluate Slope at Point x₀ (Optional)</label>
+              <input 
+                type="number" 
+                id="diff-eval-x" 
+                placeholder="e.g. 2" 
+                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange"
+                value="2"
+                step="any"
+              />
+            </div>
+
+            <button 
+              id="btn-differentiate"
+              type="button"
+              aria-label="Differentiate function"
+              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black light:text-white font-medium hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
+            >
+              Differentiate Function
+            </button>
+            
+            <!-- Result Banner -->
+            <div class="mt-3 pt-3 border-t border-brand-border/40 flex flex-col gap-1.5 bg-brand-black/60 p-3 rounded-lg border border-brand-border/60">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-brand-text-dim uppercase tracking-wider font-bold">Derivative Result</span>
+                <span id="diff-eval-badge" class="text-xs text-brand-blue-neon font-mono">Slope at x₀ = 2: 30</span>
+              </div>
+              <div id="diff-result-katex" class="text-sm sm:text-base font-bold font-mono text-brand-formula break-all py-1 overflow-x-auto math-step-formula">
+                <!-- KaTeX rendered formula -->
+              </div>
+            </div>
+
+            <!-- Wolfram Step-by-Step Derivation Container -->
+            <div id="diff-steps-container" class="space-y-2 pt-2 border-t border-brand-border/40">
+              <!-- Dynamically populated by differentiation engine -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Indefinite Integration (Symbolic Antiderivative) -->
+        <div class="border border-brand-surface-math-border bg-brand-surface-math rounded-xl p-5 sm:p-6 space-y-4 shadow-xl backdrop-blur-sm relative hover:border-brand-border-hover transition-colors">
+          <div class="flex items-center justify-between border-b border-brand-border/40 pb-2.5">
+            <h2 class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-text flex items-center gap-2 font-mono">
+              <span class="w-2 h-2 rounded-full bg-brand-blue shadow-[0_0_8px_rgba(91,156,246,0.6)]"></span>
+              Indefinite Integration (Symbolic Anti-Derivative)
+            </h2>
+          </div>
+
+          <div class="space-y-3 font-mono text-xs">
+            <!-- Quick Presets -->
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              <span class="text-brand-text-dim text-xs uppercase tracking-wider self-center mr-1">Examples:</span>
+              <button type="button" aria-label="Example: 3*x^2 + 2*x - 1" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="3*x^2 + 2*x - 1">3x² + 2x - 1</button>
+              <button type="button" aria-label="Example: 2cos(x) + 1/x" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="2cos(x) + 1/x">2cos(x) + 1/x</button>
+              <button type="button" aria-label="Example: e^x + sin(x)" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="e^x + sin(x)">eˣ + sin(x)</button>
+              <button type="button" aria-label="Example: x^3 - 4x" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="x^3 - 4x">x³ - 4x</button>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="indef-expr" class="text-brand-text-dim uppercase text-xs">Polynomial / Function f(x)</label>
+              <input 
+                type="text" 
+                id="indef-expr" 
+                placeholder="e.g. 3*x^2 + 2*x - 1" 
+                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/30"
+                value="3*x^2 + 2*x - 1"
+              />
+              <p class="text-xs text-brand-text-dim">{t('calculus.supportNote')}</p>
+            </div>
+
+            <button 
+              id="btn-integrate-indefinite"
+              type="button"
+              aria-label="Calculate indefinite antiderivative"
+              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black light:text-white font-medium hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
+            >
+              Find Anti-Derivative
+            </button>
+            
+            <!-- Result Banner -->
+            <div class="mt-3 pt-3 border-t border-brand-border/40 flex flex-col gap-1.5 bg-brand-black/60 p-3 rounded-lg border border-brand-border/60">
+              <span class="text-xs text-brand-text-dim uppercase tracking-wider font-bold">Anti-Derivative F(x)</span>
+              <div id="indefinite-result-katex" class="text-sm sm:text-base font-bold font-mono text-brand-formula break-all py-1 overflow-x-auto math-step-formula">
+                <!-- KaTeX rendered formula -->
+              </div>
+            </div>
+
+            <!-- Wolfram Step-by-Step Derivation Container -->
+            <div id="indef-steps-container" class="space-y-2 pt-2 border-t border-brand-border/40">
+              <!-- Dynamically populated by integration engine -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Definite Integration & Polynomial Solver -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Card 3: Definite Integration (Simpson's 1/3 Rule) -->
+        <div class="border border-brand-surface-math-border bg-brand-surface-math rounded-xl p-5 sm:p-6 space-y-4 shadow-xl backdrop-blur-sm relative hover:border-brand-border-hover transition-colors">
+          <h2 class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-text flex items-center gap-2 border-b border-brand-border/40 pb-2.5 font-mono">
+            <span class="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(255,108,0,0.6)]"></span>
+            Definite Integration (Simpson's 1/3 Rule)
+          </h2>
+          <div class="space-y-3 font-mono text-xs">
+            <div class="flex flex-col gap-1.5">
+              <label for="def-expr" class="text-brand-text-dim uppercase text-xs">Integrand f(x)</label>
+              <input 
+                type="text" 
+                id="def-expr" 
+                placeholder="e.g. x^2, sin(x), e^x" 
+                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/30"
+                value="x^2"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex flex-col gap-1.5">
+                <label for="def-limit-a" class="text-brand-text-dim uppercase text-xs">Lower Limit (a)</label>
+                <input 
+                  type="number" 
+                  id="def-limit-a" 
+                  class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text focus:outline-none focus:border-brand-orange"
+                  value="0"
+                  step="any"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="def-limit-b" class="text-brand-text-dim uppercase text-xs">Upper Limit (b)</label>
+                <input 
+                  type="number" 
+                  id="def-limit-b" 
+                  class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text focus:outline-none focus:border-brand-orange"
+                  value="3"
+                  step="any"
+                />
+              </div>
+            </div>
+            <button 
+              id="btn-integrate-definite"
+              type="button"
+              aria-label="Calculate bounded area"
+              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black light:text-white font-medium hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
+            >
+              Calculate Definite Area
+            </button>
+            
+            <div class="mt-3 pt-3 border-t border-brand-border/40 flex justify-between items-center bg-brand-black/60 p-3 rounded-lg border border-brand-border/60">
+              <span class="text-xs text-brand-text-dim uppercase tracking-wider font-bold">Bounded Area Result</span>
+              <div id="definite-result-katex" class="text-lg font-bold font-mono text-brand-orange">9</div>
+            </div>
+
+            <!-- Simpson Breakdown Card -->
+            <div id="definite-steps-container" class="space-y-2 pt-2 border-t border-brand-border/40">
+              <!-- Populated by definite integrator -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Polynomial & Algebraic Root Solver -->
+        <div class="border border-brand-surface-math-border bg-brand-surface-math rounded-xl p-5 sm:p-6 space-y-4 shadow-xl backdrop-blur-sm relative hover:border-brand-border-hover transition-colors">
+          <div class="flex items-center justify-between border-b border-brand-border/40 pb-2.5">
+            <h2 class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-text flex items-center gap-2 font-mono">
+              <span class="w-2 h-2 rounded-full bg-brand-blue shadow-[0_0_8px_rgba(91,156,246,0.6)]"></span>
+              Polynomial & Algebraic Root Solver
+            </h2>
+            <div class="flex border border-brand-border rounded overflow-hidden text-xs font-mono">
+              <button id="btn-deg-2" type="button" aria-label="Quadratic degree solver" class="px-2.5 py-1 bg-brand-gray-light text-brand-text font-medium cursor-pointer transition-colors">Quadratic (x²)</button>
+              <button id="btn-deg-3" type="button" aria-label="Cubic degree solver" class="px-2.5 py-1 text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50 cursor-pointer border-l border-brand-border transition-colors">Cubic (x³)</button>
+            </div>
+          </div>
+          
+          <div class="space-y-4 font-mono text-xs">
+            <div id="coeff-inputs" class="space-y-3">
+              <!-- Dynamically populated fields -->
+            </div>
+
+            <button 
+              id="btn-solve-roots"
+              type="button"
+              aria-label="Solve equation roots"
+              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black light:text-white font-medium hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
+            >
+              Solve Equation Roots
+            </button>
+
+            <!-- Calculated Roots Output Panel -->
+            <div class="border border-brand-border bg-brand-black/60 rounded-lg p-3.5 space-y-3">
+              <div class="text-xs text-brand-text-dim uppercase tracking-wider border-b border-brand-border/40 pb-1">
+                Equation Form
+              </div>
+              <div id="equation-display" class="text-sm font-bold text-brand-text tracking-wide overflow-x-auto py-0.5 math-step-formula">
+                <!-- Equation representation -->
+              </div>
+
+              <!-- Discriminant Breakdown Step -->
+              <div id="discriminant-step" class="border border-brand-surface-math-border/80 bg-brand-surface-math/60 rounded p-2.5 space-y-1 text-[11px]">
+                <!-- Populated with discriminant formula -->
+              </div>
+
+              <div class="text-xs text-brand-text-dim uppercase tracking-wider pt-1 border-b border-brand-border/40 pb-1">
+                Calculated Roots
+              </div>
+              <div id="roots-output" class="space-y-2">
+                <!-- Solved Roots values (NO green!) -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Localized Technical Handbook -->
+    <section class="text-sm sm:text-base text-brand-text-muted leading-relaxed space-y-2 max-w-prose border-t border-brand-border/30 pt-4">
+      <p>
+        {t('calculus.intro.p1')}
+      </p>
+      <p>
+        {t('calculus.intro.p2')}
+      </p>
+    </section>
+
+    <HandbookSection handbook={handbook} lang={lang} />
+
+    <!-- Comprehensive Educational Pedagogy & Architecture -->
+    <CalculatorPedagogy {...pedagogy} lang={lang} />
+
+    <!-- FAQ Accordion Section & JSON-LD -->
+    <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+  </div>
+
+  <style>
+    :global(.math-step-formula .katex) {
+      font-size: 1.1em;
+      color: var(--color-brand-formula);
+    }
+    html.light :global(.math-step-formula .katex) {
+      color: #0056b3;
+    }
+  </style>
+
+  <script>
+    import katex from 'katex';
+    import 'katex/dist/katex.min.css';
+
+    function renderKaTeX(latex: string, el: HTMLElement, displayMode = false) {
+      try {
+        katex.render(latex, el, {
+          throwOnError: false,
+          displayMode: displayMode
+        });
+      } catch (err) {
+        el.textContent = latex;
+      }
+    }
+
+    // --- Parser Engine adapted for single variable x ---
+    function tokenize(str: string) {
+      const regex = /\d+(\.\d*)?(e[+-]?\d+)?|[a-zA-Z_]+|\+|\-|\*|\/|\^|\%|\(|\)|\!|\,/g;
+      return str.match(regex) || [];
+    }
+
+    function parse(tokens: string[]) {
+      const outputQueue: any[] = [];
+      const operatorStack: string[] = [];
+      const operators: Record<string, { precedence: number; associativity: 'Left' | 'Right' }> = {
+        '+': { precedence: 2, associativity: 'Left' },
+        '-': { precedence: 2, associativity: 'Left' },
+        '*': { precedence: 3, associativity: 'Left' },
+        '/': { precedence: 3, associativity: 'Left' },
+        '^': { precedence: 4, associativity: 'Right' },
+        'u-': { precedence: 5, associativity: 'Right' }
+      };
+      const functions = new Set(['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'log', 'ln', 'sqrt', 'exp']);
+
+      for (let i = 0; i < tokens.length; i++) {
+        const token = tokens[i];
+
+        if (token === '-' || token === '+') {
+          const prev = tokens[i - 1];
+          const isUnary = i === 0 || prev === '(' || prev === ',' || ['+', '-', '*', '/', '^'].includes(prev);
+          if (isUnary) {
+            if (token === '-') {
+              while (operatorStack.length > 0) {
+                const top = operatorStack[operatorStack.length - 1];
+                if (operators[top] && operators[top].precedence >= 5) {
+                  outputQueue.push(operatorStack.pop());
+                } else break;
+              }
+              operatorStack.push('u-');
+            }
+            continue;
+          }
+        }
+
+        if (!isNaN(parseFloat(token)) && isFinite(token as any)) {
+          outputQueue.push({ type: 'number', value: parseFloat(token) });
+        } else if (token === 'x' || token === 'X') {
+          outputQueue.push({ type: 'variable', name: 'x' });
+        } else if (token === 'pi' || token === 'π') {
+          outputQueue.push({ type: 'number', value: Math.PI });
+        } else if (token === 'e') {
+          outputQueue.push({ type: 'number', value: Math.E });
+        } else if (functions.has(token)) {
+          operatorStack.push(token);
+        } else if (operators[token]) {
+          const op = operators[token];
+          while (operatorStack.length > 0) {
+            const top = operatorStack[operatorStack.length - 1];
+            if (functions.has(top)) {
+              outputQueue.push(operatorStack.pop());
+            } else if (operators[top] && (operators[top].precedence > op.precedence || (operators[top].precedence === op.precedence && op.associativity === 'Left'))) {
+              outputQueue.push(operatorStack.pop());
+            } else break;
+          }
+          operatorStack.push(token);
+        } else if (token === '(') {
+          operatorStack.push(token);
+        } else if (token === ')') {
+          let found = false;
+          while (operatorStack.length > 0) {
+            const top = operatorStack.pop();
+            if (top === '(') { found = true; break; }
+            outputQueue.push(top);
+          }
+          if (!found) throw new Error('Parentheses mismatch');
+        } else if (token === ',') {
+          let found = false;
+          while (operatorStack.length > 0) {
+            const top = operatorStack[operatorStack.length - 1];
+            if (top === '(') { found = true; break; }
+            outputQueue.push(outputQueue.pop());
+          }
+        }
+      }
+
+      while (operatorStack.length > 0) {
+        const top = operatorStack.pop();
+        if (top === '(' || top === ')') throw new Error('Parentheses mismatch');
+        outputQueue.push(top);
+      }
+
+      return outputQueue;
+    }
+
+    function evaluateRPN(rpn: any[], xVal: number) {
+      const stack: number[] = [];
+
+      for (let i = 0; i < rpn.length; i++) {
+        const token = rpn[i];
+        if (typeof token === 'object' && token.type === 'number') {
+          stack.push(token.value);
+        } else if (typeof token === 'object' && token.type === 'variable' && token.name === 'x') {
+          stack.push(xVal);
+        } else if (token === 'u-') {
+          const v = stack.pop()!;
+          stack.push(-v);
+        } else if (typeof token === 'string') {
+          const functions: Record<string, (v: number) => number> = {
+            'sin': Math.sin, 'cos': Math.cos, 'tan': Math.tan,
+            'asin': Math.asin, 'acos': Math.acos, 'atan': Math.atan,
+            'log': Math.log10, 'ln': Math.log, 'sqrt': Math.sqrt, 'exp': Math.exp
+          };
+
+          if (functions[token]) {
+            const val = stack.pop()!;
+            stack.push(functions[token](val));
+          } else {
+            const b = stack.pop()!;
+            const a = stack.pop()!;
+            switch (token) {
+              case '+': stack.push(a + b); break;
+              case '-': stack.push(a - b); break;
+              case '*': stack.push(a * b); break;
+              case '/': stack.push(a / b); break;
+              case '^': stack.push(Math.pow(a, b)); break;
+            }
+          }
+        }
+      }
+      return stack[0];
+    }
+
+    function cleanResult(val: number) {
+      if (typeof val !== 'number' || isNaN(val) || !isFinite(val)) return val;
+      return Number(val.toPrecision(10));
+    }
+
+    // --- 1. Symbolic & Numerical Differentiation Engine (Wolfram Style) ---
+    let activeDerivOrder = 1;
+    const btnDerivOrder1 = document.getElementById('btn-deriv-order-1') as HTMLButtonElement;
+    const btnDerivOrder2 = document.getElementById('btn-deriv-order-2') as HTMLButtonElement;
+    const diffExprInput = document.getElementById('diff-expr') as HTMLInputElement;
+    const diffEvalInput = document.getElementById('diff-eval-x') as HTMLInputElement;
+    const diffResultKatex = document.getElementById('diff-result-katex')!;
+    const diffEvalBadge = document.getElementById('diff-eval-badge')!;
+    const diffStepsContainer = document.getElementById('diff-steps-container')!;
+
+    interface DerivTerm {
+      originalLatex: string;
+      derivedLatex: string;
+      ruleName: string;
+      ruleFormula: string;
+      stepExplanation: string;
+      isZero: boolean;
+      coeff: number;
+      power: number;
+      func?: string;
+    }
+
+    function differentiateSingleTerm(sign: string, body: string): DerivTerm {
+      const isNeg = sign === '-';
+      const cleanBody = body.trim();
+
+      if (cleanBody === 'sin(x)') {
+        const outCoeff = isNeg ? -1 : 1;
+        const outLatex = isNeg ? '-\\cos(x)' : '\\cos(x)';
+        return {
+          originalLatex: isNeg ? '-\\sin(x)' : '\\sin(x)',
+          derivedLatex: outLatex,
+          ruleName: 'Trigonometric Sine Rule',
+          ruleFormula: '\\frac{d}{dx}[\\sin(x)] = \\cos(x)',
+          stepExplanation: `\\frac{d}{dx}\\left(${isNeg ? '-' : ''}\\sin(x)\\right) = ${outLatex}`,
+          isZero: false, coeff: outCoeff, power: 0, func: 'cos(x)'
+        };
+      }
+      if (cleanBody === 'cos(x)') {
+        const outLatex = isNeg ? '\\sin(x)' : '-\\sin(x)';
+        return {
+          originalLatex: isNeg ? '-\\cos(x)' : '\\cos(x)',
+          derivedLatex: outLatex,
+          ruleName: 'Trigonometric Cosine Rule',
+          ruleFormula: '\\frac{d}{dx}[\\cos(x)] = -\\sin(x)',
+          stepExplanation: `\\frac{d}{dx}\\left(${isNeg ? '-' : ''}\\cos(x)\\right) = ${outLatex}`,
+          isZero: false, coeff: isNeg ? 1 : -1, power: 0, func: 'sin(x)'
+        };
+      }
+      if (cleanBody === 'tan(x)') {
+        const outLatex = isNeg ? '-\\sec^2(x)' : '\\sec^2(x)';
+        return {
+          originalLatex: isNeg ? '-\\tan(x)' : '\\tan(x)',
+          derivedLatex: outLatex,
+          ruleName: 'Trigonometric Tangent Rule',
+          ruleFormula: '\\frac{d}{dx}[\\tan(x)] = \\sec^2(x)',
+          stepExplanation: `\\frac{d}{dx}\\left(${isNeg ? '-' : ''}\\tan(x)\\right) = ${outLatex}`,
+          isZero: false, coeff: isNeg ? -1 : 1, power: 0, func: 'sec^2(x)'
+        };
+      }
+      if (cleanBody === 'e^x' || cleanBody === 'exp(x)') {
+        const outLatex = isNeg ? '-e^x' : 'e^x';
+        return {
+          originalLatex: isNeg ? '-e^x' : 'e^x',
+          derivedLatex: outLatex,
+          ruleName: 'Natural Exponential Rule',
+          ruleFormula: '\\frac{d}{dx}[e^x] = e^x',
+          stepExplanation: `\\frac{d}{dx}\\left(${isNeg ? '-' : ''}e^x\\right) = ${outLatex}`,
+          isZero: false, coeff: isNeg ? -1 : 1, power: 0, func: 'e^x'
+        };
+      }
+      if (cleanBody === 'ln(x)' || cleanBody === 'log(x)') {
+        const outLatex = isNeg ? '-\\frac{1}{x}' : '\\frac{1}{x}';
+        return {
+          originalLatex: isNeg ? '-\\ln(x)' : '\\ln(x)',
+          derivedLatex: outLatex,
+          ruleName: 'Natural Logarithm Rule',
+          ruleFormula: '\\frac{d}{dx}[\\ln(x)] = \\frac{1}{x}',
+          stepExplanation: `\\frac{d}{dx}\\left(${isNeg ? '-' : ''}\\ln(x)\\right) = ${outLatex}`,
+          isZero: false, coeff: isNeg ? -1 : 1, power: -1
+        };
+      }
+      if (cleanBody === '1/x') {
+        const outLatex = isNeg ? '\\frac{1}{x^2}' : '-\\frac{1}{x^2}';
+        return {
+          originalLatex: isNeg ? '-\\frac{1}{x}' : '\\frac{1}{x}',
+          derivedLatex: outLatex,
+          ruleName: 'Reciprocal Power Rule',
+          ruleFormula: '\\frac{d}{dx}[x^{-1}] = -x^{-2}',
+          stepExplanation: `\\frac{d}{dx}\\left(${isNeg ? '-' : ''}x^{-1}\\right) = ${outLatex}`,
+          isZero: false, coeff: isNeg ? 1 : -1, power: -2
+        };
+      }
+
+      // Polynomial terms c*x^p
+      let coeff = 1;
+      let power = 0;
+      let hasX = false;
+
+      if (cleanBody.includes('x')) {
+        hasX = true;
+        const parts = cleanBody.split('x');
+        let coeffStr = parts[0].replace(/\*$/, '');
+        if (coeffStr === '') coeff = 1;
+        else if (coeffStr === '-') coeff = -1;
+        else coeff = parseFloat(coeffStr);
+
+        let expStr = parts[1];
+        if (expStr === '') power = 1;
+        else if (expStr.startsWith('^')) power = parseFloat(expStr.substring(1));
+        else power = 1;
+      } else {
+        coeff = parseFloat(cleanBody);
+        power = 0;
+      }
+
+      const signedCoeff = isNeg ? -coeff : coeff;
+
+      // Constant Rule
+      if (!hasX || isNaN(power)) {
+        return {
+          originalLatex: `${signedCoeff}`,
+          derivedLatex: '0',
+          ruleName: 'Constant Rule',
+          ruleFormula: '\\frac{d}{dx}[c] = 0',
+          stepExplanation: `\\frac{d}{dx}\\left(${signedCoeff}\\right) = 0`,
+          isZero: true, coeff: 0, power: 0
+        };
+      }
+
+      // Linear Power Rule
+      if (power === 1) {
+        return {
+          originalLatex: signedCoeff === 1 ? 'x' : (signedCoeff === -1 ? '-x' : `${signedCoeff}x`),
+          derivedLatex: `${signedCoeff}`,
+          ruleName: 'Linear Power Rule',
+          ruleFormula: '\\frac{d}{dx}[c \\cdot x] = c',
+          stepExplanation: `\\frac{d}{dx}\\left(${signedCoeff}x\\right) = ${signedCoeff} \\cdot (1) = ${signedCoeff}`,
+          isZero: signedCoeff === 0, coeff: signedCoeff, power: 0
+        };
+      }
+
+      // General Power Rule
+      const newCoeff = cleanResult(signedCoeff * power);
+      const newPower = power - 1;
+      let termLatex = '';
+      if (newPower === 1) {
+        termLatex = newCoeff === 1 ? 'x' : (newCoeff === -1 ? '-x' : `${newCoeff}x`);
+      } else {
+        termLatex = newCoeff === 1 ? `x^{${newPower}}` : (newCoeff === -1 ? `-x^{${newPower}}` : `${newCoeff}x^{${newPower}}`);
+      }
+
+      const origLatex = signedCoeff === 1 ? `x^{${power}}` : (signedCoeff === -1 ? `-x^{${power}}` : `${signedCoeff}x^{${power}}`);
+
+      return {
+        originalLatex: origLatex,
+        derivedLatex: termLatex,
+        ruleName: 'Power Rule',
+        ruleFormula: '\\frac{d}{dx}[c \\cdot x^n] = c \\cdot n \\cdot x^{n-1}',
+        stepExplanation: `\\frac{d}{dx}\\left(${origLatex}\\right) = (${signedCoeff})(${power})x^{${power}-1} = ${termLatex}`,
+        isZero: newCoeff === 0, coeff: newCoeff, power: newPower
+      };
+    }
+
+    function computeSymbolicDerivative(expr: string) {
+      const cleanExpr = expr.replace(/\s+/g, '');
+      const regex = /([+-]?)([^+-]+)/g;
+      const matches = [...cleanExpr.matchAll(regex)];
+      const terms: DerivTerm[] = [];
+
+      for (const m of matches) {
+        const sign = m[1] || '+';
+        const body = m[2];
+        if (!body) continue;
+        terms.push(differentiateSingleTerm(sign, body));
+      }
+
+      const nonZero = terms.filter(t => !t.isZero);
+      let combinedLatex = '';
+      let combinedText = '';
+
+      if (nonZero.length === 0) {
+        combinedLatex = '0';
+        combinedText = '0';
+      } else {
+        for (let i = 0; i < nonZero.length; i++) {
+          const t = nonZero[i];
+          const isNegative = t.coeff < 0;
+          const absCoeff = Math.abs(t.coeff);
+          const signPrefix = isNegative ? '-' : (i > 0 ? '+' : '');
+
+          let termBody = '';
+          if (t.func) {
+            termBody = t.func;
+          } else if (t.power === 0) {
+            termBody = `${absCoeff}`;
+          } else if (t.power === 1) {
+            termBody = absCoeff === 1 ? 'x' : `${absCoeff}x`;
+          } else {
+            termBody = absCoeff === 1 ? `x^{${t.power}}` : `${absCoeff}x^{${t.power}}`;
+          }
+
+          if (i === 0) {
+            combinedLatex += isNegative ? `-${termBody}` : termBody;
+          } else {
+            combinedLatex += ` ${signPrefix} ${termBody}`;
+          }
+        }
+        combinedText = combinedLatex.replace(/[{}]/g, '');
+      }
+
+      return { terms, combinedLatex, combinedText };
+    }
+
+    function differentiateFunction() {
+      const expr = diffExprInput.value.trim() || '4*x^3 - 5*x^2 + 2*x - 7';
+      const evalXStr = diffEvalInput.value.trim();
+
+      try {
+        const order1 = computeSymbolicDerivative(expr);
+        let finalLatex = '';
+        let stepHtml = '';
+
+        if (activeDerivOrder === 1) {
+          finalLatex = `f'(x) = ${order1.combinedLatex}`;
+
+          stepHtml += `
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
+              <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  Step 1: Differentiation Rules
+                </span>
+                <span class="text-xs text-brand-text-dim">Linearity & Power Rules</span>
+              </div>
+              <div class="text-[11px] text-brand-text-muted leading-relaxed">
+                Apply linearity principle: differentiate each component term individually and sum the rates of change.
+              </div>
+            </div>
+          `;
+
+          stepHtml += `
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
+              <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  Step 2: Term-by-Term Derivation
+                </span>
+                <span class="text-xs text-brand-text-dim">${order1.terms.length} terms analyzed</span>
+              </div>
+              <div class="space-y-1.5 text-xs font-mono">
+                ${order1.terms.map((t) => `
+                  <div class="flex items-center justify-between py-1 border-b border-brand-border/20 last:border-b-0">
+                    <span class="text-brand-text-dim text-xs">${t.ruleName}:</span>
+                    <span class="text-brand-blue-neon font-semibold text-right">${t.stepExplanation}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+
+          stepHtml += `
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
+              <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  Step 3: Combined Form
+                </span>
+              </div>
+              <div class="text-xs text-brand-text font-mono pt-1">
+                Combining all simplified components: <span class="text-brand-orange font-bold">f'(x) = ${order1.combinedLatex}</span>
+              </div>
+            </div>
+          `;
+
+        } else {
+          const order2 = computeSymbolicDerivative(order1.combinedText);
+          finalLatex = `f''(x) = ${order2.combinedLatex}`;
+
+          stepHtml += `
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
+              <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  Step 1: First Derivative f'(x)
+                </span>
+                <span class="text-xs text-brand-text-dim">Intermediate Order</span>
+              </div>
+              <div class="text-xs text-brand-text font-mono">
+                Differentiating $f(x)$ yields: <span class="text-brand-blue-neon font-bold">f'(x) = ${order1.combinedLatex}</span>
+              </div>
+            </div>
+
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
+              <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  Step 2: Second Derivative f''(x) = d/dx[f'(x)]
+                </span>
+                <span class="text-xs text-brand-text-dim">Order 2</span>
+              </div>
+              <div class="space-y-1.5 text-xs font-mono">
+                ${order2.terms.map(t => `
+                  <div class="flex items-center justify-between py-1 border-b border-brand-border/20 last:border-b-0">
+                    <span class="text-brand-text-dim text-xs">${t.ruleName}:</span>
+                    <span class="text-brand-orange font-semibold text-right">${t.stepExplanation}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
+              <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  Step 3: Curvature & Inflection Form
+                </span>
+              </div>
+              <div class="text-xs text-brand-text font-mono pt-1">
+                Final second derivative: <span class="text-brand-orange font-bold">f''(x) = ${order2.combinedLatex}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        renderKaTeX(finalLatex, diffResultKatex, true);
+        diffStepsContainer.innerHTML = stepHtml;
+
+        if (evalXStr !== '') {
+          const x0 = parseFloat(evalXStr);
+          if (!isNaN(x0)) {
+            try {
+              const tokens = tokenize(expr);
+              const rpn = parse(tokens);
+              const h = 1e-6;
+              const yPlus = evaluateRPN(rpn, x0 + h);
+              const yMinus = evaluateRPN(rpn, x0 - h);
+              const slope = (yPlus - yMinus) / (2 * h);
+              diffEvalBadge.textContent = `Slope at x₀ = ${x0}: ${cleanResult(slope)}`;
+            } catch(e) {
+              diffEvalBadge.textContent = '';
+            }
+          } else {
+            diffEvalBadge.textContent = '';
+          }
+        } else {
+          diffEvalBadge.textContent = '';
+        }
+
+      } catch (err) {
+        diffResultKatex.textContent = 'Formula Parsing Error';
+        diffStepsContainer.innerHTML = '<div class="text-red-400 text-xs">Could not differentiate expression. Check bracket balance and syntax.</div>';
+      }
+    }
+
+    // --- 2. Symbolic Indefinite Integration Engine (Wolfram Style) ---
+    function integrateIndefinite() {
+      const expr = (document.getElementById('indef-expr') as HTMLInputElement).value.trim() || '3*x^2 + 2*x - 1';
+      const outputKatex = document.getElementById('indefinite-result-katex')!;
+      const stepsContainer = document.getElementById('indef-steps-container')!;
+
+      try {
+        const cleanExpr = expr.replace(/\s+/g, '');
+        
+        if (cleanExpr === 'sin(x)') {
+          renderKaTeX('F(x) = -\\cos(x) + C', outputKatex, true);
+          stepsContainer.innerHTML = `
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Trigonometric Antiderivative</span>
+              <div class="text-xs text-brand-text font-mono pt-1">Standard integral: $\\int \\sin(x) dx = -\\cos(x) + C$</div>
+            </div>
+          `;
+          return;
+        }
+        if (cleanExpr === 'cos(x)') {
+          renderKaTeX('F(x) = \\sin(x) + C', outputKatex, true);
+          stepsContainer.innerHTML = `
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Trigonometric Antiderivative</span>
+              <div class="text-xs text-brand-text font-mono pt-1">Standard integral: $\\int \\cos(x) dx = \\sin(x) + C$</div>
+            </div>
+          `;
+          return;
+        }
+        if (cleanExpr === 'e^x' || cleanExpr === 'exp(x)') {
+          renderKaTeX('F(x) = e^x + C', outputKatex, true);
+          stepsContainer.innerHTML = `
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Exponential Antiderivative</span>
+              <div class="text-xs text-brand-text font-mono pt-1">Standard integral: $\\int e^x dx = e^x + C$</div>
+            </div>
+          `;
+          return;
+        }
+        if (cleanExpr === '1/x') {
+          renderKaTeX('F(x) = \\ln|x| + C', outputKatex, true);
+          stepsContainer.innerHTML = `
+            <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Reciprocal Antiderivative</span>
+              <div class="text-xs text-brand-text font-mono pt-1">Standard integral: $\\int x^{-1} dx = \\ln|x| + C$</div>
+            </div>
+          `;
+          return;
+        }
+
+        const termRegex = /([+-]?)([^+-]+)/g;
+        const matches = [...cleanExpr.matchAll(termRegex)];
+        let integratedTerms: Array<{ sign: string; coeff: number; power: number; stepLatex: string; ruleName: string }> = [];
+
+        for (const match of matches) {
+          const sign = match[1] || '+';
+          const term = match[2];
+          if (!term) continue;
+
+          let coeff = 1;
+          let power = 0;
+          let hasX = false;
+
+          if (term.includes('x')) {
+            hasX = true;
+            const parts = term.split('x');
+            let coeffStr = parts[0].replace(/\*$/, '');
+            if (coeffStr === '') coeff = 1;
+            else if (coeffStr === '-') coeff = -1;
+            else coeff = parseFloat(coeffStr);
+
+            let expStr = parts[1];
+            if (expStr === '') power = 1;
+            else if (expStr.startsWith('^')) power = parseFloat(expStr.substring(1));
+            else power = 1;
+          } else {
+            coeff = parseFloat(term);
+            power = 0;
+          }
+
+          if (isNaN(coeff) || isNaN(power)) {
+            outputKatex.textContent = 'Equation too complex';
+            return;
+          }
+
+          const signedCoeff = sign === '-' ? -coeff : coeff;
+
+          if (!hasX) {
+            const termLatex = signedCoeff === 1 ? 'x' : (signedCoeff === -1 ? '-x' : `${signedCoeff}x`);
+            integratedTerms.push({
+              sign, coeff: signedCoeff, power: 1,
+              ruleName: 'Constant Integration Rule',
+              stepLatex: `\\int (${signedCoeff}) \\, dx = ${termLatex}`
+            });
+          } else if (power === -1) {
+            const termLatex = signedCoeff === 1 ? '\\ln|x|' : (signedCoeff === -1 ? '-\\ln|x|' : `${signedCoeff}\\ln|x|`);
+            integratedTerms.push({
+              sign, coeff: signedCoeff, power: 0,
+              ruleName: 'Reciprocal / Logarithmic Rule',
+              stepLatex: `\\int \\left(${signedCoeff}x^{-1}\\right) \\, dx = ${termLatex}`
+            });
+          } else {
+            const newPower = power + 1;
+            const newCoeff = cleanResult(signedCoeff / newPower);
+            let termLatex = '';
+            if (newPower === 1) {
+              termLatex = newCoeff === 1 ? 'x' : (newCoeff === -1 ? '-x' : `${newCoeff}x`);
+            } else {
+              termLatex = newCoeff === 1 ? `x^{${newPower}}` : (newCoeff === -1 ? `-x^{${newPower}}` : `${newCoeff}x^{${newPower}}`);
+            }
+            integratedTerms.push({
+              sign, coeff: newCoeff, power: newPower,
+              ruleName: 'Reverse Power Rule',
+              stepLatex: `\\int \\left(${signedCoeff}x^{${power}}\\right) \\, dx = \\frac{${signedCoeff}}{${power}+1}x^{${power}+1} = ${termLatex}`
+            });
+          }
+        }
+
+        let resultLatex = '';
+        for (let i = 0; i < integratedTerms.length; i++) {
+          const t = integratedTerms[i];
+          const isNegative = t.coeff < 0;
+          const absCoeff = Math.abs(t.coeff);
+          const signPrefix = isNegative ? '-' : (i > 0 ? '+' : '');
+
+          let termBody = '';
+          if (t.power === 1) {
+            termBody = absCoeff === 1 ? 'x' : `${absCoeff}x`;
+          } else if (t.power > 1) {
+            termBody = absCoeff === 1 ? `x^{${t.power}}` : `${absCoeff}x^{${t.power}}`;
+          } else {
+            termBody = `${absCoeff}\\ln|x|`;
+          }
+
+          if (i === 0) {
+            resultLatex += isNegative ? `-${termBody}` : termBody;
+          } else {
+            resultLatex += ` ${signPrefix} ${termBody}`;
+          }
+        }
+
+        const finalLatex = `F(x) = ${resultLatex} + C`;
+        renderKaTeX(finalLatex, outputKatex, true);
+
+        let stepHtml = `
+          <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
+            <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                Step 1: Linearity Decomposition
+              </span>
+              <span class="text-xs text-brand-text-dim">Sum Rule</span>
+            </div>
+            <div class="text-[11px] text-brand-text-muted leading-relaxed">
+              Integrate each component term individually: $\\int [u \\pm v] dx = \\int u dx \\pm \\int v dx$.
+            </div>
+          </div>
+
+          <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
+            <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                Step 2: Reverse Power Integration
+              </span>
+              <span class="text-xs text-brand-text-dim">${integratedTerms.length} terms</span>
+            </div>
+            <div class="space-y-1.5 text-xs font-mono">
+              ${integratedTerms.map(t => `
+                <div class="flex items-center justify-between py-1 border-b border-brand-border/20 last:border-b-0">
+                  <span class="text-brand-text-dim text-xs">${t.ruleName}:</span>
+                  <span class="text-brand-blue-neon font-semibold text-right">${t.stepLatex}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                Step 3: Arbitrary Constant (+ C)
+              </span>
+            </div>
+            <div class="text-xs text-brand-text font-mono pt-1">
+              Add constant of integration: <span class="text-brand-orange font-bold">${finalLatex}</span>
+            </div>
+          </div>
+        `;
+
+        stepsContainer.innerHTML = stepHtml;
+
+      } catch (err) {
+        outputKatex.textContent = 'Parser Error';
+        stepsContainer.innerHTML = '<div class="text-red-400 text-xs">Error parsing polynomial. Use standard format: 3*x^2 + 2*x - 1</div>';
+      }
+    }
+
+    // --- 3. Definite Integration Engine (Simpson's 1/3 Rule) ---
+    function integrateDefinite() {
+      const exprInput = (document.getElementById('def-expr') as HTMLInputElement).value.trim() || 'x^2';
+      const limitA = parseFloat((document.getElementById('def-limit-a') as HTMLInputElement).value || '0');
+      const limitB = parseFloat((document.getElementById('def-limit-b') as HTMLInputElement).value || '3');
+      const outputKatex = document.getElementById('definite-result-katex')!;
+      const stepsContainer = document.getElementById('definite-steps-container')!;
+
+      try {
+        const tokens = tokenize(exprInput);
+        const rpn = parse(tokens);
+
+        const n = 1000;
+        const h = (limitB - limitA) / n;
+        const fA = evaluateRPN(rpn, limitA);
+        const fB = evaluateRPN(rpn, limitB);
+        let sum = fA + fB;
+
+        for (let i = 1; i < n; i++) {
+          const x = limitA + i * h;
+          const coeff = i % 2 === 0 ? 2 : 4;
+          sum += coeff * evaluateRPN(rpn, x);
+        }
+
+        const area = (h / 3) * sum;
+        const cleanArea = cleanResult(area);
+
+        renderKaTeX(`\\int_{${limitA}}^{${limitB}} (${exprInput}) \\, dx \\approx ${cleanArea}`, outputKatex, true);
+
+        stepsContainer.innerHTML = `
+          <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
+            <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                Step 1: Domain & Discretization
+              </span>
+              <span class="text-xs text-brand-text-dim">n = 1,000 subintervals</span>
+            </div>
+            <div class="text-[11px] text-brand-text-muted leading-relaxed">
+              Integration interval $[a, b] = [${limitA}, ${limitB}]$, step size $h = \\frac{b-a}{n} = \\frac{${limitB}-${limitA}}{1000} = ${cleanResult(h)}$.
+            </div>
+          </div>
+
+          <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                Step 2: Boundary Ordinates
+              </span>
+            </div>
+            <div class="text-xs text-brand-text font-mono flex items-center justify-between py-0.5">
+              <span>f(a) = f(${limitA}) = ${cleanResult(fA)}</span>
+              <span>f(b) = f(${limitB}) = ${cleanResult(fB)}</span>
+            </div>
+          </div>
+
+          <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                Step 3: Simpson Parabolic Summation
+              </span>
+            </div>
+            <div class="text-xs text-brand-text font-mono pt-1">
+              Accumulated bounded area: <span class="text-brand-orange font-bold">${cleanArea}</span>
+            </div>
+          </div>
+        `;
+
+      } catch (err) {
+        outputKatex.textContent = 'Calculation Error';
+        stepsContainer.innerHTML = '<div class="text-red-400 text-xs">Error evaluating definite integral. Verify bounds and formula.</div>';
+      }
+    }
+
+    // --- 4. Polynomial & Algebraic Root Solver Engine ---
+    interface Complex {
+      re: number;
+      im: number;
+    }
+
+    let activeDegree = 2;
+    const btnDeg2 = document.getElementById('btn-deg-2') as HTMLButtonElement;
+    const btnDeg3 = document.getElementById('btn-deg-3') as HTMLButtonElement;
+    const coeffInputs = document.getElementById('coeff-inputs')!;
+    const equationDisplay = document.getElementById('equation-display')!;
+    const discriminantStep = document.getElementById('discriminant-step')!;
+    const rootsOutput = document.getElementById('roots-output')!;
+
+    function setupSolverUI(degree: number) {
+      activeDegree = degree;
+      coeffInputs.innerHTML = '';
+
+      if (degree === 2) {
+        btnDeg2.className = "px-2.5 py-1 bg-brand-orange text-brand-black font-bold cursor-pointer transition-colors";
+        btnDeg3.className = "px-2.5 py-1 bg-brand-gray-light text-brand-text-muted hover:text-brand-text cursor-pointer border-l border-brand-border transition-colors";
+        
+        coeffInputs.innerHTML = `
+          <div class="grid grid-cols-3 gap-2">
+            <div class="flex flex-col gap-1">
+              <label for="coeff-a" class="text-brand-text-dim text-xs">A (x²)</label>
+              <input type="number" id="coeff-a" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="1"/>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="coeff-b" class="text-brand-text-dim text-xs">B (x)</label>
+              <input type="number" id="coeff-b" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="-5"/>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="coeff-c" class="text-brand-text-dim text-xs">C (const)</label>
+              <input type="number" id="coeff-c" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="6"/>
+            </div>
+          </div>
+        `;
+        renderKaTeX('ax^2 + bx + c = 0', equationDisplay, false);
+      } else {
+        btnDeg3.className = "px-2.5 py-1 bg-brand-orange text-brand-black font-bold cursor-pointer transition-colors";
+        btnDeg2.className = "px-2.5 py-1 bg-brand-gray-light text-brand-text-muted hover:text-brand-text cursor-pointer border-r border-brand-border transition-colors";
+
+        coeffInputs.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="flex flex-col gap-1">
+              <label for="coeff-a" class="text-brand-text-dim text-xs">A (x³)</label>
+              <input type="number" id="coeff-a" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="1"/>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="coeff-b" class="text-brand-text-dim text-xs">B (x²)</label>
+              <input type="number" id="coeff-b" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="-6"/>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="coeff-a_c" class="text-brand-text-dim text-xs">C (x)</label>
+              <input type="number" id="coeff-a_c" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="11"/>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="coeff-d" class="text-brand-text-dim text-xs">D (const)</label>
+              <input type="number" id="coeff-d" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="-6"/>
+            </div>
+          </div>
+        `;
+        renderKaTeX('ax^3 + bx^2 + cx + d = 0', equationDisplay, false);
+      }
+      discriminantStep.innerHTML = '<div class="text-brand-text-dim text-[11px] italic">Awaiting coefficients evaluation...</div>';
+      rootsOutput.innerHTML = '<div class="text-brand-text-dim text-[11px] italic">Coefficients loaded. Solve roots to view values.</div>';
+    }
+
+    function formatComplex(c: Complex): string {
+      const re = cleanResult(c.re);
+      const im = cleanResult(c.im);
+      if (im === 0) return String(re);
+      const sign = im < 0 ? '-' : '+';
+      const absIm = Math.abs(im);
+      const imText = absIm === 1 ? 'i' : `${absIm}i`;
+      if (re === 0) return im < 0 ? `-${imText}` : imText;
+      return `${re} ${sign} ${imText}`;
+    }
+
+    function solveRoots() {
+      rootsOutput.innerHTML = '';
+      const a = parseFloat((document.getElementById('coeff-a') as HTMLInputElement).value || '0');
+      const b = parseFloat((document.getElementById('coeff-b') as HTMLInputElement).value || '0');
+
+      if (activeDegree === 2) {
+        const c = parseFloat((document.getElementById('coeff-c') as HTMLInputElement).value || '0');
+        if (a === 0) {
+          rootsOutput.innerHTML = '<div class="text-red-500 font-bold">Coefficient A cannot be 0 for quadratic solver.</div>';
+          return;
+        }
+        
+        const disc = b * b - 4 * a * c;
+        let roots: Complex[] = [];
+        let discBadge = '';
+
+        if (disc > 0) {
+          discBadge = `<span class="text-brand-blue-neon font-bold">Δ > 0 (Two Distinct Real Roots)</span>`;
+          roots = [
+            { re: (-b + Math.sqrt(disc)) / (2 * a), im: 0 },
+            { re: (-b - Math.sqrt(disc)) / (2 * a), im: 0 }
+          ];
+        } else if (disc === 0) {
+          discBadge = `<span class="text-amber-400 font-bold">Δ = 0 (One Repeated Real Root)</span>`;
+          roots = [
+            { re: -b / (2 * a), im: 0 },
+            { re: -b / (2 * a), im: 0 }
+          ];
+        } else {
+          discBadge = `<span class="text-brand-orange font-bold">Δ < 0 (Complex Conjugate Pair)</span>`;
+          const re = -b / (2 * a);
+          const im = Math.sqrt(-disc) / (2 * a);
+          roots = [
+            { re: re, im: im },
+            { re: re, im: -im }
+          ];
+        }
+
+        renderKaTeX(`${a}x^2 ${b >= 0 ? '+' : ''}${b}x ${c >= 0 ? '+' : ''}${c} = 0`, equationDisplay, false);
+
+        discriminantStep.innerHTML = `
+          <div class="flex items-center justify-between border-b border-brand-border/20 pb-1">
+            <span class="text-brand-text-dim text-xs font-mono">DISCRIMINANT (Δ = b² - 4ac):</span>
+            <span class="font-mono font-bold text-brand-text">${cleanResult(disc)}</span>
+          </div>
+          <div class="text-xs font-mono pt-0.5 flex items-center justify-between">
+            <span class="text-brand-text-dim">Root Nature:</span>
+            ${discBadge}
+          </div>
+        `;
+
+        rootsOutput.innerHTML = roots.map((r, idx) => `
+          <div class="flex items-center justify-between py-1 border-b border-brand-border/20 last:border-b-0">
+            <span class="text-brand-text-dim text-[11px]">Root x${idx + 1}</span>
+            <span class="font-bold text-brand-orange text-sm font-mono">${formatComplex(r)}</span>
+          </div>
+        `).join('');
+
+      } else {
+        const c = parseFloat((document.getElementById('coeff-a_c') as HTMLInputElement).value || '0');
+        const d = parseFloat((document.getElementById('coeff-d') as HTMLInputElement).value || '0');
+
+        if (a === 0) {
+          rootsOutput.innerHTML = '<div class="text-red-500 font-bold">Coefficient A cannot be 0 for cubic solver.</div>';
+          return;
+        }
+
+        const A = b / a;
+        const B = c / a;
+        const C = d / a;
+
+        const p = B - (A * A) / 3;
+        const q = C - (A * B) / 3 + (2 * A * A * A) / 27;
+
+        const discriminant = (q * q) / 4 + (p * p * p) / 27;
+        const shift = -A / 3;
+        let roots: Complex[] = [];
+
+        if (discriminant > 0) {
+          const u = Math.cbrt(-q / 2 + Math.sqrt(discriminant));
+          const v = Math.cbrt(-q / 2 - Math.sqrt(discriminant));
+          roots = [
+            { re: u + v + shift, im: 0 },
+            { re: -0.5 * (u + v) + shift, im: (Math.sqrt(3) / 2) * (u - v) },
+            { re: -0.5 * (u + v) + shift, im: -(Math.sqrt(3) / 2) * (u - v) }
+          ];
+        } else if (discriminant === 0) {
+          if (p === 0) {
+            roots = [{ re: shift, im: 0 }, { re: shift, im: 0 }, { re: shift, im: 0 }];
+          } else {
+            const u = Math.cbrt(-q / 2);
+            roots = [
+              { re: 2 * u + shift, im: 0 },
+              { re: -u + shift, im: 0 },
+              { re: -u + shift, im: 0 }
+            ];
+          }
+        } else {
+          const r = Math.sqrt(-(p * p * p) / 27);
+          const phi = Math.acos(-q / (2 * r));
+          const factor = 2 * Math.sqrt(-p / 3);
+          roots = [
+            { re: factor * Math.cos(phi / 3) + shift, im: 0 },
+            { re: factor * Math.cos((phi + 2 * Math.PI) / 3) + shift, im: 0 },
+            { re: factor * Math.cos((phi + 4 * Math.PI) / 3) + shift, im: 0 }
+          ];
+        }
+
+        renderKaTeX(`${a}x^3 ${b >= 0 ? '+' : ''}${b}x^2 ${c >= 0 ? '+' : ''}${c}x ${d >= 0 ? '+' : ''}${d} = 0`, equationDisplay, false);
+
+        discriminantStep.innerHTML = `
+          <div class="flex items-center justify-between border-b border-brand-border/20 pb-1">
+            <span class="text-brand-text-dim text-xs font-mono">CARDANO DISCRIMINANT:</span>
+            <span class="font-mono font-bold text-brand-text">${cleanResult(discriminant)}</span>
+          </div>
+          <div class="text-xs font-mono pt-0.5 flex items-center justify-between">
+            <span class="text-brand-text-dim">Tschirnhaus Shift:</span>
+            <span class="text-brand-blue-neon font-mono">${cleanResult(shift)}</span>
+          </div>
+        `;
+
+        rootsOutput.innerHTML = roots.map((r, idx) => `
+          <div class="flex items-center justify-between py-1 border-b border-brand-border/20 last:border-b-0">
+            <span class="text-brand-text-dim text-[11px]">Root x${idx + 1}</span>
+            <span class="font-bold text-brand-orange text-sm font-mono">${formatComplex(r)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Event Listeners initialization
+    document.getElementById('btn-differentiate')?.addEventListener('click', differentiateFunction);
+    document.getElementById('btn-integrate-indefinite')?.addEventListener('click', integrateIndefinite);
+    document.getElementById('btn-integrate-definite')?.addEventListener('click', integrateDefinite);
+    document.getElementById('btn-solve-roots')?.addEventListener('click', solveRoots);
+
+    btnDerivOrder1?.addEventListener('click', () => {
+      activeDerivOrder = 1;
+      btnDerivOrder1.className = "px-2.5 py-1 bg-brand-orange text-brand-black font-bold cursor-pointer transition-colors";
+      btnDerivOrder2.className = "px-2.5 py-1 bg-brand-gray-light text-brand-text-muted hover:text-brand-text cursor-pointer border-l border-brand-border/60 transition-colors";
+      differentiateFunction();
+    });
+
+    btnDerivOrder2?.addEventListener('click', () => {
+      activeDerivOrder = 2;
+      btnDerivOrder2.className = "px-2.5 py-1 bg-brand-orange text-brand-black font-bold cursor-pointer transition-colors";
+      btnDerivOrder1.className = "px-2.5 py-1 bg-brand-gray-light text-brand-text-muted hover:text-brand-text cursor-pointer border-r border-brand-border/60 transition-colors";
+      differentiateFunction();
+    });
+
+    document.querySelectorAll('.preset-diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        diffExprInput.value = btn.getAttribute('data-expr') || '';
+        differentiateFunction();
+      });
+    });
+
+    document.querySelectorAll('.preset-integ-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        (document.getElementById('indef-expr') as HTMLInputElement).value = btn.getAttribute('data-expr') || '';
+        integrateIndefinite();
+      });
+    });
+
+    btnDeg2.addEventListener('click', () => setupSolverUI(2));
+    btnDeg3.addEventListener('click', () => setupSolverUI(3));
+
+    // Handle incoming history item triggers
+    window.addEventListener('load-expression', (e: any) => {
+      if (e.detail.mode === 'calculus' && e.detail.expression) {
+        if (diffExprInput) {
+          diffExprInput.value = e.detail.expression;
+          differentiateFunction();
+          diffExprInput.focus();
+        }
+      }
+    });
+
+    // Initial setups
+    setupSolverUI(2);
+
+    const calcParams = new URLSearchParams(window.location.search);
+    const paramDiff = calcParams.get('d');
+    const paramInteg = calcParams.get('i');
+    const safeExprPattern = /^[a-zA-Z0-9+\-*/^().,; ]+$/;
+    let hadCalcParam = false;
+
+    if (typeof paramDiff === 'string') {
+      hadCalcParam = true;
+      if (paramDiff.length > 0 && paramDiff.length <= 200 && safeExprPattern.test(paramDiff)) {
+        diffExprInput.value = paramDiff;
+      }
+    }
+    if (typeof paramInteg === 'string') {
+      hadCalcParam = true;
+      const indefInput = document.getElementById('indef-expr') as HTMLInputElement | null;
+      if (indefInput && paramInteg.length > 0 && paramInteg.length <= 200 && safeExprPattern.test(paramInteg)) {
+        indefInput.value = paramInteg;
+      }
+    }
+    if (hadCalcParam) {
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl || '/calculus/');
+    }
+
+    differentiateFunction();
+    integrateIndefinite();
+    integrateDefinite();
+    solveRoots();
+  </script>
+</Layout>

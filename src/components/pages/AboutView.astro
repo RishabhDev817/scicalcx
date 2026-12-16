@@ -1,0 +1,423 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations, useTranslatedPath } from '../../i18n/utils';
+import type { SupportedLanguage } from '../../i18n/ui';
+import { getInfoContent } from '../../i18n/content/infoPages';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const content = getInfoContent('about', lang);
+const aboutExtras: Record<SupportedLanguage, {
+  teamRishabhRole: string;
+  teamRishabhBio: string;
+  githubProfile: string;
+  teamRiyaRole: string;
+  teamRiyaBio: string;
+  curriculumLead: string;
+  ecosystemTitle: string;
+  cardScientificTag: string;
+  cardScientificTitle: string;
+  cardScientificDesc: string;
+  cardCalculusTag: string;
+  cardCalculusTitle: string;
+  cardCalculusDesc: string;
+  cardBitwiseTag: string;
+  cardBitwiseTitle: string;
+  cardBitwiseDesc: string;
+  cardCompilerTag: string;
+  cardCompilerTitle: string;
+  cardCompilerDesc: string;
+  staticFramework: string;
+  designTokens: string;
+  localEngines: string;
+}> = {
+  en: {
+    teamRishabhRole: "Lead Developer",
+    teamRishabhBio: "Computer science student specializing in systems programming, compiler toolchains, and numerical computing. Lead architect of SciCalcX's token tokenizer, IEEE-754 precision normalization module, and interactive bitboard simulator.",
+    githubProfile: "GitHub Profile →",
+    teamRiyaRole: "Algorithm Research & UX",
+    teamRiyaBio: "Developer focused on human-computer interaction, algorithm visualizers, and pedagogical content design. Curates our data structures curricula, descriptive statistics models, and educational tutorials.",
+    curriculumLead: "Curriculum Lead",
+    ecosystemTitle: "Core Computational Ecosystem",
+    cardScientificTag: "Client-Side Mathematics",
+    cardScientificTitle: "Advanced Calculator & Matrix Suite",
+    cardScientificDesc: "Perform precision scientific evaluations, multi-line parenthesized formula calculations, and complex matrix operations locally in your browser.",
+    cardCalculusTag: "Client-Side Analysis",
+    cardCalculusTitle: "Calculus & Dynamic Graphing",
+    cardCalculusDesc: "Evaluate integration limits, derivative approximations, and visualize coordinate overlays client-side via HTML5 Canvas.",
+    cardBitwiseTag: "Client-Side Bitwise Simulation",
+    cardBitwiseTitle: "Interactive Programmer Bitboard",
+    cardBitwiseDesc: "Toggle binary bits interactively on a 32-bit visual grid and run bitwise operators entirely in client JavaScript.",
+    cardCompilerTag: "Remote Cloud Sandbox",
+    cardCompilerTitle: "Code Tutor & Compiler Workspace",
+    cardCompilerDesc: "Write and execute programs (Python 3, C, C++20) via isolated remote sandbox services (Judge0 CE / Wandbox) with automated diagnostics.",
+    staticFramework: "Static Framework",
+    designTokens: "Design Tokens",
+    localEngines: "Local Engines",
+  },
+  es: {
+    teamRishabhRole: "Desarrollador Principal",
+    teamRishabhBio: "Estudiante de ciencias de la computación especializado en programación de sistemas, cadenas de herramientas de compiladores y cálculo numérico. Arquitecto principal del tokenizador de SciCalcX, el módulo de normalización de precisión IEEE-754 y el simulador de bitboards.",
+    githubProfile: "Perfil de GitHub →",
+    teamRiyaRole: "Investigación de Algoritmos y UX",
+    teamRiyaBio: "Desarrolladora enfocada en interacción humano-computadora, visualizadores de algoritmos y diseño de contenido pedagógico. Supervisa los planes de estudio de estructuras de datos y modelos estadísticos.",
+    curriculumLead: "Líder Curricular",
+    ecosystemTitle: "Ecosistema Computacional Principal",
+    cardScientificTag: "Matemáticas en el Navegador",
+    cardScientificTitle: "Suite de Calculadora Científica y Matrices",
+    cardScientificDesc: "Realiza evaluaciones científicas de precisión, cálculos con fórmulas entre paréntesis y operaciones matriciales complejas localmente en tu navegador.",
+    cardCalculusTag: "Análisis en el Navegador",
+    cardCalculusTitle: "Cálculo y Gráficos Dinámicos",
+    cardCalculusDesc: "Evalúa límites de integración, aproximaciones de derivadas y visualiza curvas y funciones directamente mediante Canvas HTML5.",
+    cardBitwiseTag: "Simulación Bit a Bit",
+    cardBitwiseTitle: "Bitboard Interactivo de Programador",
+    cardBitwiseDesc: "Alterna bits binarios interactivamente en una cuadrícula de 32 bits y ejecuta operadores a nivel de bits en JavaScript.",
+    cardCompilerTag: "Sandbox Remoto en la Nube",
+    cardCompilerTitle: "Tutor de Código y Entorno de Compilación",
+    cardCompilerDesc: "Escribe y ejecuta programas (Python 3, C, C++20) mediante sandboxes remotos aislados (Judge0 CE / Wandbox) con diagnósticos automáticos.",
+    staticFramework: "Framework Estático",
+    designTokens: "Tokens de Diseño",
+    localEngines: "Motores Locales",
+  },
+  fr: {
+    teamRishabhRole: "Développeur Principal",
+    teamRishabhBio: "Étudiant en informatique spécialisé dans la programmation système, les chaînes de compilation et le calcul numérique. Concepteur principal du tokenizer de SciCalcX, du module de normalisation de précision IEEE-754 et du simulateur de bitboards.",
+    githubProfile: "Profil GitHub →",
+    teamRiyaRole: "Recherche Algorithmique & UX",
+    teamRiyaBio: "Développeuse spécialisée dans l'interaction homme-machine, les visualisateurs d'algorithmes et la pédagogie numérique. Supervise les modules d'apprentissage des structures de données et de statistiques.",
+    curriculumLead: "Responsable Pédagogique",
+    ecosystemTitle: "Écosystème Computationnel Fondamental",
+    cardScientificTag: "Mathématiques Côté Client",
+    cardScientificTitle: "Calculatrice Scientifique & Suite Matricielle",
+    cardScientificDesc: "Effectuez des calculs scientifiques de précision, des expressions parenthésées et des opérations matricielles directement dans votre navigateur.",
+    cardCalculusTag: "Analyse Côté Client",
+    cardCalculusTitle: "Calcul Infinitésimal & Tracé Dynamique",
+    cardCalculusDesc: "Évaluez des intégrales définies, des approximations dérivées et visualisez vos courbes sur Canvas HTML5 avec une réponse fluide et rapide.",
+    cardBitwiseTag: "Simulation Binaire Côté Client",
+    cardBitwiseTitle: "Bitboard Binaire pour Développeurs",
+    cardBitwiseDesc: "Basculez des bits binaires sur une grille interactive 32 bits et exécutez des opérateurs logiques directement en JavaScript.",
+    cardCompilerTag: "Bac à Sable Cloud Distant",
+    cardCompilerTitle: "Tuteur de Code & Espace Compilateur",
+    cardCompilerDesc: "Rédigez et exécutez vos programmes (Python 3, C, C++20) via des environnements sandbox sécurisés (Judge0 CE / Wandbox) avec diagnostics automatisés.",
+    staticFramework: "Framework Statique",
+    designTokens: "Jetons de Design",
+    localEngines: "Moteurs Locaux",
+  },
+  de: {
+    teamRishabhRole: "Chefentwickler",
+    teamRishabhBio: "Informatikstudent mit Schwerpunkt auf Systemprogrammierung, Compiler-Toolchains und numerischer Datenverarbeitung. Hauptarchitekt des Tokenizers, der IEEE-754-Präzisionsnormalisierung und des interaktiven Bitboard-Simulators von SciCalcX.",
+    githubProfile: "GitHub-Profil →",
+    teamRiyaRole: "Algorithmenforschung & UX",
+    teamRiyaBio: "Entwicklerin mit Fokus auf Mensch-Computer-Interaktion, Algorithmen-Visualisierung und didaktische Inhaltsgestaltung. Betreut unsere Lehrinhalte für Datenstrukturen und deskriptive Statistik.",
+    curriculumLead: "Didaktische Leitung",
+    ecosystemTitle: "Zentrales Rechenökosystem",
+    cardScientificTag: "Clientseitige Mathematik",
+    cardScientificTitle: "Wissenschaftliche Rechner- & Matrix-Suite",
+    cardScientificDesc: "Führen Sie hochpräzise wissenschaftliche Auswertungen, mehrzeilige Klammerrechnungen und komplexe Matrixoperationen lokal im Browser aus.",
+    cardCalculusTag: "Clientseitige Analysis",
+    cardCalculusTitle: "Analysis & Dynamisches Funktionsgraphen",
+    cardCalculusDesc: "Berechnen Sie Integralgrenzen, Ableitungsnäherungen und visualisieren Sie Funktionsgraphen direkt per HTML5-Canvas.",
+    cardBitwiseTag: "Clientseitige Bitanalyse",
+    cardBitwiseTitle: "Interaktives Programmierer-Bitboard",
+    cardBitwiseDesc: "Schalten Sie Binärbits interaktiv auf einem 32-Bit-Raster um und führen Sie bitweise Operatoren vollständig in JavaScript aus.",
+    cardCompilerTag: "Isolierte Remote-Cloud-Sandbox",
+    cardCompilerTitle: "Code-Tutor & Compiler-Arbeitsbereich",
+    cardCompilerDesc: "Schreiben und führen Sie Programme (Python 3, C, C++20) über isolierte Remote-Sandbox-Dienste (Judge0 CE / Wandbox) mit automatisierten Diagnosen aus.",
+    staticFramework: "Statisches Framework",
+    designTokens: "Design-Token",
+    localEngines: "Lokale Berechnungsmodule",
+  },
+  ja: {
+    teamRishabhRole: "リード開発者",
+    teamRishabhBio: "システムプログラミング、コンパイラツールチェーン、数値計算を専門とするコンピュータサイエンス専攻。SciCalcXのトークナイザー、IEEE-754精度正規化モジュール、および対話型ビットボードシミュレータの設計を担当。",
+    githubProfile: "GitHub プロフィール →",
+    teamRiyaRole: "アルゴリズム研究・UX",
+    teamRiyaBio: "ヒューマンコンピュータインタラクション、アルゴリズム可視化、教育コンテンツの設計に従事。データ構造カリキュラム、記述統計モデル、学習チュートリアルの監修を担当。",
+    curriculumLead: "カリキュラム統括",
+    ecosystemTitle: "主要な計算エコシステム",
+    cardScientificTag: "クライアントサイド数学エンジン",
+    cardScientificTitle: "高度な関数電卓 & 行列代数スイート",
+    cardScientificDesc: "高精度な科学計算、括弧付き複数行数式の評価、複雑な行列演算をブラウザ内でローカルに実行します。",
+    cardCalculusTag: "クライアントサイド解析学",
+    cardCalculusTitle: "微積分 & 動的関数プロッター",
+    cardCalculusDesc: "HTML5 Canvasを活用し、定積分、数値微分、座標系の可視化をブラウザ上で高速に実行します。",
+    cardBitwiseTag: "クライアントサイド・ビット演算シミュレーション",
+    cardBitwiseTitle: "対話型プログラマー・ビットボード",
+    cardBitwiseDesc: "32ビットのビジュアルグリッド上でバイナリビットを対話的に切り替え、ビット単位演算を完全にJavaScriptで実行します。",
+    cardCompilerTag: "安全なリモートクラウドサンドボックス",
+    cardCompilerTitle: "Code Tutor & オンラインコンパイラ",
+    cardCompilerDesc: "分離されたリモートサンドボックス（Judge0 CE / Wandbox）を介して、Python 3、C、C++20プログラムの作成・実行・自動エラー診断を行います。",
+    staticFramework: "静的フレームワーク",
+    designTokens: "デザイントークン",
+    localEngines: "ローカル計算エンジン",
+  },
+  nl: {
+    teamRishabhRole: "Hoofdontwikkelaar",
+    teamRishabhBio: "Student informatica gespecialiseerd in systeemprogrammering, compiler-toolchains en numerieke berekeningen. Hoofdarchitect van SciCalcX's rekenmachinetokenizer, IEEE-754 precisienormalisatiemodule en interactieve bitboard-simulator.",
+    githubProfile: "GitHub-profiel →",
+    teamRiyaRole: "Algoritme-onderzoek & UX",
+    teamRiyaBio: "Ontwikkelaar gericht op mens-computerinteractie, algoritme-visualisaties en didactisch contentontwerp. Beheert onze curricula voor datastructuren, beschrijvende statistiek en tutorials.",
+    curriculumLead: "Curriculumleider",
+    ecosystemTitle: "Kern Reken-ecosysteem",
+    cardScientificTag: "Client-Side Wiskunde",
+    cardScientificTitle: "Geavanceerde Wetenschappelijke Rekenmachine & Matrixsuite",
+    cardScientificDesc: "Voer wetenschappelijke precisie-evaluaties, formules met haakjes en complexe matrixbewerkingen lokaal uit in uw browser.",
+    cardCalculusTag: "Client-Side Analyse",
+    cardCalculusTitle: "Calculus & Dynamische Grafieken",
+    cardCalculusDesc: "Evalueer integraallimieten, afgeleide benaderingen en visualiseer functies rechtstreeks via HTML5 Canvas.",
+    cardBitwiseTag: "Client-Side Bitsimulatie",
+    cardBitwiseTitle: "Interactief Programmeurs-Bitboard",
+    cardBitwiseDesc: "Schakel binaire bits interactief om op een 32-bits visueel raster en voer bitsgewijze operatoren volledig uit in client-JavaScript.",
+    cardCompilerTag: "Geïsoleerde Remote Cloud Sandbox",
+    cardCompilerTitle: "Code Tutor & Compilertoepassing",
+    cardCompilerDesc: "Schrijf en voer programma's uit (Python 3, C, C++20) via geïsoleerde remote sandbox-diensten (Judge0 CE / Wandbox) met automatische diagnostiek.",
+    staticFramework: "Statisch Framework",
+    designTokens: "Ontwerptokens",
+    localEngines: "Lokale Berekeningsengines",
+  },
+  pt: {
+    teamRishabhRole: "Desenvolvedor Principal",
+    teamRishabhBio: "Estudante de ciência da computação especializado em programação de sistemas, toolchains de compiladores e computação numérica. Arquiteto principal do tokenizer do SciCalcX, módulo de normalização de precisão IEEE-754 e simulador de bitboards interativo.",
+    githubProfile: "Perfil no GitHub →",
+    teamRiyaRole: "Pesquisa de Algoritmos e UX",
+    teamRiyaBio: "Desenvolvedora focada em interação humano-computador, visualizadores de algoritmos e design instrucional. Coordena nossos currículos de estruturas de dados, modelos de estatística descritiva e tutoriais.",
+    curriculumLead: "Líder Curricular",
+    ecosystemTitle: "Ecossistema Computacional Principal",
+    cardScientificTag: "Matemática no Navegador",
+    cardScientificTitle: "Calculadora Científica Avançada e Suite Matricial",
+    cardScientificDesc: "Realize avaliações científicas de precisão, cálculos com parênteses e operações matriciais complexas localmente no seu navegador.",
+    cardCalculusTag: "Cálculo no Navegador",
+    cardCalculusTitle: "Cálculo Infinitesimal e Gráficos Dinâmicos",
+    cardCalculusDesc: "Avalie limites de integração, aproximações de derivadas e visualize curvas de coordenadas diretamente via HTML5 Canvas.",
+    cardBitwiseTag: "Simulação Binária no Navegador",
+    cardBitwiseTitle: "Bitboard Interativo de Programador",
+    cardBitwiseDesc: "Alterne bits binários interativamente em uma grade visual de 32 bits e execute operadores bit a bit em JavaScript.",
+    cardCompilerTag: "Sandbox Remoto Seguro em Nuvem",
+    cardCompilerTitle: "Tutor de Programação e Ambiente de Compilação",
+    cardCompilerDesc: "Escreva e execute programas (Python 3, C, C++20) por meio de serviços de sandbox remotos isolados (Judge0 CE / Wandbox) com diagnósticos automáticos.",
+    staticFramework: "Framework Estático",
+    designTokens: "Tokens de Design",
+    localEngines: "Motores Locais",
+  },
+  ko: {
+    teamRishabhRole: "수석 개발자",
+    teamRishabhBio: "시스템 프로그래밍, 컴파일러 툴체인 및 수치 계산을 전공하는 컴퓨터 공학도. SciCalcX의 토크나이저, IEEE-754 정밀도 정규화 모듈 및 대화형 비트보드 시뮬레이터의 설계를 주도했습니다.",
+    githubProfile: "GitHub 프로필 →",
+    teamRiyaRole: "알고리즘 연구 및 UX",
+    teamRiyaBio: "인간-컴퓨터 상호작용(HCI), 알고리즘 시각화 및 교육용 콘텐츠 설계를 담당하는 개발자. 자료구조 커리큘럼, 기술 통계 모델 및 튜토리얼을 큐레이션합니다.",
+    curriculumLead: "커리큘럼 총괄",
+    ecosystemTitle: "핵심 컴퓨팅 생태계",
+    cardScientificTag: "클라이언트 사이드 수학 엔진",
+    cardScientificTitle: "고급 공학용 계산기 & 행렬 대수 스위트",
+    cardScientificDesc: "정밀 과학 계산, 괄호가 포함된 복합 수식 평가 및 복잡한 행렬 연산을 브라우저에서 로컬로 수행합니다.",
+    cardCalculusTag: "클라이언트 사이드 해석학",
+    cardCalculusTitle: "미적분학 & 동적 함수 그래프 플로터",
+    cardCalculusDesc: "HTML5 Canvas를 활용하여 정적분, 수치 미분 근사치 및 함수 그래프를 브라우저에서 직접 시각화합니다.",
+    cardBitwiseTag: "클라이언트 사이드 비트 연산 시뮬레이션",
+    cardBitwiseTitle: "대화형 프로그래머 비트보드",
+    cardBitwiseDesc: "32비트 비주얼 그리드에서 2진수 비트를 직접 토글하며 클라이언트 JavaScript로 비트 단위 연산을 시뮬레이션합니다.",
+    cardCompilerTag: "안전한 원격 클라우드 샌드박스",
+    cardCompilerTitle: "Code Tutor & 온라인 컴파일러",
+    cardCompilerDesc: "격리된 원격 샌드박스(Judge0 CE / Wandbox)를 통해 Python 3, C, C++20 코드를 작성하고 실시간 실행 및 오류 분석을 제공합니다.",
+    staticFramework: "정적 프레임워크",
+    designTokens: "디자인 토큰",
+    localEngines: "로컬 연산 엔진",
+  },
+  it: {
+    teamRishabhRole: "Sviluppatore Principale",
+    teamRishabhBio: "Studente di informatica specializzato in programmazione di sistema, toolchain di compilatori e calcolo numerico. Architetto principale del tokenizer di SciCalcX, del modulo di normalizzazione di precisione IEEE-754 e del simulatore interattivo di bitboard.",
+    githubProfile: "Profilo GitHub →",
+    teamRiyaRole: "Ricerca Algoritmica e UX",
+    teamRiyaBio: "Sviluppatrice incentrata sull'interazione uomo-macchina, visualizzatori di algoritmi e design didattico. Cura i percorsi su strutture dati, statistica descrittiva ed esercitazioni.",
+    curriculumLead: "Responsabile Didattico",
+    ecosystemTitle: "Ecosistema Computazionale Principale",
+    cardScientificTag: "Matematica Lato Client",
+    cardScientificTitle: "Calcolatrice Scientifica Avanzata & Suite Matriciale",
+    cardScientificDesc: "Esegui valutazioni scientifiche ad alta precisione, formule con parentesi e operazioni con matrici complesse localmente nel browser.",
+    cardCalculusTag: "Analisi Lato Client",
+    cardCalculusTitle: "Analisi Matematica & Grafici Dinamici",
+    cardCalculusDesc: "Valuta limiti di integrazione, approssimazioni di derivate e visualizza curve di funzioni tramite HTML5 Canvas.",
+    cardBitwiseTag: "Simulazione Bit a Bit Lato Client",
+    cardBitwiseTitle: "Bitboard Interattivo per Programmatori",
+    cardBitwiseDesc: "Attiva o disattiva i bit binari su una griglia interattiva a 32 bit ed esegui operatori bit a bit direttamente in JavaScript.",
+    cardCompilerTag: "Sandbox Cloud Remoto Sicuro",
+    cardCompilerTitle: "Tutor di Programmazione & Compilatore",
+    cardCompilerDesc: "Scrivi ed esegui programmi (Python 3, C, C++20) tramite ambienti sandbox isolati (Judge0 CE / Wandbox) con diagnostica automatizzata.",
+    staticFramework: "Framework Statico",
+    designTokens: "Token di Design",
+    localEngines: "Motori Computazionali Locali",
+  },
+};
+
+const extra = aboutExtras[lang] || aboutExtras.en;
+---
+
+<Layout 
+  title={t('meta.about.title')} 
+  description={t('meta.about.desc')}
+  lang={lang}
+>
+  <div class="w-full max-w-3xl mx-auto space-y-8 font-sans">
+    <!-- Page Header -->
+    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
+        {content.badge}
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight text-brand-text">
+        {content.heading}<span class="text-brand-blue">.</span>
+      </h1>
+      <p class="text-xs text-brand-text-muted">
+        {content.subheading}
+      </p>
+    </div>
+
+    <!-- Core Mission Card -->
+    <div class="border border-brand-border bg-brand-gray-dark/40 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl backdrop-blur-sm">
+      <h2 class="text-base font-semibold uppercase tracking-wider text-brand-text font-mono flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon"></span> {content.missionBadge}
+      </h2>
+      <p class="text-sm text-brand-text-muted leading-relaxed">
+        {content.missionP1}
+      </p>
+      <p class="text-sm text-brand-text-muted leading-relaxed">
+        {content.missionP2}
+      </p>
+    </div>
+
+    <!-- Maintainers & Author Profiles (E-E-A-T) -->
+    <div class="space-y-4">
+      <h2 class="text-base font-semibold uppercase tracking-wider text-brand-text font-mono flex items-center gap-1.5 px-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> {content.teamTitle}
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-brand-text">Rishabh Raj Mahato</span>
+            <span class="text-xs font-mono text-brand-blue-neon uppercase">{extra.teamRishabhRole}</span>
+          </div>
+          <p class="text-xs text-brand-text-muted leading-relaxed">
+            {extra.teamRishabhBio}
+          </p>
+          <div class="pt-2 border-t border-brand-border/40 font-mono text-xs">
+            <a href="https://github.com/RishabhDev817" target="_blank" rel="noopener noreferrer" class="text-brand-blue-neon hover:underline">
+              {extra.githubProfile}
+            </a>
+          </div>
+        </div>
+
+        <div class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-brand-text">Riya</span>
+            <span class="text-xs font-mono text-emerald-400 uppercase">{extra.teamRiyaRole}</span>
+          </div>
+          <p class="text-xs text-brand-text-muted leading-relaxed">
+            {extra.teamRiyaBio}
+          </p>
+          <div class="pt-2 border-t border-brand-border/40 font-mono text-xs text-brand-text-dim">
+            {extra.curriculumLead}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Editorial & Numerical Calculation Standards -->
+    <div class="border border-brand-border bg-brand-gray-dark/40 rounded-xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-base font-semibold uppercase tracking-wider text-brand-text font-mono flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> {content.standardsTitle}
+      </h2>
+      <p class="text-xs text-brand-text-muted leading-relaxed">
+        {content.standardsIntro}
+      </p>
+      <ul class="list-disc pl-5 space-y-2 text-xs text-brand-text-muted">
+        {content.standards.map((s) => (
+          <li>
+            <strong class="text-brand-text">{s.label}:</strong> {s.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Feature Ecosystem Grid -->
+    <div class="space-y-4">
+      <h2 class="text-base font-semibold uppercase tracking-wider text-brand-text font-mono flex items-center gap-1.5 px-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span> {extra.ecosystemTitle}
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Scientific & Matrix -->
+        <a href={translatePath('/matrix')} class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3 hover-glow transition-all block">
+          <div class="text-brand-blue-neon font-mono text-xs uppercase">{extra.cardScientificTag}</div>
+          <h3 class="text-sm font-semibold text-brand-text">
+            {extra.cardScientificTitle}
+          </h3>
+          <p class="text-xs text-brand-text-muted leading-relaxed">
+            {extra.cardScientificDesc}
+          </p>
+        </a>
+
+        <!-- Calculus & Graphing -->
+        <a href={translatePath('/calculus')} class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3 hover-glow transition-all block">
+          <div class="text-brand-blue-neon font-mono text-xs uppercase">{extra.cardCalculusTag}</div>
+          <h3 class="text-sm font-semibold text-brand-text">
+            {extra.cardCalculusTitle}
+          </h3>
+          <p class="text-xs text-brand-text-muted leading-relaxed">
+            {extra.cardCalculusDesc}
+          </p>
+        </a>
+
+        <!-- Bitboard & Base-N -->
+        <a href={translatePath('/programming')} class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3 hover-glow transition-all block">
+          <div class="text-brand-blue-neon font-mono text-xs uppercase">{extra.cardBitwiseTag}</div>
+          <h3 class="text-sm font-semibold text-brand-text">
+            {extra.cardBitwiseTitle}
+          </h3>
+          <p class="text-xs text-brand-text-muted leading-relaxed">
+            {extra.cardBitwiseDesc}
+          </p>
+        </a>
+
+        <!-- Code Tutor & Compiler -->
+        <a href={translatePath('/compiler')} class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3 hover-glow transition-all block">
+          <div class="text-amber-400 font-mono text-xs uppercase">{extra.cardCompilerTag}</div>
+          <h3 class="text-sm font-semibold text-brand-text">
+            {extra.cardCompilerTitle}
+          </h3>
+          <p class="text-xs text-brand-text-muted leading-relaxed">
+            {extra.cardCompilerDesc}
+          </p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tech Stack Profile -->
+    <div class="border border-brand-border bg-brand-gray-dark/40 rounded-xl p-6 space-y-4">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-text font-mono flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span> {content.architectureTitle}
+      </h2>
+      <p class="text-xs text-brand-text-muted leading-relaxed">
+        {content.architectureDesc}
+      </p>
+      <div class="grid grid-cols-3 gap-3 pt-2 font-mono text-xs text-center">
+        <div class="border border-brand-border bg-brand-black p-2.5 rounded hover-glow transition-all">
+          <span class="text-brand-blue-neon block font-bold">Astro 6.x</span>
+          {extra.staticFramework}
+        </div>
+        <div class="border border-brand-border bg-brand-black p-2.5 rounded hover-glow transition-all">
+          <span class="text-brand-blue-neon block font-bold">Tailwind v4</span>
+          {extra.designTokens}
+        </div>
+        <div class="border border-brand-border bg-brand-black p-2.5 rounded hover-glow transition-all">
+          <span class="text-brand-blue-neon block font-bold">TypeScript</span>
+          {extra.localEngines}
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

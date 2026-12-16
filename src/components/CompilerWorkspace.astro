@@ -1,0 +1,3082 @@
+---
+// CompilerWorkspace.astro
+// Advanced Gamified Step-by-Step Learning Track, Compiler, and AI Tutor for SciCalcX
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const ui: Record<SupportedLanguage, {
+  headerBadge: string;
+  headerTitle: string;
+  headerSub: string;
+  btnLessons: string;
+  btnSandbox: string;
+  roadmapTitle: string;
+  roadmapSub: string;
+  streakDays: string;
+  lessonTarget: string;
+  criteria: string;
+  loadingLesson: string;
+  instructionsLoading: string;
+  sourceEditor: string;
+  savedDraft: string;
+  runHeader: string;
+  resetCode: string;
+  fullscreenTitle: string;
+  editorPlaceholder: string;
+  terminalOutput: string;
+  clear: string;
+  runCode: string;
+  exportAssignment: string;
+  sandboxNotice: string;
+  privacyNoticeTitle: string;
+  privacyNoticeP1: string;
+  privacyNoticeP2: string;
+  consoleOutput: string;
+  terminalHint: string;
+  logicTitle: string;
+  logicPlaceholder: string;
+  analogyTitle: string;
+  analogyPlaceholder: string;
+  debuggerTitle: string;
+  debuggerPlaceholder: string;
+  exportModalTitle: string;
+  studentNameLabel: string;
+  studentNamePlaceholder: string;
+  studentRollLabel: string;
+  studentRollPlaceholder: string;
+  localPrivacyTitle: string;
+  localPrivacyText: string;
+  cancel: string;
+  generateImage: string;
+}> = {
+  en: {
+    headerBadge: "Interactive Learning Playground",
+    headerTitle: "AI Coding Tutor & Compiler",
+    headerSub: "Select a lesson, write your solution in Python, C, or C++, and execute instantly using our sandbox executor.",
+    btnLessons: "Guided Lessons",
+    btnSandbox: "Practice Playground",
+    roadmapTitle: "Course Roadmap",
+    roadmapSub: "Click unlocked nodes",
+    streakDays: "0 Days 🔥",
+    lessonTarget: "Lesson Target",
+    criteria: "Criteria",
+    loadingLesson: "Loading Lesson...",
+    instructionsLoading: "Instructions loading...",
+    sourceEditor: "Source Editor",
+    savedDraft: "● Saved draft",
+    runHeader: "RUN",
+    resetCode: "Reset Code",
+    fullscreenTitle: "Toggle Fullscreen Editor",
+    editorPlaceholder: "Write your code solution here...",
+    terminalOutput: "Terminal Output",
+    clear: "Clear",
+    runCode: "RUN CODE",
+    exportAssignment: "Export Assignment",
+    sandboxNotice: "Execution via Judge0 CE & Wandbox Sandboxes",
+    privacyNoticeTitle: "Privacy Notice:",
+    privacyNoticeP1: "Code execution is performed through secure HTTPS connections to isolated external sandbox services (primary: Judge0 CE, fallback: Wandbox). Your program, language choice, and optional input (",
+    privacyNoticeP2: ") are transmitted securely only when you click Run Code. SciCalcX does not claim that Code Tutor execution occurs entirely inside your browser. Please do not submit passwords, API keys, private credentials, personal data, or confidential code.",
+    consoleOutput: "Console Output",
+    terminalHint: "// Click \"Run Code\" above to execute and check your solution.",
+    logicTitle: "Logic Breakdown",
+    logicPlaceholder: "Select a lesson to see syntax explanations.",
+    analogyTitle: "Real-Life Analogy",
+    analogyPlaceholder: "Select a lesson to see context analogies.",
+    debuggerTitle: "Smart Debugger",
+    debuggerPlaceholder: "No errors detected. Write code and run it!",
+    exportModalTitle: "Export Assignment Info",
+    studentNameLabel: "Student Name",
+    studentNamePlaceholder: "e.g., Rishabh Dev",
+    studentRollLabel: "Roll Number",
+    studentRollPlaceholder: "e.g., CS-2026-89",
+    localPrivacyTitle: "Local Privacy:",
+    localPrivacyText: "Student Name and Roll Number are processed locally in your browser memory to render your assignment snapshot image. For convenience, they are cached in your device's localStorage (scicalcx_student_name, scicalcx_student_roll) and are never sent to any server or external API.",
+    cancel: "Cancel",
+    generateImage: "Generate Image",
+  },
+  es: {
+    headerBadge: "Entorno de Aprendizaje Interactivo",
+    headerTitle: "Tutor de Programación IA y Compilador",
+    headerSub: "Selecciona una lección, escribe tu solución en Python, C o C++, y ejecútala al instante mediante nuestro ejecutor en sandbox.",
+    btnLessons: "Lecciones Guiadas",
+    btnSandbox: "Área de Práctica",
+    roadmapTitle: "Ruta del Curso",
+    roadmapSub: "Haz clic en nodos desbloqueados",
+    streakDays: "0 Días 🔥",
+    lessonTarget: "Objetivo de la Lección",
+    criteria: "Criterios",
+    loadingLesson: "Cargando lección...",
+    instructionsLoading: "Cargando instrucciones...",
+    sourceEditor: "Editor de Código",
+    savedDraft: "● Borrador guardado",
+    runHeader: "EJECUTAR",
+    resetCode: "Restablecer Código",
+    fullscreenTitle: "Alternar pantalla completa",
+    editorPlaceholder: "Escribe tu solución de código aquí...",
+    terminalOutput: "Salida de Terminal",
+    clear: "Limpiar",
+    runCode: "EJECUTAR CÓDIGO",
+    exportAssignment: "Exportar Tarea",
+    sandboxNotice: "Ejecución mediante sandboxes Judge0 CE y Wandbox",
+    privacyNoticeTitle: "Aviso de Privacidad:",
+    privacyNoticeP1: "La ejecución de código se realiza mediante conexiones HTTPS seguras a servicios externos de sandbox aislados (primario: Judge0 CE, respaldo: Wandbox). Tu programa, lenguaje y entrada opcional (",
+    privacyNoticeP2: ") solo se transmiten de forma segura al pulsar Ejecutar Código. SciCalcX no afirma que la ejecución del Tutor de Código ocurra dentro de tu navegador. No envíes contraseñas, claves API, credenciales privadas, datos personales ni código confidencial.",
+    consoleOutput: "Salida de Consola",
+    terminalHint: "// Haz clic en «Ejecutar Código» arriba para ejecutar y verificar tu solución.",
+    logicTitle: "Desglose Lógico",
+    logicPlaceholder: "Selecciona una lección para ver explicaciones de sintaxis.",
+    analogyTitle: "Analogía Práctica",
+    analogyPlaceholder: "Selecciona una lección para ver analogías de contexto.",
+    debuggerTitle: "Depurador Inteligente",
+    debuggerPlaceholder: "No se detectaron errores. ¡Escribe código y ejecútalo!",
+    exportModalTitle: "Exportar Información de Tarea",
+    studentNameLabel: "Nombre del Estudiante",
+    studentNamePlaceholder: "ej., Carlos Gómez",
+    studentRollLabel: "Matrícula / ID",
+    studentRollPlaceholder: "ej., CS-2026-89",
+    localPrivacyTitle: "Privacidad Local:",
+    localPrivacyText: "El nombre y la matrícula del estudiante se procesan localmente en la memoria de tu navegador para generar la imagen de tu tarea. Se almacenan en el localStorage de tu dispositivo (scicalcx_student_name, scicalcx_student_roll) y nunca se envían a ningún servidor o API externa.",
+    cancel: "Cancelar",
+    generateImage: "Generar Imagen",
+  },
+  fr: {
+    headerBadge: "Environnement d'Apprentissage Interactif",
+    headerTitle: "Tuteur de Code IA & Compilateur",
+    headerSub: "Sélectionnez une leçon, rédigez votre solution en Python, C ou C++, et exécutez-la instantanément via notre exécuteur sandbox.",
+    btnLessons: "Leçons Guidées",
+    btnSandbox: "Espace de Pratique",
+    roadmapTitle: "Plan de Formation",
+    roadmapSub: "Cliquez sur les nœuds débloqués",
+    streakDays: "0 Jours 🔥",
+    lessonTarget: "Objectif de la Leçon",
+    criteria: "Critères",
+    loadingLesson: "Chargement de la leçon...",
+    instructionsLoading: "Chargement des instructions...",
+    sourceEditor: "Éditeur de Code",
+    savedDraft: "● Brouillon enregistré",
+    runHeader: "EXÉCUTER",
+    resetCode: "Réinitialiser le Code",
+    fullscreenTitle: "Basculer plein écran",
+    editorPlaceholder: "Rédigez votre solution ici...",
+    terminalOutput: "Sortie Terminal",
+    clear: "Effacer",
+    runCode: "EXÉCUTER LE CODE",
+    exportAssignment: "Exporter le Devoir",
+    sandboxNotice: "Exécution via les bacs à sable Judge0 CE & Wandbox",
+    privacyNoticeTitle: "Avis de Confidentialité :",
+    privacyNoticeP1: "L'exécution du code s'effectue via des connexions HTTPS sécurisées vers des services de bac à sable externes isolés (principal : Judge0 CE, basculement : Wandbox). Votre programme, le langage et l'entrée optionnelle (",
+    privacyNoticeP2: ") ne sont transmis de manière sécurisée que lorsque vous cliquez sur Exécuter le Code. SciCalcX n'affirme aucunement que l'exécution du Tuteur de Code s'effectue dans votre navigateur. Veuillez ne pas soumettre de mots de passe, clés d'API, données personnelles ou codes confidentiels.",
+    consoleOutput: "Sortie Console",
+    terminalHint: "// Cliquez sur « Exécuter le Code » ci-dessus pour exécuter et tester votre solution.",
+    logicTitle: "Décomposition Logique",
+    logicPlaceholder: "Sélectionnez une leçon pour voir les explications de syntaxe.",
+    analogyTitle: "Analogie Concrète",
+    analogyPlaceholder: "Sélectionnez une leçon pour voir les analogies contextuelles.",
+    debuggerTitle: "Débogueur Intelligent",
+    debuggerPlaceholder: "Aucune erreur détectée. Écrivez du code et lancez-le !",
+    exportModalTitle: "Exporter les Détails du Devoir",
+    studentNameLabel: "Nom de l'Étudiant",
+    studentNamePlaceholder: "ex., Marie Dubois",
+    studentRollLabel: "Numéro d'Étudiant / ID",
+    studentRollPlaceholder: "ex., CS-2026-89",
+    localPrivacyTitle: "Confidentialité Locale :",
+    localPrivacyText: "Le nom et le matricule de l'étudiant sont traités localement dans la mémoire de votre navigateur pour générer l'image du devoir. Ils sont conservés dans le localStorage de votre appareil (scicalcx_student_name, scicalcx_student_roll) et ne sont jamais transmis à un serveur ou une API tierce.",
+    cancel: "Annuler",
+    generateImage: "Générer l'Image",
+  },
+  de: {
+    headerBadge: "Interaktive Lernumgebung",
+    headerTitle: "KI-Code-Tutor & Compiler",
+    headerSub: "Wählen Sie eine Lektion, schreiben Sie Ihre Lösung in Python, C oder C++ und führen Sie sie sofort in unserer Sandbox aus.",
+    btnLessons: "Geführte Lektionen",
+    btnSandbox: "Übungsbereich",
+    roadmapTitle: "Kurs-Roadmap",
+    roadmapSub: "Freigeschaltete Knoten anklicken",
+    streakDays: "0 Tage 🔥",
+    lessonTarget: "Lektionsziel",
+    criteria: "Kriterien",
+    loadingLesson: "Lektion wird geladen...",
+    instructionsLoading: "Anweisungen werden geladen...",
+    sourceEditor: "Quelltext-Editor",
+    savedDraft: "● Entwurf gespeichert",
+    runHeader: "AUSFÜHREN",
+    resetCode: "Code Zurücksetzen",
+    fullscreenTitle: "Vollbildmodus umschalten",
+    editorPlaceholder: "Schreiben Sie Ihren Code hier...",
+    terminalOutput: "Terminal-Ausgabe",
+    clear: "Löschen",
+    runCode: "CODE AUSFÜHREN",
+    exportAssignment: "Aufgabe Exportieren",
+    sandboxNotice: "Ausführung über Judge0 CE & Wandbox Sandboxes",
+    privacyNoticeTitle: "Datenschutzhinweis:",
+    privacyNoticeP1: "Die Codeausführung erfolgt über sichere HTTPS-Verbindungen zu isolierten externen Sandbox-Diensten (primär: Judge0 CE, Fallback: Wandbox). Ihr Programm, die Sprachauswahl und optionale Eingaben (",
+    privacyNoticeP2: ") werden nur dann sicher übertragen, wenn Sie auf Code Ausführen klicken. SciCalcX behauptet nicht, dass die Ausführung des Code-Tutors in Ihrem Browser stattfindet. Bitte übermitteln Sie keine Passwörter, API-Schlüssel, vertraulichen Anmeldedaten, personenbezogenen Daten oder geschützten Code.",
+    consoleOutput: "Konsolenausgabe",
+    terminalHint: "// Klicken Sie oben auf „Code Ausführen“, um Ihre Lösung zu testen.",
+    logicTitle: "Logik-Aufschlüsselung",
+    logicPlaceholder: "Wählen Sie eine Lektion, um Syntax-Erklärungen zu sehen.",
+    analogyTitle: "Praxisnahe Analogie",
+    analogyPlaceholder: "Wählen Sie eine Lektion, um Kontext-Analogien zu sehen.",
+    debuggerTitle: "Intelligenter Debugger",
+    debuggerPlaceholder: "Keine Fehler erkannt. Schreiben Sie Code und führen Sie ihn aus!",
+    exportModalTitle: "Aufgabeninformationen Exportieren",
+    studentNameLabel: "Name des Studierenden",
+    studentNamePlaceholder: "z.B. Max Mustermann",
+    studentRollLabel: "Matrikelnummer / Kennung",
+    studentRollPlaceholder: "z.B. CS-2026-89",
+    localPrivacyTitle: "Lokaler Datenschutz:",
+    localPrivacyText: "Name und Matrikelnummer des Studierenden werden lokal im Speicher Ihres Browsers verarbeitet, um das Bild der Aufgabe zu rendern. Zur Bequemlichkeit werden sie im localStorage Ihres Geräts (scicalcx_student_name, scicalcx_student_roll) gespeichert und niemals an Server oder externe APIs übermittelt.",
+    cancel: "Abbrechen",
+    generateImage: "Bild Generieren",
+  },
+  ja: {
+    headerBadge: "対話型プログラミング環境",
+    headerTitle: "AIコードチューター & コンパイラ",
+    headerSub: "レッスンを選択し、Python、C、またはC++でコードを作成して、安全なサンドボックスで即座に実行できます。",
+    btnLessons: "ガイド付きレッスン",
+    btnSandbox: "練習用サンドボックス",
+    roadmapTitle: "学習ロードマップ",
+    roadmapSub: "解放されたノードをクリック",
+    streakDays: "0日継続 🔥",
+    lessonTarget: "レッスンの目標",
+    criteria: "達成基準",
+    loadingLesson: "レッスン読み込み中...",
+    instructionsLoading: "指示を読み込んでいます...",
+    sourceEditor: "ソースコードエディタ",
+    savedDraft: "● 保存済み下書き",
+    runHeader: "実行",
+    resetCode: "コードをリセット",
+    fullscreenTitle: "全画面エディタ切り替え",
+    editorPlaceholder: "ここにプログラムコードを入力してください...",
+    terminalOutput: "ターミナル出力",
+    clear: "消去",
+    runCode: "コードを実行",
+    exportAssignment: "課題をエクスポート",
+    sandboxNotice: "Judge0 CE & Wandbox サンドボックスによる実行",
+    privacyNoticeTitle: "プライバシーに関する通知:",
+    privacyNoticeP1: "コード実行は隔離された外部サンドボックスサービス（プライマリ：Judge0 CE、フォールバック：Wandbox）への安全なHTTPS接続を介して行われます。プログラム、選択言語、および任意の標準入力（",
+    privacyNoticeP2: "）は、「コードを実行」をクリックした時のみ安全に送信されます。SciCalcXはコードチューターの実行がブラウザ内で行われるとは主張しません。パスワード、APIキー、個人データ、機密コードは送信しないでください。",
+    consoleOutput: "コンソール出力",
+    terminalHint: "// 上の「コードを実行」をクリックして実行結果を確認してください。",
+    logicTitle: "ロジック解説",
+    logicPlaceholder: "レッスンを選択すると構文の解説が表示されます。",
+    analogyTitle: "現実世界のアナロジー",
+    analogyPlaceholder: "レッスンを選択すると直感的なアナロジーが表示されます。",
+    debuggerTitle: "スマートデバッガー",
+    debuggerPlaceholder: "エラーは検出されていません。コードを書いて実行してみましょう！",
+    exportModalTitle: "課題提出情報の出力",
+    studentNameLabel: "氏名",
+    studentNamePlaceholder: "例: 山田 太郎",
+    studentRollLabel: "学籍番号 / ID",
+    studentRollPlaceholder: "例: CS-2026-89",
+    localPrivacyTitle: "ローカルプライバシー:",
+    localPrivacyText: "氏名と学籍番号は、課題スナップショット画像を生成するためにブラウザのメモリ内でのみローカルに処理されます。利便性のためお使いの端末のlocalStorageに保存されますが、外部サーバーやAPIに送信されることは一切ありません。",
+    cancel: "キャンセル",
+    generateImage: "画像を生成",
+  },
+  nl: {
+    headerBadge: "Interactieve Leeromgeving",
+    headerTitle: "AI Code Tutor & Compiler",
+    headerSub: "Kies een les, schrijf uw oplossing in Python, C of C++, en voer deze direct uit in onze sandbox.",
+    btnLessons: "Begeleide Lessen",
+    btnSandbox: "Oefenruimte",
+    roadmapTitle: "Cursusroutekaart",
+    roadmapSub: "Klik op ontgrendelde stappen",
+    streakDays: "0 Dagen 🔥",
+    lessonTarget: "Lesdoel",
+    criteria: "Criteria",
+    loadingLesson: "Les laden...",
+    instructionsLoading: "Instructies laden...",
+    sourceEditor: "Broncode-editor",
+    savedDraft: "● Opgeslagen concept",
+    runHeader: "UITVOEREN",
+    resetCode: "Code Herstellen",
+    fullscreenTitle: "Volledig scherm in-/uitschakelen",
+    editorPlaceholder: "Schrijf hier uw programmacode...",
+    terminalOutput: "Terminaluitvoer",
+    clear: "Wissen",
+    runCode: "CODE UITVOEREN",
+    exportAssignment: "Opdracht Exporteren",
+    sandboxNotice: "Uitvoering via Judge0 CE & Wandbox Sandboxes",
+    privacyNoticeTitle: "Privacykennisgeving:",
+    privacyNoticeP1: "Code-uitvoering vindt plaats via beveiligde HTTPS-verbindingen met geïsoleerde externe sandbox-diensten (primair: Judge0 CE, fallback: Wandbox). Uw programma, taalkeuze en optionele invoer (",
+    privacyNoticeP2: ") worden alleen veilig verzonden wanneer u op Code Uitvoeren klikt. SciCalcX beweert niet dat de uitvoering van Code Tutor in uw browser plaatsvindt. Voer geen wachtwoorden, API-sleutels, privégegevens of vertrouwelijke code in.",
+    consoleOutput: "Console-uitvoer",
+    terminalHint: "// Klik hierboven op 'Code Uitvoeren' om uw oplossing te testen.",
+    logicTitle: "Logische Uitleg",
+    logicPlaceholder: "Selecteer een les om syntaxistoelichtingen te zien.",
+    analogyTitle: "Praktijkanalogie",
+    analogyPlaceholder: "Selecteer een les om contextuele analogieën te bekijken.",
+    debuggerTitle: "Slimme Debugger",
+    debuggerPlaceholder: "Geen fouten gedetecteerd. Schrijf code en voer deze uit!",
+    exportModalTitle: "Opdrachtinformatie Exporteren",
+    studentNameLabel: "Naam Student",
+    studentNamePlaceholder: "bijv. Jan de Vries",
+    studentRollLabel: "Studentnummer / ID",
+    studentRollPlaceholder: "bijv. CS-2026-89",
+    localPrivacyTitle: "Lokale Privacy:",
+    localPrivacyText: "De naam en het studentnummer worden lokaal in het browsergeheugen verwerkt om het opdrachtoverzicht te genereren. Ze worden opgeslagen in de localStorage van uw apparaat en worden nooit verzonden naar servers of externe API's.",
+    cancel: "Annuleren",
+    generateImage: "Afbeelding Genereren",
+  },
+  pt: {
+    headerBadge: "Ambiente Interativo de Aprendizagem",
+    headerTitle: "Tutor de Programação IA & Compilador",
+    headerSub: "Selecione uma lição, escreva a sua solução em Python, C ou C++ e execute instantaneamente no nosso sandbox.",
+    btnLessons: "Lições Guiadas",
+    btnSandbox: "Área de Prática",
+    roadmapTitle: "Roteiro do Curso",
+    roadmapSub: "Clique nos nós desbloqueados",
+    streakDays: "0 Dias 🔥",
+    lessonTarget: "Objetivo da Lição",
+    criteria: "Critérios",
+    loadingLesson: "Carregando lição...",
+    instructionsLoading: "Carregando instruções...",
+    sourceEditor: "Editor de Código",
+    savedDraft: "● Rascunho salvo",
+    runHeader: "EXECUTAR",
+    resetCode: "Redefinir Código",
+    fullscreenTitle: "Alternar tela cheia",
+    editorPlaceholder: "Escreva a sua solução aqui...",
+    terminalOutput: "Saída do Terminal",
+    clear: "Limpar",
+    runCode: "EXECUTAR CÓDIGO",
+    exportAssignment: "Exportar Exercício",
+    sandboxNotice: "Execução via sandboxes Judge0 CE & Wandbox",
+    privacyNoticeTitle: "Aviso de Privacidade:",
+    privacyNoticeP1: "A execução de código é realizada através de conexões HTTPS seguras para serviços de sandbox externos isolados (primário: Judge0 CE, fallback: Wandbox). O seu programa, a linguagem e a entrada opcional (",
+    privacyNoticeP2: ") só são transmitidos com segurança quando você clica em Executar Código. A SciCalcX não afirma que a execução do Code Tutor ocorre dentro do seu navegador. Por favor, não envie senhas, chaves de API, dados pessoais ou códigos confidenciais.",
+    consoleOutput: "Saída do Console",
+    terminalHint: "// Clique em 'Executar Código' acima para compilar e testar a solução.",
+    logicTitle: "Estrutura Lógica",
+    logicPlaceholder: "Selecione uma lição para ver as explicações de sintaxe.",
+    analogyTitle: "Analogia Prática",
+    analogyPlaceholder: "Selecione uma lição para ver analogias contextuais.",
+    debuggerTitle: "Depurador Inteligente",
+    debuggerPlaceholder: "Nenhum erro detectado. Escreva o código e execute!",
+    exportModalTitle: "Exportar Dados do Exercício",
+    studentNameLabel: "Nome do Estudante",
+    studentNamePlaceholder: "ex.: João Silva",
+    studentRollLabel: "Número de Matrícula / ID",
+    studentRollPlaceholder: "ex.: CS-2026-89",
+    localPrivacyTitle: "Privacidade Local:",
+    localPrivacyText: "O nome e a matrícula do estudante são processados localmente na memória do seu navegador para gerar a imagem do exercício. Ficam salvos no localStorage do seu dispositivo e nunca são enviados a servidores ou APIs externas.",
+    cancel: "Cancelar",
+    generateImage: "Gerar Imagem",
+  },
+  ko: {
+    headerBadge: "대화형 프로그래밍 학습 환경",
+    headerTitle: "AI 코딩 튜터 & 컴파일러",
+    headerSub: "학습 레슨을 선택하고 Python, C, C++로 코드를 작성한 후 샌드박스에서 즉시 실행해 보세요.",
+    btnLessons: "가이드 레슨",
+    btnSandbox: "자유 연습 공간",
+    roadmapTitle: "코스 로드맵",
+    roadmapSub: "잠금 해제된 단계를 클릭하세요",
+    streakDays: "0일 연속 학습 🔥",
+    lessonTarget: "학습 목표",
+    criteria: "완료 기준",
+    loadingLesson: "레슨 불러오는 중...",
+    instructionsLoading: "지침을 불러오는 중...",
+    sourceEditor: "소스 코드 에디터",
+    savedDraft: "● 임시 저장됨",
+    runHeader: "실행",
+    resetCode: "코드 초기화",
+    fullscreenTitle: "전체 화면 에디터 전환",
+    editorPlaceholder: "여기에 알고리즘 코드를 작성하세요...",
+    terminalOutput: "터미널 출력",
+    clear: "지우기",
+    runCode: "코드 실행",
+    exportAssignment: "과제 제출물 내보내기",
+    sandboxNotice: "Judge0 CE 및 Wandbox 샌드박스를 통한 격리 실행",
+    privacyNoticeTitle: "개인정보 보호 안내:",
+    privacyNoticeP1: "코드 실행은 격리된 외부 샌드박스 서비스(기본: Judge0 CE, 대체: Wandbox)와의 안전한 HTTPS 연결을 통해 수행됩니다. 작성한 프로그램, 언어 선택 및 선택적 표준 입력값(",
+    privacyNoticeP2: ")은 '코드 실행'을 클릭할 때만 안전하게 전송됩니다. SciCalcX는 코드 튜터 실행이 브라우저 내부에서만 이루어진다고 주장하지 않습니다. 비밀번호, API 키, 개인 식별 정보 또는 기밀 코드를 제출하지 마세요.",
+    consoleOutput: "콘솔 출력",
+    terminalHint: "// 위의 '코드 실행' 버튼을 클릭하여 솔루션을 검증하세요.",
+    logicTitle: "로직 분석",
+    logicPlaceholder: "레슨을 선택하면 문법 및 알고리즘 설명이 표시됩니다.",
+    analogyTitle: "실생활 비유",
+    analogyPlaceholder: "레슨을 선택하면 개념에 대한 직관적인 비유를 확인할 수 있습니다.",
+    debuggerTitle: "스마트 디버거",
+    debuggerPlaceholder: "감지된 오류가 없습니다. 코드를 작성하고 실행해 보세요!",
+    exportModalTitle: "과제 제출 정보 내보내기",
+    studentNameLabel: "학생 성명",
+    studentNamePlaceholder: "예: 홍길동",
+    studentRollLabel: "학번 / 식별번호",
+    studentRollPlaceholder: "예: CS-2026-89",
+    localPrivacyTitle: "로컬 개인정보 보호:",
+    localPrivacyText: "학생 성명과 학번은 과제 확인 이미지를 렌더링하기 위해 브라우저 메모리 내에서 로컬로 처리됩니다. 편의를 위해 기기의 localStorage에 보관되며 서버나 외부 API로 절대 전송되지 않습니다.",
+    cancel: "취소",
+    generateImage: "이미지 생성",
+  },
+  it: {
+    headerBadge: "Ambiente Interattivo di Apprendimento",
+    headerTitle: "Tutor di Codice IA & Compilatore",
+    headerSub: "Seleziona una lezione, scrivi la soluzione in Python, C o C++ ed eseguila istantaneamente nel nostro sandbox.",
+    btnLessons: "Lezioni Guidate",
+    btnSandbox: "Area di Pratica",
+    roadmapTitle: "Piano del Corso",
+    roadmapSub: "Fai clic sui nodi sbloccati",
+    streakDays: "0 Giorni 🔥",
+    lessonTarget: "Obiettivo della Lezione",
+    criteria: "Criteri",
+    loadingLesson: "Caricamento lezione...",
+    instructionsLoading: "Caricamento istruzioni...",
+    sourceEditor: "Editor del Codice",
+    savedDraft: "● Bozza salvata",
+    runHeader: "ESEGUI",
+    resetCode: "Ripristina Codice",
+    fullscreenTitle: "Schermo intero",
+    editorPlaceholder: "Scrivi qui il tuo codice...",
+    terminalOutput: "Output del Terminale",
+    clear: "Cancella",
+    runCode: "ESEGUI CODICE",
+    exportAssignment: "Esporta Consegna",
+    sandboxNotice: "Esecuzione tramite sandbox Judge0 CE & Wandbox",
+    privacyNoticeTitle: "Informativa sulla Privacy:",
+    privacyNoticeP1: "L'esecuzione del codice viene eseguita tramite connessioni HTTPS sicure a servizi sandbox esterni isolati (primario: Judge0 CE, fallback: Wandbox). Il programma, il linguaggio e l'input facoltativo (",
+    privacyNoticeP2: ") vengono trasmessi in modo sicuro solo quando si fa clic su Esegui Codice. SciCalcX non dichiara che l'esecuzione del Code Tutor avvenga all'interno del browser. Si prega di non inviare password, chiavi API, dati personali o codice riservato.",
+    consoleOutput: "Output della Console",
+    terminalHint: "// Fai clic su 'Esegui Codice' in alto per verificare la soluzione.",
+    logicTitle: "Analisi Logica",
+    logicPlaceholder: "Seleziona una lezione per visualizzare le spiegazioni di sintassi.",
+    analogyTitle: "Analogia Pratica",
+    analogyPlaceholder: "Seleziona una lezione per visualizzare analogie contestuali.",
+    debuggerTitle: "Debugger Intelligente",
+    debuggerPlaceholder: "Nessun errore rilevato. Scrivi il codice ed eseguilo!",
+    exportModalTitle: "Esporta Dettagli Consegna",
+    studentNameLabel: "Nome dello Studente",
+    studentNamePlaceholder: "es. Marco Rossi",
+    studentRollLabel: "Matricola / ID",
+    studentRollPlaceholder: "es. CS-2026-89",
+    localPrivacyTitle: "Privacy Locale:",
+    localPrivacyText: "Il nome e il numero di matricola dello studente sono elaborati localmente nella memoria del browser per generare l'immagine della consegna. Vengono salvati nel localStorage del dispositivo e non vengono mai inviati a server o API esterne.",
+    cancel: "Annulla",
+    generateImage: "Genera Immagine",
+  },
+};
+
+const w = ui[lang] || ui.en;
+---
+
+<div class="w-full max-w-6xl mx-auto space-y-6 animate-fade-in">
+  <!-- Workspace Header -->
+  <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+    <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon flex items-center justify-center md:justify-start gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon animate-pulse"></span>
+      {w.headerBadge}
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight text-brand-text">
+      {w.headerTitle}<span class="text-brand-blue">.</span>
+    </h1>
+    <p class="text-xs text-brand-text-muted">
+      {w.headerSub}
+    </p>
+  </div>
+
+  <!-- Dual-Panel Grid layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <!-- Left Panel: Learning Track -->
+    <div class="lg:col-span-4 flex flex-col space-y-4">
+      <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-gray-dark/40 rounded-xl p-5 shadow-xl flex flex-col flex-1">
+        
+        <!-- Workspace Mode Segment Control Toggle -->
+        <div class="flex bg-slate-100 dark:bg-brand-black/60 p-1 rounded-lg border border-slate-200 dark:border-brand-border/80 mb-4 font-mono text-xs select-none">
+          <button 
+            id="btn-mode-lessons" 
+            class="flex-1 py-1.5 text-center rounded-md font-bold transition-all cursor-pointer bg-brand-blue/10 dark:bg-brand-blue/20 text-brand-blue dark:text-brand-blue-neon border border-brand-blue/30"
+          >
+            {w.btnLessons}
+          </button>
+          <button 
+            id="btn-mode-sandbox" 
+            class="flex-1 py-1.5 text-center rounded-md font-bold transition-all cursor-pointer text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-brand-gray-hover"
+          >
+            {w.btnSandbox}
+          </button>
+        </div>
+
+        <!-- Roadmap nodes tree container -->
+        <div id="progress-map-container" class="flex flex-col flex-1">
+          <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
+            <div class="space-y-0.5">
+              <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                {w.roadmapTitle}
+              </h2>
+              <span class="text-xs text-slate-400 dark:text-slate-500 uppercase font-mono">{w.roadmapSub}</span>
+            </div>
+            
+            <!-- Streak Indicator -->
+            <div class="flex items-center space-x-1.5 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1">
+              <span class="text-[11px] font-mono font-bold text-amber-500 dark:text-amber-400" id="streak-count-text">{w.streakDays}</span>
+            </div>
+          </div>
+
+          <!-- Node Map Area -->
+          <div class="relative pl-1 py-2 flex-1">
+            <!-- Central connecting line -->
+            <div class="absolute left-[15px] top-6 bottom-6 w-[2px] bg-slate-200 dark:bg-brand-border/60 z-0"></div>
+            
+            <!-- Progress Tree Nodes -->
+            <div class="space-y-5 relative z-10" id="progress-map">
+              <!-- Rendered dynamically by Client-Side JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Current Active Lesson Instructions -->
+        <div class="border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-brand-black/40 rounded-lg p-4 space-y-3 font-mono text-xs mt-4">
+          <div class="text-xs text-slate-400 dark:text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800/40 pb-1.5 flex justify-between items-center">
+            <span>{w.lessonTarget}</span>
+            <span id="lesson-criteria" class="text-brand-blue dark:text-brand-blue-neon font-semibold text-xs lowercase bg-brand-blue/5 dark:bg-brand-blue/10 border border-brand-blue/20 dark:border-brand-blue/30 px-1.5 py-0.5 rounded">{w.criteria}</span>
+          </div>
+          
+          <!-- Sub-challenge Selector Tabs -->
+          <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-brand-black/60 p-1 rounded border border-slate-200 dark:border-slate-800 mb-2" id="sub-challenge-tabs">
+            <!-- Populated dynamically by script -->
+          </div>
+          
+          <h3 id="lesson-title" class="text-sm font-bold text-slate-800 dark:text-slate-200">
+            {w.loadingLesson}
+          </h3>
+          <p id="lesson-instruction" class="text-slate-600 dark:text-slate-400 leading-relaxed text-[11px] whitespace-pre-line">
+            {w.instructionsLoading}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Code Workspace -->
+    <div class="lg:col-span-8 flex flex-col space-y-4">
+      <!-- Editor Card -->
+      <div 
+        id="editor-card" 
+        class="border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#090d13] rounded-xl overflow-hidden flex flex-col h-[400px] shadow-xl transition-all duration-300 relative"
+      >
+        <!-- Editor Header Tab -->
+        <div class="bg-slate-50 dark:bg-slate-900 border-b border-gray-300 dark:border-gray-700 px-3 sm:px-4 py-2 flex items-center justify-between gap-2 select-none">
+          <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-brand-blue-neon animate-pulse"></span>
+            <span class="text-[11px] sm:text-xs font-semibold text-gray-800 dark:text-gray-200 uppercase font-mono tracking-wider">{w.sourceEditor}</span>
+            <span id="save-indicator" class="text-xs text-emerald-400 font-mono transition-opacity duration-300 opacity-0 select-none hidden sm:inline">{w.savedDraft}</span>
+          </div>
+          
+          <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+            <!-- Header Run Button -->
+            <button 
+              id="btn-run-code-header" 
+              class="px-2 sm:px-2.5 py-1 text-xs bg-brand-blue hover:bg-brand-blue-hover text-white rounded font-mono font-bold transition-all focus:outline-none cursor-pointer flex items-center gap-1 select-none"
+              title="Run code output"
+            >
+              <span>▶</span>
+              <span class="hidden xs:inline">{w.runHeader}</span>
+            </button>
+
+            <!-- Reset Button -->
+            <button 
+              id="btn-reset-code" 
+              class="text-xs px-2 sm:px-2.5 py-1 border border-gray-300 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-800 dark:border-gray-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-gray-200 dark:hover:text-white rounded font-mono transition-colors focus:outline-none cursor-pointer"
+              title="Reset template back to default code"
+            >
+              <span class="hidden sm:inline">{w.resetCode}</span>
+              <span class="sm:hidden">↺</span>
+            </button>
+            
+            <!-- Language Dropdown -->
+            <select 
+              id="select-language" 
+              aria-label="Select Programming Language"
+              class="bg-white border border-gray-300 text-gray-800 dark:bg-slate-900 dark:border-gray-700 dark:text-gray-200 text-[11px] sm:text-xs rounded px-2 sm:px-2.5 py-1 font-mono focus:outline-none focus:border-brand-blue cursor-pointer max-w-[85px] sm:max-w-none"
+            >
+              <option value="python">Python 3</option>
+              <option value="c">C (GCC 14)</option>
+              <option value="cpp">C++20 (GCC 14)</option>
+            </select>
+
+            <!-- Fullscreen Enlarge Toggle Icon Button -->
+            <button 
+              id="btn-toggle-fullscreen" 
+              class="p-1 sm:p-1.5 border border-gray-300 dark:border-gray-700 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-gray-200 dark:hover:text-white rounded-md transition-all focus:outline-none cursor-pointer flex items-center justify-center hover:scale-105 active:scale-95"
+              title={w.fullscreenTitle}
+              aria-label={w.fullscreenTitle || "Toggle Fullscreen Editor"}
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path id="fullscreen-path" stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Editor Body: Side-by-Side Gutter + Textarea -->
+        <div class="flex-1 flex overflow-hidden relative font-mono text-sm">
+          <!-- Gutter Column -->
+          <div 
+            id="editor-gutter" 
+            class="w-10 bg-slate-50 dark:bg-slate-900 border-r border-gray-300 dark:border-gray-700 text-slate-400 dark:text-slate-500 text-right pr-2.5 select-none py-3 overflow-hidden text-xs flex flex-col font-mono"
+            style="line-height: 20px;"
+          >
+            <!-- Generated dynamically -->
+          </div>
+          
+          <!-- Textarea Input Area -->
+          <textarea 
+            id="code-editor" 
+            aria-label={w.sourceEditor || "Source Code Editor"}
+            class="flex-1 bg-white dark:bg-[#0d1117] text-gray-900 dark:text-gray-300 px-3 py-3 resize-none focus:outline-none overflow-auto text-base sm:text-sm h-full font-mono whitespace-pre"
+            style="line-height: 20px;"
+            placeholder={w.editorPlaceholder}
+            spellcheck="false"
+            wrap="off"
+          ></textarea>
+        </div>
+
+        <!-- Fullscreen Terminal Pane (only visible in fullscreen overlay mode) -->
+        <div id="fullscreen-terminal-pane" class="hidden border-t border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-black h-[180px] flex-col font-mono relative">
+          <!-- Fullscreen resize handle separator -->
+          <div id="fullscreen-terminal-resizer" class="h-1 bg-gray-200 dark:bg-gray-700 hover:bg-brand-blue cursor-row-resize transition-colors w-full absolute top-0 left-0 z-20" title="Drag to Resize Terminal"></div>
+          
+          <div class="bg-gray-200 dark:bg-gray-800 border-b border-gray-300 dark:border-gray-700 px-4 py-1.5 flex items-center justify-between select-none h-[31px] mt-1">
+            <span class="text-xs text-gray-800 dark:text-gray-300 uppercase font-bold tracking-wider">{w.terminalOutput}</span>
+            <button 
+              id="btn-clear-fullscreen-terminal" 
+              class="text-xs px-2 py-0.5 border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white rounded transition-colors cursor-pointer"
+            >
+              {w.clear}
+            </button>
+          </div>
+          <div 
+            id="fullscreen-terminal-content" 
+            class="flex-1 p-3 text-sm font-mono overflow-y-auto whitespace-pre-wrap select-text leading-tight bg-gray-50 dark:bg-black text-gray-800 dark:text-gray-300"
+          >
+            <!-- Synced content -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Execution Panel: Run Code trigger & Output Console -->
+      <div class="flex flex-col space-y-3">
+        <div class="flex items-center justify-between select-none">
+          <div class="flex items-center gap-3">
+            <!-- Glowing Run Button -->
+            <button 
+              id="btn-run-code"
+              class="relative h-11 px-6 rounded-lg bg-brand-orange text-brand-black font-bold hover:bg-brand-orange-hover hover:shadow-[0_0_15px_rgba(255,108,0,0.4)] active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 overflow-hidden shadow-md"
+            >
+              <span id="btn-run-icon">▶</span>
+              <span id="btn-run-text" class="font-mono text-xs tracking-wider font-bold">{w.runCode}</span>
+              <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full animate-shimmer pointer-events-none"></span>
+            </button>
+
+            <!-- Export Assignment Button -->
+            <button 
+              id="btn-export-assignment"
+              class="relative h-11 px-4 rounded-md border border-slate-300 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs font-bold active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 overflow-hidden shadow-sm"
+              title="Export assignment report"
+            >
+              <span>📸</span>
+              <span>{w.exportAssignment}</span>
+            </button>
+          </div>
+          
+          <span class="text-xs text-brand-text-dim font-mono tracking-wide uppercase">
+            {w.sandboxNotice}
+          </span>
+        </div>
+
+        <!-- Visible Pre-Execution Privacy Notice -->
+        <div class="px-3.5 py-2.5 rounded-lg border border-brand-border/70 bg-brand-gray-dark/40 text-[11px] text-brand-text-muted leading-relaxed font-sans flex items-start gap-2.5">
+          <span class="text-brand-blue-neon font-bold text-xs mt-0.5 select-none">🔒</span>
+          <div>
+            <strong class="text-brand-text font-medium">{w.privacyNoticeTitle}</strong> {w.privacyNoticeP1}<code class="text-brand-blue-neon font-mono text-xs">stdin</code>{w.privacyNoticeP2}
+          </div>
+        </div>
+
+        <!-- Resizer Separator -->
+        <div id="normal-terminal-resizer" class="h-1 bg-gray-200 dark:bg-gray-700 hover:bg-brand-blue cursor-row-resize transition-colors w-full rounded-t-lg" title="Drag to Resize Terminal"></div>
+
+        <!-- Terminal Output Div -->
+        <div id="normal-terminal-container" class="border-x border-b border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-black rounded-b-xl overflow-hidden flex flex-col h-[200px] shadow-lg">
+          <!-- Terminal Header -->
+          <div class="bg-gray-200 dark:bg-gray-800 border-b border-gray-300 dark:border-gray-700 px-4 py-2 flex items-center justify-between select-none">
+            <div class="flex items-center space-x-1.5">
+              <!-- Console lights decoration -->
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ea4335]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#fbbc05]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#34a853]"></span>
+              <span class="text-xs font-mono text-gray-800 dark:text-gray-300 ml-3 uppercase font-bold tracking-wider">{w.consoleOutput}</span>
+            </div>
+            
+            <button 
+              id="btn-clear-terminal" 
+              class="text-xs px-2 py-0.5 border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white rounded font-mono transition-colors cursor-pointer"
+            >
+              {w.clear}
+            </button>
+          </div>
+          <!-- Output logs viewport -->
+          <div 
+            id="terminal-content" 
+            class="flex-1 p-4 font-mono text-sm overflow-y-auto whitespace-pre-wrap leading-tight select-text bg-gray-50 dark:bg-black text-gray-800 dark:text-gray-300"
+          >
+            <span class="text-gray-400 dark:text-gray-500">{w.terminalHint}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Panel: Dynamic AI Tutor Dashboard -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-2">
+    <!-- Logic Breakdown -->
+    <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-gray-dark/40 rounded-xl p-5 shadow-xl flex flex-col">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3 select-none">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-blue dark:bg-brand-blue-neon"></span>
+        {w.logicTitle}
+      </h3>
+      <p id="tutor-breakdown" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-mono flex-1 whitespace-pre-line">
+        {w.logicPlaceholder}
+      </p>
+    </div>
+    
+    <!-- Real-Life Analogy -->
+    <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-gray-dark/40 rounded-xl p-5 shadow-xl flex flex-col">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3 select-none">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-blue dark:bg-brand-blue-neon"></span>
+        {w.analogyTitle}
+      </h3>
+      <p id="tutor-analogy" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
+        {w.analogyPlaceholder}
+      </p>
+    </div>
+    
+    <!-- Fix My Bug / Smart Debugger -->
+    <div id="tutor-bug-card" class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-gray-dark/40 rounded-xl p-5 shadow-xl flex flex-col transition-all duration-300">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3 select-none" id="tutor-bug-header">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-brand-text-dim" id="tutor-bug-dot"></span>
+        {w.debuggerTitle}
+      </h3>
+      <div id="tutor-bug-content" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
+        <p class="italic text-slate-400 dark:text-slate-500">{w.debuggerPlaceholder}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Export Assignment Modal -->
+<div id="export-modal" class="fixed inset-0 z-[300] hidden items-center justify-center bg-black/60 backdrop-blur-sm transition-all duration-300">
+  <div id="export-modal-panel" class="w-full max-w-md p-6 bg-white dark:bg-[#151b23] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl mx-4 transform transition-all duration-300 scale-95 opacity-0">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800/80 mb-4">
+      <h3 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <span>📸</span> {w.exportModalTitle}
+      </h3>
+      <button id="btn-close-export-modal" aria-label={w.cancel || 'Close modal'} class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer focus:outline-none transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    
+    <form id="export-form" class="space-y-4 font-mono text-xs">
+      <div class="space-y-1.5">
+        <label for="export-student-name" class="block text-xs uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">{w.studentNameLabel}</label>
+        <input 
+          type="text" 
+          id="export-student-name" 
+          required 
+          placeholder={w.studentNamePlaceholder}
+          class="w-full px-3 py-2 bg-slate-50 dark:bg-black/60 border border-slate-200 dark:border-gray-800 rounded-lg text-base sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-blue"
+        />
+      </div>
+      
+      <div class="space-y-1.5">
+        <label for="export-student-roll" class="block text-xs uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">{w.studentRollLabel}</label>
+        <input 
+          type="text" 
+          id="export-student-roll" 
+          required 
+          placeholder={w.studentRollPlaceholder}
+          class="w-full px-3 py-2 bg-slate-50 dark:bg-black/60 border border-slate-200 dark:border-gray-800 rounded-lg text-base sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-blue"
+        />
+      </div>
+
+      <!-- Local Processing Privacy Transparency -->
+      <div class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-black/40 text-xs text-slate-500 dark:text-slate-400 font-sans leading-relaxed">
+        <strong class="text-slate-700 dark:text-slate-300">{w.localPrivacyTitle}</strong> {w.localPrivacyText}
+      </div>
+
+      <div class="pt-2 flex justify-end gap-3">
+        <button 
+          type="button" 
+          id="btn-cancel-export"
+          class="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-[#21262d] dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg font-bold cursor-pointer transition-colors"
+        >
+          {w.cancel}
+        </button>
+        <button 
+          type="submit" 
+          id="btn-generate-image"
+          class="px-4 py-2 bg-brand-blue hover:bg-brand-blue-hover text-white rounded-lg font-bold cursor-pointer transition-all flex items-center gap-1.5"
+        >
+          <span id="btn-generate-text">{w.generateImage}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  /* Shimmer glowing transition overlay */
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  .animate-shimmer {
+    animation: shimmer 2.5s infinite;
+  }
+
+  /* Native CSS Toggle expand/collapse icon based on editor-fullscreen class */
+  #btn-toggle-fullscreen #collapse-icon {
+    display: none !important;
+  }
+  #btn-toggle-fullscreen #expand-icon {
+    display: block !important;
+  }
+  :global(.editor-fullscreen) #btn-toggle-fullscreen #collapse-icon {
+    display: block !important;
+  }
+  :global(.editor-fullscreen) #btn-toggle-fullscreen #expand-icon {
+    display: none !important;
+  }
+
+  /* Fullscreen editor layout styles mapping */
+  :global(.editor-fullscreen) {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 200 !important;
+    border-radius: 0 !important;
+    padding: 12px !important;
+    transition: background-color 0.2s ease;
+  }
+  :global(.light .editor-fullscreen) {
+    background-color: #f1f5f9 !important;
+  }
+  :global(.dark .editor-fullscreen) {
+    background-color: #0b0c0f !important;
+  }
+</style>
+
+<script>
+  // Expanded step-by-step roadmap lessons structure containing 10 sub-challenges each (40 total)
+  const lessons = [
+    {
+      id: 0,
+      title: "Hello World",
+      shortTitle: "Hello World",
+      challenges: [
+        {
+          subId: 0,
+          title: "Print Hello World",
+          instruction: "Write a program that outputs the exact text 'Hello, World!' to the screen.",
+          successCriteria: "output contains 'Hello, World!'",
+          validate: (output) => /Hello,\s*World/i.test(output),
+          templates: {
+            python: `print("Hello, World!")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("Hello, World!\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "Hello, World!" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: {
+            python: "In Python, the `print()` function displays text. Text values must be wrapped inside double or single quotes.",
+            c: "In C, `#include <stdio.h>` imports standard input/output declarations. `printf()` outputs strings. Semicolons `;` terminate statements, and `main()` must return an integer `0`.",
+            cpp: "In C++, `#include <iostream>` imports stream output utilities. `std::cout` represents the output, and `<<` streams characters into it. `std::endl` adds a newline and flushes buffers."
+          },
+          analogy: {
+            python: "Like writing 'Hello, World!' on a post-it note and sticking it on the board. One simple step.",
+            c: "Like writing a formal letter. You must include the formal letterhead (#include), declare the sender's address (int main), write the body of the message (printf), sign off (return 0), and seal it with a stamp (;).",
+            cpp: "Similar to C, but using a conveyor belt (<<) to push your words down a pipeline into a large megaphone (std::cout)."
+          }
+        },
+        {
+          subId: 1,
+          title: "Print Welcome Message",
+          instruction: "Write a program that outputs the exact text 'Welcome, Developer!' to the screen.",
+          successCriteria: "output contains 'Welcome, Developer!'",
+          validate: (output) => /Welcome,\s*Developer/i.test(output),
+          templates: {
+            python: `print("Welcome, Developer!")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("Welcome, Developer!\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "Welcome, Developer!" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: {
+            python: "Outputs the customized string 'Welcome, Developer!' using Python's standard `print()` call.",
+            c: "Outputs the welcome string in C using `printf(\"Welcome, Developer!\\n\");`.",
+            cpp: "Streams the string 'Welcome, Developer!' into standard output `std::cout`."
+          },
+          analogy: {
+            python: "Like hanging a customized 'Welcome' sign at the entrance door.",
+            c: "A formal lobby reception screen announcement.",
+            cpp: "Pushing a custom welcome marquee down the streaming conveyor belt."
+          }
+        },
+        {
+          subId: 2,
+          title: "Learn Code Academy",
+          instruction: "Write a program that outputs 'Learn Code Academy' to the screen.",
+          successCriteria: "output contains 'Learn Code Academy'",
+          validate: (output) => /Learn\s*Code\s*Academy/i.test(output),
+          templates: {
+            python: `print("Learn Code Academy")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("Learn Code Academy\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "Learn Code Academy" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: {
+            python: "Print 'Learn Code Academy' to standard output stream.",
+            c: "Standard printf statement mapping 'Learn Code Academy'.",
+            cpp: "cout stream formatting 'Learn Code Academy'."
+          },
+          analogy: {
+            python: "Like printing academy letters on a study board.",
+            c: "Registering the academy title card.",
+            cpp: "Conveying academy message stream."
+          }
+        },
+        {
+          subId: 3,
+          title: "Astro Is Awesome",
+          instruction: "Write a program that outputs 'Astro is awesome' to the screen.",
+          successCriteria: "output contains 'Astro is awesome'",
+          validate: (output) => /Astro\s*is\s*awesome/i.test(output),
+          templates: {
+            python: `print("Astro is awesome")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("Astro is awesome\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "Astro is awesome" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: {
+            python: "Print Astro status feedback.",
+            c: "C compiler output string formatting.",
+            cpp: "C++ stream output display."
+          },
+          analogy: {
+            python: "Shouting Astro praises.",
+            c: "Signing off Astro evaluation headers.",
+            cpp: "Piping Astro text down stream conveyor."
+          }
+        },
+        {
+          subId: 4,
+          title: "Tailwind CSS Styling",
+          instruction: "Write a program that outputs 'Tailwind CSS styling' to the screen.",
+          successCriteria: "output contains 'Tailwind CSS styling'",
+          validate: (output) => /Tailwind\s*CSS\s*styling/i.test(output),
+          templates: {
+            python: `print("Tailwind CSS styling")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("Tailwind CSS styling\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "Tailwind CSS styling" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: { python: "Display styling log.", c: "C printf statement mapping CSS logs.", cpp: "C++ stream output CSS log." },
+          analogy: { python: "Painting custom style details on the note.", c: "Formal stylesheet loading prints.", cpp: "Streaming style labels down to console." }
+        },
+        {
+          subId: 5,
+          title: "Multi-Language compiler",
+          instruction: "Write a program that outputs 'C, C++, and Python compiler' to the screen.",
+          successCriteria: "output contains 'C, C++, and Python compiler'",
+          validate: (output) => /C,\s*C\+\+,\s*and\s*Python\s*compiler/i.test(output),
+          templates: {
+            python: `print("C, C++, and Python compiler")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("C, C++, and Python compiler\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "C, C++, and Python compiler" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: { python: "Prints multi-language capability logs.", c: "C printf formatted string.", cpp: "C++ output stream representation." },
+          analogy: { python: "A post-it containing the list of compiler engines.", c: "C-formal log statement checklist.", cpp: "Megaphone announcement of multi-language options." }
+        },
+        {
+          subId: 6,
+          title: "AI Tutor Chatbot",
+          instruction: "Write a program that outputs 'AI Tutor chatbot' to the screen.",
+          successCriteria: "output contains 'AI Tutor chatbot'",
+          validate: (output) => /AI\s*Tutor\s*chatbot/i.test(output),
+          templates: {
+            python: `print("AI Tutor chatbot")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("AI Tutor chatbot\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "AI Tutor chatbot" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: { python: "Displays tutor labels.", c: "Prints AI reference.", cpp: "C++ stdout pipe for AI label." },
+          analogy: { python: "An AI greeting tag.", c: "Formal registrar verification header.", cpp: "Pushing chatbot identifiers down conveyor." }
+        },
+        {
+          subId: 7,
+          title: "Gamified Tracking Nodes",
+          instruction: "Write a program that outputs 'Gamified tracking nodes' to the screen.",
+          successCriteria: "output contains 'Gamified tracking nodes'",
+          validate: (output) => /Gamified\s*tracking\s*nodes/i.test(output),
+          templates: {
+            python: `print("Gamified tracking nodes")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("Gamified tracking nodes\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "Gamified tracking nodes" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: { python: "Log roadmaps details.", c: "C printf roadmap tags.", cpp: "C++ streams roadmap identifiers." },
+          analogy: { python: "Checking off a stage on the progress node chart.", c: "Logging map nodes.", cpp: "Streaming node identifiers down stdout." }
+        },
+        {
+          subId: 8,
+          title: "Offline Persistence Drafts",
+          instruction: "Write a program that outputs 'Offline persistence drafts' to the screen.",
+          successCriteria: "output contains 'Offline persistence drafts'",
+          validate: (output) => /Offline\s*persistence\s*drafts/i.test(output),
+          templates: {
+            python: `print("Offline persistence drafts")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("Offline persistence drafts\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "Offline persistence drafts" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: { python: "Prints offline database labels.", c: "Formal C print logs.", cpp: "C++ streams offline logs." },
+          analogy: { python: "Saving drafts local cached copies.", c: "C storage confirmation.", cpp: "Megaphone notification on drafts updates." }
+        },
+        {
+          subId: 9,
+          title: "Level Completed Successfully",
+          instruction: "Write a program that outputs 'Level completed successfully' to the screen.",
+          successCriteria: "output contains 'Level completed successfully'",
+          validate: (output) => /Level\s*completed\s*successfully/i.test(output),
+          templates: {
+            python: `print("Level completed successfully")`,
+            c: `#include <stdio.h>\n\nint main() {\n    printf("Level completed successfully\\n");\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    std::cout << "Level completed successfully" << std::endl;\n    return 0;\n}`
+          },
+          breakdown: { python: "Print the final success confirmation.", c: "C output confirmation.", cpp: "C++ stream output final label." },
+          analogy: { python: "Raising the victory flag on the finish line.", c: "Registering final success in timekeeper database.", cpp: "Loud speaker announcement: Success!" }
+        }
+      ]
+    },
+    {
+      id: 1,
+      title: "Variables & Sums",
+      shortTitle: "Variables",
+      challenges: [
+        {
+          subId: 0,
+          title: "Variables Summation",
+          instruction: "Declare or define two variables: 'a' with a value of 5, and 'b' with a value of 10. Compute their sum and print it to output. The output must contain '15'.",
+          successCriteria: "output contains '15'",
+          validate: (output) => /\b15\b/.test(output),
+          templates: {
+            python: `a = 5\nb = 10\n# Calculate sum and print it here:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int a = 5;\n    int b = 10;\n    // Calculate sum and print it here:\n    \n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int a = 5;\n    int b = 10;\n    // Calculate sum and print it here:\n    \n    return 0;\n}`
+          },
+          breakdown: {
+            python: "Python variables are dynamic. You define them with `a = 5`. You can calculate sums like `result = a + b` and output via `print(result)`.",
+            c: "C is strongly typed. Declare integer containers using `int a = 5;`. To print them in `printf()`, specify a decimal placeholder `%d` like: `printf(\"%d\\n\", a + b);`.",
+            cpp: "C++ requires types like `int a = 5;`. To display variables, stream them down with insertion symbols: `std::cout << a + b << std::endl;`."
+          },
+          analogy: {
+            python: "Think of variables as labeled drawers. You put 5 in drawer 'a', 10 in drawer 'b', add them up, and output the total.",
+            c: "Like drawers, but you must define what size of box fits inside the drawer (e.g. 'int' for integer size) before sliding it in. To peek, you need a placeholder template stencil (%d).",
+            cpp: "Similar to C, but you can push values out of drawers directly into the megaphone stream pipeline without using stencils."
+          }
+        },
+        {
+          subId: 1,
+          title: "Celsius to Fahrenheit",
+          instruction: "Define a temperature variable 'celsius' with a value of 30. Calculate its equivalent in Fahrenheit using the formula F = (C * 1.8) + 32, and print the result. The output must contain '86'.",
+          successCriteria: "output contains '86'",
+          validate: (output) => /\b86\b/.test(output),
+          templates: {
+            python: `celsius = 30\n# Convert to Fahrenheit and print result:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    double celsius = 30;\n    // Convert to Fahrenheit and print result:\n    \n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    double celsius = 30;\n    // Convert to Fahrenheit and print result:\n    \n    return 0;\n}`
+          },
+          breakdown: {
+            python: "Create celsius parameter, multiply by 1.8, add 32, and print the final value.",
+            c: "Declare double type values to avoid floating-point truncations. Print double decimals with `%f` or `%.1f` placeholders.",
+            cpp: "Use float variables and stream them out cleanly: `std::cout << fahrenheit << std::endl;`."
+          },
+          analogy: {
+            python: "Like setting a temperature conversion dial on a smart thermostat.",
+            c: "Using a conversion stencil tool to read Celsius parameters and output Fahrenheit.",
+            cpp: "Passing temperature numbers down a scaling pipeline conversion belt."
+          }
+        },
+        {
+          subId: 2,
+          title: "Area of Rectangle",
+          instruction: "Define width = 8 and height = 12. Calculate area (width * height) and print it. Output must contain '96'.",
+          successCriteria: "output contains '96'",
+          validate: (output) => /\b96\b/.test(output),
+          templates: {
+            python: `width = 8\nheight = 12\n# Calculate area and print:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int width = 8;\n    int height = 12;\n    // Calculate and print:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int width = 8;\n    int height = 12;\n    // Calculate and print:\n    return 0;\n}`
+          },
+          breakdown: { python: "Create variables for dimension, multiply width * height, print result.", c: "Integer storage declarations, printf calculation.", cpp: "C++ cout area stream." },
+          analogy: { python: "Measuring room tiles.", c: "Defining space coordinates.", cpp: "Streaming calculated area results." }
+        },
+        {
+          subId: 3,
+          title: "Product of Three Numbers",
+          instruction: "Define three variables: a = 2, b = 3, c = 4. Calculate their product and print it. Output must contain '24'.",
+          successCriteria: "output contains '24'",
+          validate: (output) => /\b24\b/.test(output),
+          templates: {
+            python: `a = 2\nb = 3\nc = 4\n# Print product:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int a = 2, b = 3, c = 4;\n    // Print product:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int a = 2, b = 3, c = 4;\n    // Print product:\n    return 0;\n}`
+          },
+          breakdown: { python: "Multiply triple numeric variables.", c: "C initialization and multiplication.", cpp: "Streaming product calculations." },
+          analogy: { python: "Computing structural volumes.", c: "C scale multipliers.", cpp: "Piping calculation products." }
+        },
+        {
+          subId: 4,
+          title: "Difference Calculator",
+          instruction: "Define variables: a = 100, b = 45. Calculate difference (a - b) and print it. Output must contain '55'.",
+          successCriteria: "output contains '55'",
+          validate: (output) => /\b55\b/.test(output),
+          templates: {
+            python: `a = 100\nb = 45\n# Print difference:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int a = 100, b = 45;\n    // Print difference:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int a = 100, b = 45;\n    // Print difference:\n    return 0;\n}`
+          },
+          breakdown: { python: "Subtract integer parameters.", c: "C integer subtraction.", cpp: "C++ subtraction stream." },
+          analogy: { python: "Subtracting weights.", c: "Calculated structural offsets.", cpp: "Streaming differential values." }
+        },
+        {
+          subId: 5,
+          title: "Circle Area",
+          instruction: "Define radius = 7. Calculate circle area (3.14 * radius * radius) and print it. Output must contain '153.86' or '154'.",
+          successCriteria: "output contains '153.86' or '154'",
+          validate: (output) => /153\.86|154/.test(output),
+          templates: {
+            python: `radius = 7\n# Calculate and print circle area:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    double radius = 7;\n    // Calculate and print circle area:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    double radius = 7;\n    // Calculate and print circle area:\n    return 0;\n}`
+          },
+          breakdown: { python: "Compute pi * r * r.", c: "C double multiplier.", cpp: "C++ streams float area." },
+          analogy: { python: "Drawing perimeter boundaries.", c: "Calculating spatial sectors.", cpp: "Piping floating-point geometry areas." }
+        },
+        {
+          subId: 6,
+          title: "Average Calculator",
+          instruction: "Define three variables: x = 10, y = 20, z = 30. Calculate average ((x + y + z) / 3) and print it. Output must contain '20'.",
+          successCriteria: "output contains '20'",
+          validate: (output) => /\b20\b/.test(output),
+          templates: {
+            python: `x = 10\ny = 20\nz = 30\n# Calculate average:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int x = 10, y = 20, z = 30;\n    // Calculate average:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int x = 10, y = 20, z = 30;\n    // Calculate average:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use parentheses to group summation before dividing by 3.", c: "Compute division values in C.", cpp: "Stream computed division averages." },
+          analogy: { python: "Finding average score tally.", c: "Calculating mean load tolerances.", cpp: "Piping numerical averages." }
+        },
+        {
+          subId: 7,
+          title: "Hours to Minutes",
+          instruction: "Define hours = 3.5. Convert it to minutes (hours * 60) and print it. Output must contain '210'.",
+          successCriteria: "output contains '210'",
+          validate: (output) => /\b210\b/.test(output),
+          templates: {
+            python: `hours = 3.5\n# Convert to minutes and print:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    double hours = 3.5;\n    // Convert to minutes:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    double hours = 3.5;\n    // Convert to minutes:\n    return 0;\n}`
+          },
+          breakdown: { python: "Hours * minutes scaling factor (60).", c: "Float scaling calculations in C.", cpp: "C++ cout scaling stream." },
+          analogy: { python: "A clock converter dial.", c: "Timing offsets conversions.", cpp: "Piping scaled timer bounds." }
+        },
+        {
+          subId: 8,
+          title: "Simple Interest",
+          instruction: "Define principal = 1000, rate = 5, time = 2. Calculate simple interest (P * R * T) / 100 and print it. Output must contain '100'.",
+          successCriteria: "output contains '100'",
+          validate: (output) => /\b100\b/.test(output),
+          templates: {
+            python: `principal = 1000\nrate = 5\ntime = 2\n# Calculate simple interest:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    double principal = 1000, rate = 5, time = 2;\n    // Calculate:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    double principal = 1000, rate = 5, time = 2;\n    // Calculate:\n    return 0;\n}`
+          },
+          breakdown: { python: "Divide product of variables by 100.", c: "Perform financial arithmetic in C.", cpp: "C++ streaming interest rates results." },
+          analogy: { python: "Calculating bank interest payouts.", c: "Logging growth variables.", cpp: "Streaming rate dividends." }
+        },
+        {
+          subId: 9,
+          title: "Cube Volume",
+          instruction: "Define cube side = 6. Calculate volume (side * side * side) and print it. Output must contain '216'.",
+          successCriteria: "output contains '216'",
+          validate: (output) => /\b216\b/.test(output),
+          templates: {
+            python: `side = 6\n# Calculate volume:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int side = 6;\n    // Calculate:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int side = 6;\n    // Calculate:\n    return 0;\n}`
+          },
+          breakdown: { python: "Cube Side length parameter.", c: "Standard integer cubic logic.", cpp: "Piping cubic volumes." },
+          analogy: { python: "Measuring cargo boxes.", c: "Volume calculation grids.", cpp: "Streaming volume calculations." }
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: "Loops (1 to 5)",
+      shortTitle: "Loops",
+      challenges: [
+        {
+          subId: 0,
+          title: "Loop counting 1 to 5",
+          instruction: "Write a loop (for or while) that counts and prints the numbers 1, 2, 3, 4, and 5 sequentially, each on its own line.",
+          successCriteria: "output lists numbers 1 to 5",
+          validate: (output) => {
+            const numbers = output.split(/\s+/).map(s => s.trim()).filter(Boolean);
+            let expected = 1;
+            for (const n of numbers) {
+              if (parseInt(n, 10) === expected) {
+                expected++;
+              }
+              if (expected > 5) return true;
+            }
+            return false;
+          },
+          templates: {
+            python: `# Write a loop from 1 to 5\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Write a loop from 1 to 5\n    \n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Write a loop from 1 to 5\n    \n    return 0;\n}`
+          },
+          breakdown: {
+            python: "Python uses `for i in range(1, 6):` to loop. The range stops before the second argument. Indentation inside defines the repeated block.",
+            c: "In C, structure loops as `for (int i = 1; i <= 5; i++) { printf(\"%d\\n\", i); }`. It tracks variable i, checks condition, runs body, and updates.",
+            cpp: "C++ loops match C syntax, outputting with stream parameters: `for (int i = 1; i <= 5; i++) { std::cout << i << std::endl; }`."
+          },
+          analogy: {
+            python: "Like a checklist machine: 'For each number from 1 to 5, print it.'",
+            c: "Like a turnstile inspector who checks count, runs the ticket (body), and increments the tally until hitting the limit.",
+            cpp: "Same turnstile inspector, but sending counts out directly onto the stream conveyor belt."
+          }
+        },
+        {
+          subId: 1,
+          title: "Even Numbers count",
+          instruction: "Write a loop that prints even numbers from 2 to 10 sequentially, each on its own line (2, 4, 6, 8, 10).",
+          successCriteria: "output contains 2, 4, 6, 8, 10",
+          validate: (output) => {
+            const numbers = output.split(/\s+/).map(s => s.trim()).filter(Boolean);
+            let expected = 2;
+            for (const n of numbers) {
+              if (parseInt(n, 10) === expected) {
+                expected += 2;
+              }
+              if (expected > 10) return true;
+            }
+            return false;
+          },
+          templates: {
+            python: `# Write a loop printing even numbers 2 to 10\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Write a loop printing even numbers 2 to 10\n    \n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Write a loop printing even numbers 2 to 10\n    \n    return 0;\n}`
+          },
+          breakdown: {
+            python: "Use `range(2, 11, 2)` where the third argument specifies the step increment of 2.",
+            c: "Write a for loop: `for (int i = 2; i <= 10; i += 2)`. Increments counter by 2 each cycle.",
+            cpp: "Identical to C loop parameters, streaming numbers dynamically to std::cout."
+          },
+          analogy: {
+            python: "Skipping stairs: take stairs two at a time starting from flight 2.",
+            c: "An inspector checking every alternate turnstile visitor entry.",
+            cpp: "Routing every second item from the sorting shelf to the output conveyor stream."
+          }
+        },
+        {
+          subId: 2,
+          title: "Count Down 5 to 1",
+          instruction: "Write a loop that prints numbers from 5 down to 1 sequentially, each on its own line (5, 4, 3, 2, 1).",
+          successCriteria: "output contains 5, 4, 3, 2, 1 in reverse",
+          validate: (output) => {
+            const numbers = output.split(/\s+/).map(s => s.trim()).filter(Boolean);
+            let expected = 5;
+            for (const n of numbers) {
+              if (parseInt(n, 10) === expected) {
+                expected--;
+              }
+              if (expected < 1) return true;
+            }
+            return false;
+          },
+          templates: {
+            python: `# Loop downwards 5 to 1:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Loop downwards:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Loop downwards:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use `range(5, 0, -1)` to decrement.", c: "For loop counter: `i--` and check condition `i > 0`.", cpp: "C++ reverse loops stream outputs." },
+          analogy: { python: "A rocket launch countdown.", c: "Countdown clock checks.", cpp: "Streaming decrement timers." }
+        },
+        {
+          subId: 3,
+          title: "Odd Numbers 1 to 9",
+          instruction: "Write a loop that prints odd numbers from 1 to 9 sequentially, each on its own line (1, 3, 5, 7, 9).",
+          successCriteria: "output contains 1, 3, 5, 7, 9",
+          validate: (output) => {
+            const numbers = output.split(/\s+/).map(s => s.trim()).filter(Boolean);
+            let expected = 1;
+            for (const n of numbers) {
+              if (parseInt(n, 10) === expected) {
+                expected += 2;
+              }
+              if (expected > 9) return true;
+            }
+            return false;
+          },
+          templates: {
+            python: `# Loop odd numbers 1 to 9:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Loop odd numbers:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Loop odd numbers:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use `range(1, 10, 2)` to step odd indexes.", c: "Counter increment: `i += 2`.", cpp: "Streaming odd integers results." },
+          analogy: { python: "Skipping alternate stair steps.", c: "Alternate ticket processing.", cpp: "Piping odd batch indices." }
+        },
+        {
+          subId: 4,
+          title: "Sum of Numbers 1 to 5",
+          instruction: "Write a loop that computes the sum of numbers from 1 to 5 and prints only the final sum (15).",
+          successCriteria: "output contains '15'",
+          validate: (output) => /\b15\b/.test(output),
+          templates: {
+            python: `# Compute sum 1 to 5:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Compute sum 1 to 5:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Compute sum 1 to 5:\n    return 0;\n}`
+          },
+          breakdown: { python: "Create sum accumulator inside loop.", c: "Accumulator loop checks in C.", cpp: "Stream final sum total in C++." },
+          analogy: { python: "Adding weights onto a scale.", c: "Sum logs variables.", cpp: "Streaming aggregate results." }
+        },
+        {
+          subId: 5,
+          title: "Multiplication Table of 3",
+          instruction: "Write a loop that prints the multiplication table of 3 from 3 to 30 (3, 6, 9, 12, 15, 18, 21, 24, 27, 30).",
+          successCriteria: "output contains multiples of 3",
+          validate: (output) => {
+            const numbers = output.split(/\s+/).map(s => s.trim()).filter(Boolean);
+            let expected = 3;
+            for (const n of numbers) {
+              if (parseInt(n, 10) === expected) {
+                expected += 3;
+              }
+              if (expected > 30) return true;
+            }
+            return false;
+          },
+          templates: {
+            python: `# Print table of 3:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Print table of 3:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Print table of 3:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use step increments of 3 in loop ranges.", c: "C loop counting increment `i += 3`.", cpp: "C++ stream output multiples of 3." },
+          analogy: { python: "Counting batches of three objects.", c: "Batch verification logs.", cpp: "Streaming multipliers stream." }
+        },
+        {
+          subId: 6,
+          title: "Powers of 2",
+          instruction: "Write a loop that prints powers of 2 from 2 to 32 sequentially (2, 4, 8, 16, 32).",
+          successCriteria: "output contains 2, 4, 8, 16, 32",
+          validate: (output) => {
+            const numbers = output.split(/\s+/).map(s => s.trim()).filter(Boolean);
+            let expected = 2;
+            for (const n of numbers) {
+              if (parseInt(n, 10) === expected) {
+                expected *= 2;
+              }
+              if (expected > 32) return true;
+            }
+            return false;
+          },
+          templates: {
+            python: `# Loop powers of 2:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Loop powers of 2:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Loop powers of 2:\n    return 0;\n}`
+          },
+          breakdown: { python: "Multiply counter by 2 inside loop update.", c: "C counter multiply update: `i *= 2`.", cpp: "Streaming power series output." },
+          analogy: { python: "Splitting cells doubling updates.", c: "Scaling logs indices.", cpp: "Streaming exponential multipliers." }
+        },
+        {
+          subId: 7,
+          title: "Repeat Character",
+          instruction: "Write a loop that prints the asterisk character '*' 5 times on the same line, resulting in '*****'.",
+          successCriteria: "output contains '*****'",
+          validate: (output) => /\*{5}/.test(output),
+          templates: {
+            python: `# Print asterisks:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Print asterisks:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Print asterisks:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use print end='' parameters or simple iteration.", c: "Use loop printing characters.", cpp: "Stream char output stream." },
+          analogy: { python: "Drawing grid boundary icons.", c: "Standard char log checks.", cpp: "Piping status indicators." }
+        },
+        {
+          subId: 8,
+          title: "Count by 10s",
+          instruction: "Write a loop that prints numbers from 10 to 50 counting by 10s (10, 20, 30, 40, 50).",
+          successCriteria: "output contains 10, 20, 30, 40, 50",
+          validate: (output) => {
+            const numbers = output.split(/\s+/).map(s => s.trim()).filter(Boolean);
+            let expected = 10;
+            for (const n of numbers) {
+              if (parseInt(n, 10) === expected) {
+                expected += 10;
+              }
+              if (expected > 50) return true;
+            }
+            return false;
+          },
+          templates: {
+            python: `# Count by 10s:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Count by 10s:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Count by 10s:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use `range(10, 51, 10)` to step loops.", c: "C Loop update `i += 10`.", cpp: "C++ stream multiples of 10." },
+          analogy: { python: "Tallying stacks of ten coins.", c: "Tenth step bounds.", cpp: "Streaming tenth step variables." }
+        },
+        {
+          subId: 9,
+          title: "Loop Average Calculation",
+          instruction: "Write a loop that computes the average of numbers 1 to 10 and prints the result (5.5).",
+          successCriteria: "output contains '5.5'",
+          validate: (output) => /5\.5/.test(output),
+          templates: {
+            python: `# Print loop average:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    // Print loop average:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    // Print loop average:\n    return 0;\n}`
+          },
+          breakdown: { python: "Accumulate total sum and divide by 10.0.", c: "Average computations inside C.", cpp: "C++ streams float average." },
+          analogy: { python: "Calculating general performance indices.", c: "Logging mean parameters.", cpp: "Streaming decimal results." }
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: "Conditionals (Odd/Even)",
+      shortTitle: "Conditionals",
+      challenges: [
+        {
+          subId: 0,
+          title: "Conditional check Odd/Even",
+          instruction: "You are given a variable 'num' with the value 7. Write an 'if-else' block to check if it's odd or even. Print 'Odd' if odd, or 'Even' if even.",
+          successCriteria: "output contains 'Odd'",
+          validate: (output) => /Odd/i.test(output) && !/Even/i.test(output),
+          templates: {
+            python: `num = 7\n# Check if odd or even and print 'Odd' or 'Even'\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int num = 7;\n    // Check if odd or even and print 'Odd' or 'Even'\n    \n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int num = 7;\n    // Check if odd or even and print 'Odd' or 'Even'\n    \n    return 0;\n}`
+          },
+          breakdown: {
+            python: "Use modulo `%` (remainder). `num % 2 == 0` is even. Use `if` and `else` with indentation to separate branching paths.",
+            c: "Use `if (num % 2 == 0) { printf(\"Even\\n\"); } else { printf(\"Odd\\n\"); }`. Parentheses around conditional checks are required.",
+            cpp: "Matches C logic structure, outputting strings: `if (num % 2 == 0) { std::cout << \"Even\" << std::endl; } else { std::cout << \"Odd\" << std::endl; }`."
+          },
+          analogy: {
+            python: "Sorting objects: divide a stack by 2. If 1 remains, drop it in the 'Odd' bin. Otherwise, put it in the 'Even' bin.",
+            c: "A track splitter switch. If a train number is divisible by 2, flip switch to 'Even' line, else route to 'Odd' line.",
+            cpp: "Same track splitter, but announcing the routing destination over the megaphone stream."
+          }
+        },
+        {
+          subId: 1,
+          title: "Max number comparison",
+          instruction: "You are given two variables 'a = 15' and 'b = 25'. Write conditional branching statements to check which is greater, and print 'b is greater'.",
+          successCriteria: "output contains 'b is greater'",
+          validate: (output) => /b is greater/i.test(output),
+          templates: {
+            python: `a = 15\nb = 25\n# Print "b is greater" if b > a, else "a is greater"\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int a = 15;\n    int b = 25;\n    // Print "b is greater" if b > a, else "a is greater"\n    \n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int a = 15;\n    int b = 25;\n    // Print "b is greater" if b > a, else "a is greater"\n    \n    return 0;\n}`
+          },
+          breakdown: {
+            python: "Use comparison relational operator `b > a`. Align blocks under indentation.",
+            c: "Condition check `if (b > a)`. Ensure block statements are enclosed in curly braces.",
+            cpp: "Compare values and stream matching notifications directly to std::cout."
+          },
+          analogy: {
+            python: "Checking weights: if box b weighs more than box a, route b to shipping.",
+            c: "Sorting packages: split path depending on scale measurements.",
+            cpp: "Announcing the heaviest package weight class down the streaming amplifier."
+          }
+        },
+        {
+          subId: 2,
+          title: "Pass or Fail Check",
+          instruction: "Define score = 75. If score is 50 or above, print 'Pass', else print 'Fail'.",
+          successCriteria: "output contains 'Pass'",
+          validate: (output) => /Pass/i.test(output) && !/Fail/i.test(output),
+          templates: {
+            python: `score = 75\n# Check and print Pass/Fail:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int score = 75;\n    // Check and print:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int score = 75;\n    // Check and print:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use conditional block score >= 50.", c: "Write C if check logic.", cpp: "C++ stream Pass or Fail outputs." },
+          analogy: { python: "Grading test scripts.", c: "Load limit thresholds diagnostics.", cpp: "Streaming pass confirmations." }
+        },
+        {
+          subId: 3,
+          title: "Positive or Negative",
+          instruction: "Define variable val = -10. If val is less than 0, print 'Negative', else print 'Positive'.",
+          successCriteria: "output contains 'Negative'",
+          validate: (output) => /Negative/i.test(output) && !/Positive/i.test(output),
+          templates: {
+            python: `val = -10\n# Check and print Positive/Negative:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int val = -10;\n    // Check and print:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int val = -10;\n    // Check and print:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use val < 0 comparison criteria.", c: "Write C if check for negative integer.", cpp: "C++ streams negative labels." },
+          analogy: { python: "Checking bank balance limits.", c: "Direction indicator values.", cpp: "Streaming sign classifications." }
+        },
+        {
+          subId: 4,
+          title: "Age Classification",
+          instruction: "Define age = 16. If age is between 13 and 19 inclusive, print 'Teen', else print 'Other'.",
+          successCriteria: "output contains 'Teen'",
+          validate: (output) => /Teen/i.test(output) && !/Other/i.test(output),
+          templates: {
+            python: `age = 16\n# Check and print Teen or Other:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int age = 16;\n    // Check and print:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int age = 16;\n    // Check and print:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use logical AND operator `&&` (in Python `and`).", c: "Check condition: `age >= 13 && age <= 19`.", cpp: "Stream age evaluation output." },
+          analogy: { python: "Checking entry tickets bounds.", c: "Parameter verification checks.", cpp: "Piping classification updates." }
+        },
+        {
+          subId: 5,
+          title: "Leap Year check",
+          instruction: "Define year = 2024. If year is divisible by 4, print 'Leap', else print 'Normal'.",
+          successCriteria: "output contains 'Leap'",
+          validate: (output) => /Leap/i.test(output) && !/Normal/i.test(output),
+          templates: {
+            python: `year = 2024\n# Check leap year:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int year = 2024;\n    // Check leap:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int year = 2024;\n    // Check leap:\n    return 0;\n}`
+          },
+          breakdown: { python: "Check year % 4 == 0.", c: "Write C checks for leap years.", cpp: "Stream Leap year confirmations." },
+          analogy: { python: "Checking calendar offsets.", c: "Periodic index checks.", cpp: "Streaming leap updates." }
+        },
+        {
+          subId: 6,
+          title: "Absolute Value",
+          instruction: "Define num = -8. If num is negative, convert it to its positive value and print it. Output must contain '8'.",
+          successCriteria: "output contains '8'",
+          validate: (output) => /\b8\b/.test(output) && !/-\s*8/.test(output),
+          templates: {
+            python: `num = -8\n# Compute absolute value and print:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int num = -8;\n    // Compute absolute value and print:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int num = -8;\n    // Compute absolute value and print:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use condition `num < 0` to flip sign: `num = -num`.", c: "Toggle negative signs in C.", cpp: "C++ absolute value stream output." },
+          analogy: { python: "Calculating distance regardless of direction.", c: "Offset sign adjustments.", cpp: "Streaming absolute difference values." }
+        },
+        {
+          subId: 7,
+          title: "Triangle Validity",
+          instruction: "Define three angles: a = 60, b = 60, c = 60. If the sum of angles is exactly 180, print 'Valid', else print 'Invalid'.",
+          successCriteria: "output contains 'Valid'",
+          validate: (output) => /Valid/i.test(output) && !/Invalid/i.test(output),
+          templates: {
+            python: `a = 60\nb = 60\nc = 60\n# Check triangle validity:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int a = 60, b = 60, c = 60;\n    // Check validity:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int a = 60, b = 60, c = 60;\n    // Check validity:\n    return 0;\n}`
+          },
+          breakdown: { python: "Add variables and compare sum == 180.", c: "Write C conditionals for summation constraints.", cpp: "Stream Valid/Invalid parameters in C++." },
+          analogy: { python: "Verifying building structural joints.", c: "Angle verification protocols.", cpp: "Streaming check results." }
+        },
+        {
+          subId: 8,
+          title: "Discount Calculator",
+          instruction: "Define bill = 120. If bill is greater than 100, print 'Discount', else print 'Regular'.",
+          successCriteria: "output contains 'Discount'",
+          validate: (output) => /Discount/i.test(output) && !/Regular/i.test(output),
+          templates: {
+            python: `bill = 120\n# Check discount eligibility:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    int bill = 120;\n    // Check:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    int bill = 120;\n    // Check:\n    return 0;\n}`
+          },
+          breakdown: { python: "Use comparative logic bill > 100.", c: "Write C conditions for billing offsets.", cpp: "Stream discount classifications." },
+          analogy: { python: "Checking coupon requirements.", c: "System thresholds approvals.", cpp: "Streaming bill totals notification." }
+        },
+        {
+          subId: 9,
+          title: "Vowel Check",
+          instruction: "Define char val = 'e'. If val matches 'a', 'e', 'i', 'o', or 'u', print 'Vowel', else print 'Consonant'.",
+          successCriteria: "output contains 'Vowel'",
+          validate: (output) => /Vowel/i.test(output) && !/Consonant/i.test(output),
+          templates: {
+            python: `val = 'e'\n# Check if vowel and print:\n`,
+            c: `#include <stdio.h>\n\nint main() {\n    char val = 'e';\n    // Check and print:\n    return 0;\n}`,
+            cpp: `#include <iostream>\n\nint main() {\n    char val = 'e';\n    // Check and print:\n    return 0;\n}`
+          },
+          breakdown: { python: "Compare variable against vowels using `or` checks.", c: "C char checks: `val == 'a' || val == 'e' ...`.", cpp: "C++ stream vowel confirmation." },
+          analogy: { python: "Sorting letters into distinct mailbox categories.", c: "Log character matches.", cpp: "Streaming matching confirmations." }
+        }
+      ]
+    }
+  ];
+
+  // Core variables
+  let activeLessonId = 0;
+  let activeSubId = 0;
+  let activeLanguage = "python";
+  let completedSubChallenges: Record<number, number[]> = {};
+  let isSandboxMode = false;
+
+  // DOM Elements
+  const codeEditor = document.getElementById('code-editor') as HTMLTextAreaElement;
+  const editorGutter = document.getElementById('editor-gutter')!;
+  const selectLanguage = document.getElementById('select-language') as HTMLSelectElement;
+  const btnRunCode = document.getElementById('btn-run-code') as HTMLButtonElement;
+  const btnRunText = document.getElementById('btn-run-text')!;
+  const btnRunIcon = document.getElementById('btn-run-icon')!;
+  const btnClearTerminal = document.getElementById('btn-clear-terminal')!;
+  const btnResetCode = document.getElementById('btn-reset-code')!;
+  const terminalContent = document.getElementById('terminal-content')!;
+  const progressMap = document.getElementById('progress-map')!;
+  const saveIndicator = document.getElementById('save-indicator')!;
+
+  // Mode segments controls
+  const btnModeLessons = document.getElementById('btn-mode-lessons')!;
+  const btnModeSandbox = document.getElementById('btn-mode-sandbox')!;
+  const progressMapContainer = document.getElementById('progress-map-container')!;
+
+  // Fullscreen elements
+  const btnToggleFullscreen = document.getElementById('btn-toggle-fullscreen')!;
+  const editorCard = document.getElementById('editor-card')!;
+  const fullscreenTerminalPane = document.getElementById('fullscreen-terminal-pane')!;
+  const fullscreenTerminalContent = document.getElementById('fullscreen-terminal-content')!;
+
+  // Export Assignment DOM elements
+  const btnExportAssignment = document.getElementById('btn-export-assignment') as HTMLButtonElement;
+  const exportModal = document.getElementById('export-modal')!;
+  const exportModalPanel = document.getElementById('export-modal-panel')!;
+  const btnCloseExportModal = document.getElementById('btn-close-export-modal')!;
+  const btnCancelExport = document.getElementById('btn-cancel-export')!;
+  const exportForm = document.getElementById('export-form') as HTMLFormElement;
+  const studentNameInput = document.getElementById('export-student-name') as HTMLInputElement;
+  const studentRollInput = document.getElementById('export-student-roll') as HTMLInputElement;
+  const btnGenerateImage = document.getElementById('btn-generate-image') as HTMLButtonElement;
+  const btnGenerateText = document.getElementById('btn-generate-text')!;
+
+  // Initialize workspace on load
+  function initWorkspace() {
+    try {
+      completedSubChallenges = JSON.parse(localStorage.getItem('scicalcx_completed_subs') || '{}');
+      activeLessonId = parseInt(localStorage.getItem('scicalcx_active_lesson') || '0', 10);
+      activeSubId = parseInt(localStorage.getItem('scicalcx_active_sub') || '0', 10);
+      activeLanguage = localStorage.getItem('scicalcx_active_language') || 'python';
+      isSandboxMode = localStorage.getItem('scicalcx_workspace_mode') === 'sandbox';
+      
+      // Upgrade path for older completion format
+      if (localStorage.getItem('scicalcx_completed_lessons') && Object.keys(completedSubChallenges).length === 0) {
+        const flatCompleted = JSON.parse(localStorage.getItem('scicalcx_completed_lessons') || '[]');
+        flatCompleted.forEach(id => {
+          completedSubChallenges[id] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        });
+        localStorage.setItem('scicalcx_completed_subs', JSON.stringify(completedSubChallenges));
+      }
+    } catch {
+      completedSubChallenges = {};
+      activeLessonId = 0;
+      activeSubId = 0;
+      activeLanguage = "python";
+      isSandboxMode = false;
+    }
+
+    // Safety range checks
+    const activeIndex = lessons.findIndex(l => l.id === activeLessonId);
+    if (activeIndex === -1) {
+      activeLessonId = 0;
+      activeSubId = 0;
+    } else {
+      const isUnlocked = activeIndex === 0 || isLessonCompleted(lessons[activeIndex - 1].id);
+      if (!isUnlocked) {
+        activeLessonId = 0;
+        activeSubId = 0;
+      } else {
+        const lesson = lessons[activeIndex];
+        if (!lesson.challenges.some(c => c.subId === activeSubId)) {
+          activeSubId = 0;
+        }
+      }
+    }
+
+    selectLanguage.value = activeLanguage;
+    updateModeUI();
+    checkStreak();
+  }
+
+  function isLessonCompleted(lessonId) {
+    const lesson = lessons.find(l => l.id === lessonId);
+    if (!lesson) return false;
+    const completedSubs = completedSubChallenges[lessonId] || [];
+    return lesson.challenges.every(c => completedSubs.includes(c.subId));
+  }
+
+  // Segment Mode switcher toggles
+  btnModeLessons.addEventListener('click', () => {
+    isSandboxMode = false;
+    localStorage.setItem('scicalcx_workspace_mode', 'lessons');
+    updateModeUI();
+  });
+
+  btnModeSandbox.addEventListener('click', () => {
+    isSandboxMode = true;
+    localStorage.setItem('scicalcx_workspace_mode', 'sandbox');
+    updateModeUI();
+  });
+
+  function getDefaultSandboxTemplate(lang) {
+    if (lang === 'python') {
+      return `# Python 3 Practice Playground\nprint("Hello from the Playground!")\n`;
+    } else if (lang === 'c') {
+      return `#include <stdio.h>\n\nint main() {\n    printf("Hello from the C Playground!\\n");\n    return 0;\n}\n`;
+    } else {
+      return `#include <iostream>\n\nint main() {\n    std::cout << "Hello from the C++ Playground!" << std::endl;\n    return 0;\n}\n`;
+    }
+  }
+
+  function updateModeUI() {
+    if (isSandboxMode) {
+      // Toggle button highlights
+      btnModeSandbox.classList.add('bg-brand-blue/20', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+      btnModeSandbox.classList.remove('text-brand-text-dim', 'hover:bg-brand-gray-hover');
+      
+      btnModeLessons.classList.remove('bg-brand-blue/20', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+      btnModeLessons.classList.add('text-brand-text-dim', 'hover:bg-brand-gray-hover');
+      
+      // Hide roadmap
+      progressMapContainer.classList.add('hidden');
+      
+      // Set text
+      document.getElementById('lesson-title')!.textContent = "Practice Playground";
+      document.getElementById('lesson-instruction')!.textContent = "Free practice sandbox active. Write and run any Python, C, or C++ code here without validation constraints. Use this space to test equations, print statements, or loops freely!";
+      document.getElementById('lesson-criteria')!.textContent = "free sandbox";
+      
+      // Hide sub challenge tabs
+      document.getElementById('sub-challenge-tabs')!.classList.add('hidden');
+      
+      // Load sandbox drafts
+      const savedCode = localStorage.getItem(`scicalcx_sandbox_draft_${activeLanguage}`) || getDefaultSandboxTemplate(activeLanguage);
+      codeEditor.value = savedCode;
+      
+      // Tutor instructions
+      document.getElementById('tutor-breakdown')!.textContent = "Practice sandbox lets you run any code. The AI tutor logic breakdown and analogies are generic guidelines to help your coding practice.";
+      document.getElementById('tutor-analogy')!.textContent = "Think of this sandbox as a scratchpad or gym where you can lift any weights (write any code) to practice and build muscle memory.";
+      
+      resetBugCard();
+      updateLineNumbers();
+      printToTerminal('<span class="text-brand-text-dim">// Switched to Practice Playground sandbox mode. Ready.</span>', true);
+    } else {
+      // Toggle button highlights
+      btnModeLessons.classList.add('bg-brand-blue/20', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+      btnModeLessons.classList.remove('text-brand-text-dim', 'hover:bg-brand-gray-hover');
+      
+      btnModeSandbox.classList.remove('bg-brand-blue/20', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+      btnModeSandbox.classList.add('text-brand-text-dim', 'hover:bg-brand-gray-hover');
+      
+      // Show roadmap
+      progressMapContainer.classList.remove('hidden');
+      document.getElementById('sub-challenge-tabs')!.classList.remove('hidden');
+      
+      // Load current lesson
+      switchLesson(activeLessonId, true);
+    }
+  }
+
+  // Fullscreen toggle event bindings with dynamic SVG path swapping
+  btnToggleFullscreen.addEventListener('click', () => {
+    const isFullscreen = editorCard.classList.toggle('editor-fullscreen');
+    const fullscreenPath = document.getElementById('fullscreen-path')!;
+    
+    if (isFullscreen) {
+      // Inward arrows (minimize/exit fullscreen)
+      fullscreenPath.setAttribute('d', "M4 14h6v6m10-6h-6v6M4 10h6V4m10 6h-6V4");
+      
+      fullscreenTerminalPane.classList.remove('hidden');
+      fullscreenTerminalPane.classList.add('flex');
+      fullscreenTerminalContent.innerHTML = terminalContent.innerHTML;
+    } else {
+      // Outward arrows (expand/fullscreen)
+      fullscreenPath.setAttribute('d', "M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3");
+      
+      fullscreenTerminalPane.classList.add('hidden');
+      fullscreenTerminalPane.classList.remove('flex');
+    }
+    updateLineNumbers();
+  });
+
+  const btnRunCodeHeader = document.getElementById('btn-run-code-header')!;
+  btnRunCodeHeader.addEventListener('click', () => {
+    btnRunCode.click();
+  });
+
+  // Synchronized output printer helper
+  function printToTerminal(html, replace = false) {
+    if (replace) {
+      terminalContent.innerHTML = html;
+      fullscreenTerminalContent.innerHTML = html;
+    } else {
+      terminalContent.innerHTML += html;
+      fullscreenTerminalContent.innerHTML += html;
+    }
+    terminalContent.scrollTop = terminalContent.scrollHeight;
+    fullscreenTerminalContent.scrollTop = fullscreenTerminalContent.scrollHeight;
+  }
+
+  // Day streaks persistence logic
+  function checkStreak() {
+    const streakData = JSON.parse(localStorage.getItem('scicalcx_streak_data') || '{"count":0,"lastActiveDate":""}');
+    const today = new Date().toISOString().split('T')[0];
+    
+    if (streakData.lastActiveDate) {
+      const lastDate = new Date(streakData.lastActiveDate);
+      const currentDate = new Date(today);
+      const diffTime = Math.abs(currentDate.getTime() - lastDate.getTime());
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      if (diffDays > 1) {
+        streakData.count = 0;
+        streakData.lastActiveDate = "";
+        localStorage.setItem('scicalcx_streak_data', JSON.stringify(streakData));
+      }
+    }
+    
+    updateStreakUI(streakData.count);
+  }
+
+  function incrementStreak() {
+    const streakData = JSON.parse(localStorage.getItem('scicalcx_streak_data') || '{"count":0,"lastActiveDate":""}');
+    const today = new Date().toISOString().split('T')[0];
+    
+    if (streakData.lastActiveDate === today) {
+      return;
+    }
+    
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayStr = yesterday.toISOString().split('T')[0];
+    
+    if (streakData.lastActiveDate === yesterdayStr || streakData.count === 0) {
+      streakData.count += 1;
+    } else {
+      streakData.count = 1;
+    }
+    
+    streakData.lastActiveDate = today;
+    localStorage.setItem('scicalcx_streak_data', JSON.stringify(streakData));
+    updateStreakUI(streakData.count);
+  }
+
+  function updateStreakUI(count) {
+    const streakText = document.getElementById('streak-count-text');
+    if (streakText) {
+      streakText.textContent = `${count} Day${count === 1 ? '' : 's'} 🔥`;
+    }
+  }
+
+  // Update line numbering numbers
+  function updateLineNumbers() {
+    const code = codeEditor.value;
+    const lines = code.split('\n');
+    const count = Math.max(lines.length, 1);
+    
+    let html = '';
+    for (let i = 1; i <= count; i++) {
+      html += `<div style="height: 20px;">${i}</div>`;
+    }
+    editorGutter.innerHTML = html;
+  }
+
+  // Sync Gutter scrolling
+  codeEditor.addEventListener('scroll', () => {
+    editorGutter.scrollTop = codeEditor.scrollTop;
+  });
+
+  // Debounced persistence saving
+  let saveDebounceTimer;
+  function saveDraftCode(lessonId, subId, language, code) {
+    clearTimeout(saveDebounceTimer);
+    saveDebounceTimer = setTimeout(() => {
+      if (isSandboxMode) {
+        localStorage.setItem(`scicalcx_sandbox_draft_${language}`, code);
+      } else {
+        localStorage.setItem(`scicalcx_code_draft_${lessonId}_${subId}_${language}`, code);
+      }
+      
+      saveIndicator.classList.remove('opacity-0');
+      setTimeout(() => {
+        saveIndicator.classList.add('opacity-0');
+      }, 1200);
+    }, 500);
+  }
+
+  // Escape HTML tags
+  function escapeHTML(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  // Error diagnostic translator
+  function translateError(stderr, language) {
+    if (!stderr) return null;
+    
+    let explanation = "";
+    let solution = "";
+    
+    if (language === 'python') {
+      if (stderr.includes("IndentationError")) {
+        explanation = "Indentation Mismatch (IndentationError)";
+        solution = "Python uses spaces or tabs to organize blocks. Make sure statements inside loops or conditionally matched blocks are indented forward (usually 4 spaces) consistently compared to their parent statements.";
+      } else if (stderr.includes("SyntaxError")) {
+        explanation = "Structural Syntax Error (SyntaxError)";
+        solution = "Python parser found structural errors. Confirm that your loops or 'if' branching blocks end with a colon (:), and check for unclosed quotes or parentheses.";
+      } else if (stderr.includes("NameError")) {
+        const match = stderr.match(/name '(\w+)' is not defined/);
+        const name = match ? match[1] : "variable";
+        explanation = `Undefined Variable (NameError): '${name}'`;
+        solution = `You are trying to read or call '${name}' before creating it. Check for spelling typos, or initialize it first.`;
+      } else if (stderr.includes("TypeError")) {
+        explanation = "Incompatible Value Operation (TypeError)";
+        solution = "You tried performing operations across conflicting datatypes (e.g. adding text strings to integers). Convert values with int() or str() first.";
+      } else {
+        explanation = "Script Runtime Crash";
+        solution = "Check the traceback logs. Ensure variables are typed correctly and confirm operations are mathematically correct.";
+      }
+    } else {
+      if (stderr.includes("expected ';'") || stderr.includes("expected ';' before")) {
+        explanation = "Missing Semicolon (';')";
+        solution = "Statements in C and C++ must terminate with a semicolon. Inspect the exact line referenced in the compiler output, or check the line right above it.";
+      } else if (stderr.includes("undeclared identifier") || stderr.includes("not declared in this scope")) {
+        explanation = "Undeclared Reference Variable";
+        solution = "You referenced a variable without establishing its data type. Ensure you declare variables with explicit types (e.g. `int num = 7;`).";
+      } else if (stderr.includes("expected '}'") || stderr.includes("expected '{'")) {
+        explanation = "Unbalanced Curly Braces ('{}')";
+        solution = "Compiler blocks do not match. Check that every opening brace '{' has a corresponding closing brace '}'.";
+      } else if (stderr.includes("No such file or directory")) {
+        explanation = "Header Library Not Found";
+        solution = "Verify the spelling of library imports. Use standard inclusions: `#include <stdio.h>` for C, or `#include <iostream>` for C++.";
+      } else if (stderr.includes("main must return int")) {
+        explanation = "Invalid main Signature";
+        solution = "The main starting method must yield an integer type. Declare it as `int main()` rather than `void main()`, and ensure it ends with `return 0;`.";
+      } else {
+        explanation = "Compilation Diagnostics Alert";
+        solution = "Check logs above. Look out for misplaced parameters, typos in keywords, or parentheses mismatches.";
+      }
+    }
+    
+    return { explanation, solution };
+  }
+
+  // Switch Sub-Challenge Exercise
+  function switchSubChallenge(subId) {
+    localStorage.setItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`, codeEditor.value);
+    activeSubId = subId;
+    localStorage.setItem('scicalcx_active_sub', String(subId));
+
+    const lesson = lessons.find(l => l.id === activeLessonId)!;
+    const challenge = lesson.challenges.find(c => c.subId === subId)!;
+
+    document.getElementById('lesson-title')!.textContent = challenge.title;
+    document.getElementById('lesson-instruction')!.textContent = challenge.instruction;
+    document.getElementById('lesson-criteria')!.textContent = challenge.successCriteria;
+
+    // Load draft or template
+    const savedDraft = localStorage.getItem(`scicalcx_code_draft_${activeLessonId}_${subId}_${activeLanguage}`);
+    if (savedDraft !== null) {
+      codeEditor.value = savedDraft;
+    } else {
+      codeEditor.value = challenge.templates[activeLanguage];
+    }
+
+    // Refresh tutor panels
+    document.getElementById('tutor-breakdown')!.innerHTML = challenge.breakdown[activeLanguage];
+    document.getElementById('tutor-analogy')!.textContent = challenge.analogy[activeLanguage];
+
+    resetBugCard();
+    updateLineNumbers();
+    renderSubChallengeTabs();
+
+    printToTerminal(`<span class="text-brand-text-dim">// Switched to Exercise ${subId + 1}: ${challenge.title}. Ready.</span>`, true);
+  }
+
+  // Render Sub-Challenge Tabs Selector
+  function renderSubChallengeTabs() {
+    const tabsContainer = document.getElementById('sub-challenge-tabs')!;
+    const lesson = lessons.find(l => l.id === activeLessonId)!;
+
+    let html = '';
+    lesson.challenges.forEach((ch, idx) => {
+      const isCompleted = (completedSubChallenges[activeLessonId] || []).includes(ch.subId);
+      const isActive = activeSubId === ch.subId;
+
+      let tabClass = '';
+      if (isActive) {
+        tabClass = 'bg-brand-blue/10 dark:bg-brand-blue/20 text-brand-blue dark:text-brand-blue-neon border-brand-blue';
+      } else if (isCompleted) {
+        tabClass = 'text-emerald-700 dark:text-emerald-400 border-emerald-300 dark:border-emerald-500/30 bg-emerald-500/5 hover:bg-slate-200/50 dark:hover:bg-brand-gray-hover';
+      } else {
+        tabClass = 'text-slate-500 dark:text-brand-text-dim border-slate-200 dark:border-brand-border hover:text-slate-700 dark:hover:text-brand-text-muted hover:bg-slate-200/50 dark:hover:bg-brand-gray-hover';
+      }
+
+      html += `
+        <button 
+          class="px-2 py-1 text-center text-xs rounded border transition-colors cursor-pointer font-mono font-bold ${tabClass}"
+          data-sub-id="${ch.subId}"
+        >
+          Ex ${idx + 1} ${isCompleted ? '✓' : ''}
+        </button>
+      `;
+    });
+
+    tabsContainer.innerHTML = html;
+
+    tabsContainer.querySelectorAll('[data-sub-id]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const subId = parseInt(tab.getAttribute('data-sub-id')!, 10);
+        switchSubChallenge(subId);
+      });
+    });
+  }
+
+  // Switch Lesson Node
+  function switchLesson(lessonId, animate = true) {
+    activeLessonId = lessonId;
+    localStorage.setItem('scicalcx_active_lesson', String(lessonId));
+    
+    const lesson = lessons.find(l => l.id === lessonId)!;
+
+    // Load subId from cache or locate first incomplete sub
+    const completedSubs = completedSubChallenges[lessonId] || [];
+    const firstIncomplete = lesson.challenges.find(c => !completedSubs.includes(c.subId));
+    
+    let targetSubId = 0;
+    if (firstIncomplete) {
+      targetSubId = firstIncomplete.subId;
+    } else {
+      targetSubId = 0;
+    }
+
+    const savedSub = localStorage.getItem('scicalcx_active_sub');
+    if (savedSub !== null && lesson.challenges.some(c => c.subId === parseInt(savedSub, 10))) {
+      targetSubId = parseInt(savedSub, 10);
+    }
+
+    activeSubId = targetSubId;
+    localStorage.setItem('scicalcx_active_sub', String(targetSubId));
+
+    const challenge = lesson.challenges.find(c => c.subId === targetSubId)!;
+    
+    // Update labels
+    document.getElementById('lesson-title')!.textContent = challenge.title;
+    document.getElementById('lesson-instruction')!.textContent = challenge.instruction;
+    document.getElementById('lesson-criteria')!.textContent = challenge.successCriteria;
+    
+    // Populate code draft or load template
+    const savedDraft = localStorage.getItem(`scicalcx_code_draft_${lessonId}_${targetSubId}_${activeLanguage}`);
+    if (savedDraft !== null) {
+      codeEditor.value = savedDraft;
+    } else {
+      codeEditor.value = challenge.templates[activeLanguage];
+    }
+    
+    // Update tutoring
+    document.getElementById('tutor-breakdown')!.innerHTML = challenge.breakdown[activeLanguage];
+    document.getElementById('tutor-analogy')!.textContent = challenge.analogy[activeLanguage];
+    
+    // Reset bug dashboard
+    resetBugCard();
+    
+    updateLineNumbers();
+    renderProgressMap();
+    renderSubChallengeTabs();
+    
+    if (animate) {
+      printToTerminal(`<span class="text-brand-text-dim">// Switched to topic: ${lesson.title}. Ready.</span>`, true);
+    }
+  }
+
+  // Render progress Node Tree
+  function renderProgressMap() {
+    let html = '';
+    
+    lessons.forEach((lesson, index) => {
+      const isCompleted = isLessonCompleted(lesson.id);
+      const isActive = activeLessonId === lesson.id;
+      const isUnlocked = index === 0 || isLessonCompleted(lessons[index - 1].id);
+      
+      let nodeStateClass = '';
+      let nodeIcon = '';
+      let nodeTextClass = '';
+      let activeShadow = '';
+      
+      if (isActive) {
+        nodeStateClass = 'border-brand-blue dark:border-brand-blue-neon bg-white dark:bg-brand-black text-brand-blue dark:text-brand-blue-neon ring-2 ring-brand-blue/20 dark:ring-brand-blue/30 scale-105';
+        nodeIcon = `<span class="w-2.5 h-2.5 rounded-full bg-brand-blue dark:bg-brand-blue-neon animate-pulse"></span>`;
+        nodeTextClass = 'text-slate-800 dark:text-white font-semibold';
+        activeShadow = 'shadow-[0_0_12px_rgba(0,162,255,0.2)] dark:shadow-[0_0_12px_rgba(0,162,255,0.4)]';
+      } else if (isCompleted) {
+        nodeStateClass = 'border-emerald-500 bg-white dark:bg-brand-black text-emerald-600 dark:text-emerald-400';
+        nodeIcon = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+        nodeTextClass = 'text-slate-500 dark:text-brand-text-muted';
+      } else if (isUnlocked) {
+        nodeStateClass = 'border-slate-200 dark:border-brand-border-strong bg-white dark:bg-brand-black text-slate-500 dark:text-brand-text-muted hover:border-slate-400 dark:hover:border-brand-text-dim';
+        nodeIcon = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>`;
+        nodeTextClass = 'text-slate-400 dark:text-brand-text-dim';
+      } else {
+        nodeStateClass = 'border-slate-100 dark:border-brand-border bg-slate-50 dark:bg-brand-black text-slate-300 dark:text-brand-text-dim opacity-50';
+        nodeIcon = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`;
+        nodeTextClass = 'text-slate-300 dark:text-brand-text-dim opacity-40';
+      }
+      
+      html += `
+        <div 
+          class="flex items-start space-x-4 relative group transition-all select-none ${isUnlocked ? 'cursor-pointer' : 'cursor-not-allowed'}" 
+          data-node-id="${lesson.id}"
+        >
+          <!-- Node circle -->
+          <div class="w-8 h-8 rounded-full border flex items-center justify-center shrink-0 z-10 transition-all duration-200 ${nodeStateClass} ${activeShadow}">
+            ${nodeIcon}
+          </div>
+          
+          <!-- Node Details -->
+          <div class="flex-1 min-w-0 pt-0.5">
+            <div class="text-xs uppercase tracking-wider font-mono ${nodeTextClass}">
+              ${lesson.shortTitle}
+            </div>
+            <div class="text-xs text-brand-text-dim truncate">
+              ${lesson.title}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    
+    progressMap.innerHTML = html;
+    
+    // Bind click listeners
+    progressMap.querySelectorAll('[data-node-id]').forEach(nodeEl => {
+      nodeEl.addEventListener('click', () => {
+        const id = parseInt(nodeEl.getAttribute('data-node-id')!, 10);
+        const idx = lessons.findIndex(l => l.id === id);
+        
+        const isUnlocked = idx === 0 || isLessonCompleted(lessons[idx - 1].id);
+        if (isUnlocked) {
+          switchLesson(id);
+        }
+      });
+    });
+  }
+
+  // Bug details card styling controls
+  function showBugCard(explanation, solution) {
+    const card = document.getElementById('tutor-bug-card')!;
+    const header = document.getElementById('tutor-bug-header')!;
+    const dot = document.getElementById('tutor-bug-dot')!;
+    const content = document.getElementById('tutor-bug-content')!;
+    
+    card.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-brand-gray-dark/40');
+    card.classList.add('border-red-300', 'dark:border-red-500/40', 'bg-red-50', 'dark:bg-red-950/20');
+    
+    header.classList.remove('text-slate-600', 'dark:text-slate-400');
+    header.classList.add('text-red-700', 'dark:text-red-400', 'font-bold');
+    
+    dot.classList.remove('bg-slate-400', 'dark:bg-brand-text-dim');
+    dot.classList.add('bg-red-500', 'animate-pulse');
+    
+    content.innerHTML = `
+      <div class="space-y-2">
+        <div class="font-bold text-red-700 dark:text-red-300 font-mono text-[11px]">${explanation}</div>
+        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">${solution}</p>
+      </div>
+    `;
+  }
+
+  function resetBugCard() {
+    const card = document.getElementById('tutor-bug-card')!;
+    const header = document.getElementById('tutor-bug-header')!;
+    const dot = document.getElementById('tutor-bug-dot')!;
+    const content = document.getElementById('tutor-bug-content')!;
+    
+    card.classList.add('border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-brand-gray-dark/40');
+    card.classList.remove('border-red-300', 'dark:border-red-500/40', 'bg-red-50', 'dark:bg-red-950/20');
+    
+    header.classList.add('text-slate-600', 'dark:text-slate-400');
+    header.classList.remove('text-red-700', 'dark:text-red-400', 'font-bold');
+    
+    dot.classList.add('bg-slate-400', 'dark:bg-brand-text-dim');
+    dot.classList.remove('bg-red-500', 'animate-pulse');
+    
+    content.innerHTML = `
+      <p class="italic text-slate-400 dark:text-slate-500">No errors detected. Write code and run it!</p>
+    `;
+  }
+
+  // Bind textarea text modification
+  codeEditor.addEventListener('input', () => {
+    updateLineNumbers();
+    saveDraftCode(activeLessonId, activeSubId, activeLanguage, codeEditor.value);
+  });
+
+  // Language selection callback
+  selectLanguage.addEventListener('change', (e) => {
+    // Commit old draft
+    if (isSandboxMode) {
+      localStorage.setItem(`scicalcx_sandbox_draft_${activeLanguage}`, codeEditor.value);
+    } else {
+      localStorage.setItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`, codeEditor.value);
+    }
+    
+    activeLanguage = (e.target as HTMLSelectElement).value;
+    localStorage.setItem('scicalcx_active_language', activeLanguage);
+    
+    if (isSandboxMode) {
+      const savedDraft = localStorage.getItem(`scicalcx_sandbox_draft_${activeLanguage}`);
+      if (savedDraft !== null) {
+        codeEditor.value = savedDraft;
+      } else {
+        codeEditor.value = getDefaultSandboxTemplate(activeLanguage);
+      }
+      updateLineNumbers();
+      printToTerminal(`<span class="text-brand-text-dim">// Editor switched to ${activeLanguage.toUpperCase()} playground.</span>`, true);
+    } else {
+      const lesson = lessons.find(l => l.id === activeLessonId)!;
+      const challenge = lesson.challenges.find(c => c.subId === activeSubId)!;
+      
+      const savedDraft = localStorage.getItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`);
+      if (savedDraft !== null) {
+        codeEditor.value = savedDraft;
+      } else {
+        codeEditor.value = challenge.templates[activeLanguage];
+      }
+      
+      document.getElementById('tutor-breakdown')!.innerHTML = challenge.breakdown[activeLanguage];
+      document.getElementById('tutor-analogy')!.textContent = challenge.analogy[activeLanguage];
+      resetBugCard();
+      updateLineNumbers();
+      printToTerminal(`<span class="text-brand-text-dim">// Editor switched to ${activeLanguage.toUpperCase()}.</span>`, true);
+    }
+  });
+
+  // Reset code to default template
+  btnResetCode.addEventListener('click', () => {
+    if (confirm('Are you sure you want to reset the code back to the default template? This will overwrite your current changes.')) {
+      let defaultCode = "";
+      if (isSandboxMode) {
+        defaultCode = getDefaultSandboxTemplate(activeLanguage);
+        localStorage.setItem(`scicalcx_sandbox_draft_${activeLanguage}`, defaultCode);
+      } else {
+        const lesson = lessons.find(l => l.id === activeLessonId)!;
+        const challenge = lesson.challenges.find(c => c.subId === activeSubId)!;
+        defaultCode = challenge.templates[activeLanguage];
+        localStorage.setItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`, defaultCode);
+      }
+      codeEditor.value = defaultCode;
+      resetBugCard();
+      updateLineNumbers();
+      printToTerminal('<span class="text-brand-text-dim">// Code template reset to default.</span>', false);
+    }
+  });
+
+  // Clear output terminal console log
+  btnClearTerminal.addEventListener('click', () => {
+    printToTerminal(`<span class="text-brand-text-dim">// Terminal cleared.</span>`, true);
+  });
+
+  document.getElementById('btn-clear-fullscreen-terminal')!.addEventListener('click', () => {
+    printToTerminal(`<span class="text-brand-text-dim">// Terminal cleared.</span>`, true);
+  });
+
+  let isExecuting = false;
+
+  interface InputStatement {
+    prompt: string;
+    count: number;
+  }
+
+  interface UserInputLine {
+    prompt: string;
+    typedText: string;
+  }
+
+  // Parses C/C++/Python code into structured input statements with expected prompt and count
+  function parseInputStatements(code: string, language: string): InputStatement[] {
+    const statements: InputStatement[] = [];
+    let cleanCode = code;
+    
+    if (language === 'python') {
+      cleanCode = code.replace(/#.*$/gm, '');
+    } else {
+      cleanCode = code.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    }
+
+    if (language === 'cpp') {
+      const cinRegex = /cin\s*(>>\s*[^;]+)+;/g;
+      let match;
+      let lastIndex = 0;
+
+      while ((match = cinRegex.exec(cleanCode)) !== null) {
+        const cinStr = match[0];
+        const extractions = cinStr.match(/>>/g);
+        const count = extractions ? extractions.length : 1;
+
+        const codeBeforeCin = cleanCode.substring(lastIndex, match.index);
+        lastIndex = match.index + match[0].length;
+
+        let prompt = "";
+        const coutMatches = Array.from(codeBeforeCin.matchAll(/cout\s*<<\s*("([^"]*)"|'([^']*)')/g));
+        if (coutMatches.length > 0) {
+          const lastCout = coutMatches[coutMatches.length - 1];
+          prompt = lastCout[2] || lastCout[3] || "";
+        }
+
+        statements.push({ prompt, count });
+      }
+    } else if (language === 'c') {
+      const scanfRegex = /scanf\s*\(\s*"([^"]*)"/g;
+      let match;
+      let lastIndex = 0;
+
+      while ((match = scanfRegex.exec(cleanCode)) !== null) {
+        const formatStr = match[1];
+        const specifiers = formatStr.match(/%[a-zA-Z]/g);
+        const count = specifiers ? specifiers.length : 1;
+
+        const codeBeforeScanf = cleanCode.substring(lastIndex, match.index);
+        lastIndex = match.index + match[0].length;
+
+        let prompt = "";
+        const printfMatches = Array.from(codeBeforeScanf.matchAll(/printf\s*\(\s*"([^"]*)"/g));
+        if (printfMatches.length > 0) {
+          const lastPrintf = printfMatches[printfMatches.length - 1];
+          prompt = lastPrintf[1] || "";
+        }
+
+        statements.push({ prompt, count });
+      }
+    } else if (language === 'python') {
+      const inputRegex = /input\s*\(\s*(['"])(.*?)\1\s*\)|input\s*\(\s*\)/g;
+      let match;
+      while ((match = inputRegex.exec(cleanCode)) !== null) {
+        const prompt = match[2] || "";
+        statements.push({ prompt, count: 1 });
+      }
+    }
+
+    return statements;
+  }
+
+  // Seamless Inline Pseudo-Terminal Input Prompt (NO fake prompts allowed)
+  function promptForStdinInline(promptText: string, onComplete: (val: string) => void) {
+    if (isExecuting) return;
+
+    const isFullscreen = editorCard.classList.contains('editor-fullscreen');
+    const activeTerminal = isFullscreen ? fullscreenTerminalContent : terminalContent;
+    const inputId = `interactive-stdin-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+    
+    // Completely nuke fake fallback prompts. Display promptText ONLY if explicitly present in code.
+    const displayPrompt = promptText || "";
+    
+    const html = `
+      <div id="wrapper-${inputId}" class="flex items-center space-x-1 font-mono text-sm text-slate-600 dark:text-slate-300 my-0.5">
+        ${displayPrompt ? `<span>${escapeHTML(displayPrompt)}</span>` : ''}
+        <input 
+          type="text" 
+          id="${inputId}" 
+          class="bg-transparent border-none outline-none text-brand-blue dark:text-brand-blue-neon focus:ring-0 p-0 m-0 font-mono text-sm caret-slate-800 dark:caret-white flex-1" 
+          style="border: none !important; outline: none !important; box-shadow: none !important;"
+          autocomplete="off"
+        />
+      </div>
+    `;
+    
+    activeTerminal.insertAdjacentHTML('beforeend', html);
+    activeTerminal.scrollTop = activeTerminal.scrollHeight;
+    
+    const inputEl = document.getElementById(inputId) as HTMLInputElement;
+    if (inputEl) {
+      setTimeout(() => {
+        if (!isExecuting) inputEl.focus();
+      }, 15);
+      
+      const clickFocusHandler = () => {
+        if (!isExecuting) inputEl.focus();
+      };
+      activeTerminal.addEventListener('click', clickFocusHandler);
+      
+      inputEl.addEventListener('keydown', (e) => {
+        if (isExecuting) {
+          e.preventDefault();
+          return;
+        }
+
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const value = inputEl.value;
+          activeTerminal.removeEventListener('click', clickFocusHandler);
+          
+          const wrapper = document.getElementById(`wrapper-${inputId}`);
+          if (wrapper) {
+            wrapper.outerHTML = `<div>${displayPrompt ? `<span>${escapeHTML(displayPrompt)}</span>` : ''}<span class="text-brand-blue dark:text-brand-blue-neon font-bold">${escapeHTML(value)}</span></div>`;
+          }
+          
+          onComplete(value);
+        }
+      });
+    }
+  }
+
+  // Execution wrapper sending code and gathered stdin buffer directly to Backend Compiler API
+  async function executeCodeWithInputs(
+    code: string, 
+    stdinValue: string, 
+    masterStdinTokens: string[] = [], 
+    userInputLines: UserInputLine[] = [],
+    statements: InputStatement[] = []
+  ) {
+    isExecuting = true;
+    try {
+      let stdout = "";
+      let stderr = "";
+      let executedSuccessfully = false;
+
+      const formattedStdin = typeof stdinValue === 'string' ? stdinValue : (masterStdinTokens || []).join('\n');
+
+      // 1. Try Primary Compiler API (Judge0 CE Backend)
+      try {
+        let languageId = 100; // Python (3.12.5)
+        if (activeLanguage === 'c') {
+          languageId = 104; // C (GCC 14.1.0)
+        } else if (activeLanguage === 'cpp') {
+          languageId = 105; // C++ (GCC 14.1.0)
+        }
+
+        const response = await fetch("https://ce.judge0.com/submissions?wait=true", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            source_code: code,
+            language_id: languageId,
+            stdin: formattedStdin
+          })
+        });
+
+        if (response.ok) {
+          const res = await response.json();
+          stdout = res.stdout || "";
+          stderr = res.stderr || res.compile_output || res.message || "";
+          executedSuccessfully = true;
+        }
+      } catch (judgeErr) {
+        console.warn("[Compiler API] Judge0 CE unreachable, falling back to Wandbox...", judgeErr);
+      }
+
+      // 2. Fallback to Wandbox API backend if Judge0 was unreachable
+      if (!executedSuccessfully) {
+        try {
+          let compilerName = "cpython-3.13.8";
+          if (activeLanguage === 'c') {
+            compilerName = "gcc-13.2.0-c";
+          } else if (activeLanguage === 'cpp') {
+            compilerName = "gcc-13.2.0";
+          }
+
+          const response = await fetch("https://wandbox.org/api/compile.json", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              compiler: compilerName,
+              code: code,
+              stdin: formattedStdin
+            })
+          });
+
+          if (response.ok) {
+            const res = await response.json();
+            stdout = res.program_output || "";
+            if (res.compiler_error) {
+              stderr = res.compiler_error;
+            } else if (res.program_error) {
+              stderr = res.program_error;
+            } else if (!stdout && res.compiler_message) {
+              stderr = res.compiler_message;
+            }
+            executedSuccessfully = true;
+          }
+        } catch (wandboxErr) {
+          console.error("[Compiler API] Wandbox backend request failed:", wandboxErr);
+        }
+      }
+
+      // Remove loading indicator elements safely from DOM before appending results
+      const loaders = document.querySelectorAll('#terminal-loading');
+      loaders.forEach(l => l.remove());
+
+      if (!executedSuccessfully) {
+        throw new Error("Unable to connect to backend compiler services. Please verify internet connection.");
+      }
+
+      // Reconstruct clean chronological execution log
+      let reconstructedHTML = "";
+      let remainingStdout = stdout;
+
+      if (userInputLines && userInputLines.length > 0) {
+        for (let i = 0; i < userInputLines.length; i++) {
+          const line = userInputLines[i];
+          if (line.prompt) {
+            let pos = remainingStdout.indexOf(line.prompt);
+            if (pos === -1) {
+              const trimmed = line.prompt.trim();
+              if (trimmed) pos = remainingStdout.indexOf(trimmed);
+            }
+
+            if (pos !== -1) {
+              const before = remainingStdout.substring(0, pos);
+              if (before) reconstructedHTML += `<div>${escapeHTML(before)}</div>`;
+              reconstructedHTML += `<div><span>${escapeHTML(line.prompt)}</span><span class="text-brand-blue dark:text-brand-blue-neon font-bold">${escapeHTML(line.typedText)}</span></div>`;
+              remainingStdout = remainingStdout.substring(pos + line.prompt.length);
+            } else {
+              reconstructedHTML += `<div><span>${escapeHTML(line.prompt)}</span><span class="text-brand-blue dark:text-brand-blue-neon font-bold">${escapeHTML(line.typedText)}</span></div>`;
+            }
+          } else {
+            reconstructedHTML += `<div><span class="text-brand-blue dark:text-brand-blue-neon font-bold">${escapeHTML(line.typedText)}</span></div>`;
+          }
+        }
+      }
+
+      if (remainingStdout) {
+        reconstructedHTML += `<div>${escapeHTML(remainingStdout)}</div>`;
+      }
+
+      if (stderr) {
+        reconstructedHTML += `<div class="text-red-500">${escapeHTML(stderr)}</div>`;
+        printToTerminal(reconstructedHTML, true);
+        const errorDetail = translateError(stderr, activeLanguage);
+        if (errorDetail) {
+          showBugCard(errorDetail.explanation, errorDetail.solution);
+        } else {
+          showBugCard("Compilation / Runtime Error", "Your script encountered an error on the remote compiler sandbox.");
+        }
+      } else {
+        if (reconstructedHTML) {
+          printToTerminal(reconstructedHTML, true);
+        } else {
+          printToTerminal(`<div class="text-brand-text-dim">// Script ran successfully on backend compiler (empty stdout).</div>`, true);
+        }
+        resetBugCard();
+        
+        if (isSandboxMode) {
+          printToTerminal(`\n<div class="text-emerald-400 font-bold font-mono mt-2">🎉 PLAYGROUND RUN COMPLETED</div>`, false);
+        } else {
+          const activeLesson = lessons.find(l => l.id === activeLessonId)!;
+          const activeChallenge = activeLesson.challenges.find(c => c.subId === activeSubId)!;
+          const passed = activeChallenge.validate(stdout);
+          
+          if (passed) {
+            if (!completedSubChallenges[activeLessonId]) {
+              completedSubChallenges[activeLessonId] = [];
+            }
+            if (!completedSubChallenges[activeLessonId].includes(activeSubId)) {
+              completedSubChallenges[activeLessonId].push(activeSubId);
+              localStorage.setItem('scicalcx_completed_subs', JSON.stringify(completedSubChallenges));
+            }
+            printToTerminal(`\n<div class="text-emerald-400 font-bold font-mono mt-2">🎉 SUCCESS: Exercise requirements satisfied!</div>`, false);
+            
+            const lessonCompleted = isLessonCompleted(activeLessonId);
+            if (lessonCompleted) {
+              printToTerminal(`\n<div class="text-emerald-400 font-bold font-mono mt-1">🏆 TOPIC COMPLETED: You passed all challenges for "${activeLesson.title}"!</div>`, false);
+              const nextIndex = lessons.findIndex(l => l.id === activeLessonId) + 1;
+              if (nextIndex < lessons.length) {
+                printToTerminal(`\n<div class="text-brand-blue-neon font-mono mt-1">🔓 New Topic Unlocked: "${lessons[nextIndex].shortTitle}". Click it above to continue!</div>`, false);
+              } else {
+                printToTerminal(`\n<div class="text-amber-400 font-bold font-mono mt-1">🥇 CONGRATULATIONS! You have completed all lessons in the Track!</div>`, false);
+              }
+            } else {
+              const nextIncomplete = activeLesson.challenges.find(c => !(completedSubChallenges[activeLessonId] || []).includes(c.subId));
+              if (nextIncomplete) {
+                printToTerminal(`\n<div class="text-brand-blue-neon font-mono mt-1">👉 Next Exercise: "${nextIncomplete.title}". Select it above to start!</div>`, false);
+              }
+            }
+            
+            window.dispatchEvent(
+              new CustomEvent('add-history', {
+                detail: {
+                  expr: `Learn Path: ${activeLesson.shortTitle} - ${activeChallenge.title} (${activeLanguage.toUpperCase()})`,
+                  result: `PASSED`,
+                  mode: 'compiler'
+                }
+              })
+            );
+            
+            incrementStreak();
+            renderProgressMap();
+            renderSubChallengeTabs();
+          } else {
+            printToTerminal(`\n<div class="text-brand-text-dim mt-2">// Check warning: Program ran but output did not match requirements.</div>\n<div class="text-brand-text-dim">Required target: ${activeChallenge.successCriteria}</div>`, false);
+          }
+        }
+      }
+    } catch (e: any) {
+      printToTerminal(`<div class="text-red-500">API Connection Failed: ${escapeHTML(e.message)}</div>`, false);
+      showBugCard("API Connection Issue", "Unable to execute code. Verify internet connection status or retry later.");
+    } finally {
+      isExecuting = false;
+      btnRunCode.disabled = false;
+      btnRunCode.classList.remove('opacity-75', 'cursor-wait');
+      btnRunText.textContent = "RUN CODE";
+      btnRunIcon.innerHTML = "▶";
+    }
+  }
+
+  function setRunButtonLoading() {
+    btnRunCode.disabled = true;
+    btnRunCode.classList.add('opacity-75', 'cursor-wait');
+    btnRunText.textContent = "RUNNING...";
+    btnRunIcon.innerHTML = `<svg class="animate-spin h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+  }
+
+  // API Execution fetch submission
+  btnRunCode.addEventListener('click', async () => {
+    if (isExecuting) return;
+
+    const code = codeEditor.value;
+    
+    setRunButtonLoading();
+    printToTerminal("", true);
+
+    const statements = parseInputStatements(code, activeLanguage);
+    const totalRequiredInputs = statements.reduce((sum, s) => sum + s.count, 0);
+
+    if (totalRequiredInputs > 0) {
+      const masterStdinTokens: string[] = [];
+      const userInputLines: UserInputLine[] = [];
+      let currentStmtIndex = 0;
+      let tokensGatheredForCurrentStmt = 0;
+
+      function collectInputNext() {
+        if (masterStdinTokens.length >= totalRequiredInputs) {
+          isExecuting = true;
+          const stdinBuffer = masterStdinTokens.join("\n");
+          printToTerminal(`<div id="terminal-loading" class="text-brand-blue-neon font-mono my-1">// Compiling and executing script...</div>`, false);
+          executeCodeWithInputs(code, stdinBuffer, masterStdinTokens, userInputLines, statements);
+          return;
+        }
+
+        const stmt = statements[currentStmtIndex];
+        let promptText = "";
+
+        if (stmt && tokensGatheredForCurrentStmt === 0) {
+          promptText = stmt.prompt;
+        } else {
+          promptText = "";
+        }
+
+        promptForStdinInline(promptText, (lineVal) => {
+          userInputLines.push({ prompt: promptText, typedText: lineVal });
+
+          const rawVal = lineVal.trim();
+          const tokens = rawVal ? rawVal.split(/\s+/).filter(Boolean) : [];
+          
+          if (tokens.length === 0) {
+            tokens.push("");
+          }
+
+          for (const token of tokens) {
+            if (masterStdinTokens.length < totalRequiredInputs) {
+              masterStdinTokens.push(token);
+              tokensGatheredForCurrentStmt++;
+
+              if (stmt && tokensGatheredForCurrentStmt >= stmt.count) {
+                currentStmtIndex++;
+                tokensGatheredForCurrentStmt = 0;
+              }
+            }
+          }
+
+          collectInputNext();
+        });
+      }
+
+      collectInputNext();
+    } else {
+      isExecuting = true;
+      printToTerminal(`<div id="terminal-loading" class="text-brand-blue-neon font-mono my-1">// Compiling and executing script...</div>`, false);
+      executeCodeWithInputs(code, "", [], [], []);
+    }
+  });
+
+  // Listen to load expression (allows resetting calculator history if user clicks it)
+  window.addEventListener('load-expression', (e: any) => {
+    if (e.detail.mode === 'compiler') {
+      printToTerminal(`<span class="text-brand-text-dim">// Loaded history log. Select roadmap steps above to continue.</span>`, true);
+    }
+  });
+
+  // --- Assignment Export Feature Logic ---
+
+  // Dynamic html2canvas loader
+  function loadHtml2Canvas(): Promise<any> {
+    return new Promise((resolve, reject) => {
+      if ((window as any).html2canvas) {
+        resolve((window as any).html2canvas);
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      script.crossOrigin = 'anonymous';
+      script.onload = () => {
+        if ((window as any).html2canvas) {
+          resolve((window as any).html2canvas);
+        } else {
+          reject(new Error('html2canvas failed to initialize'));
+        }
+      };
+      script.onerror = () => reject(new Error('Failed to load html2canvas CDN'));
+      document.head.appendChild(script);
+    });
+  }
+
+  function openExportModal() {
+    exportModal.classList.remove('hidden');
+    exportModal.classList.add('flex');
+    studentNameInput.value = localStorage.getItem('scicalcx_student_name') || '';
+    studentRollInput.value = localStorage.getItem('scicalcx_student_roll') || '';
+    setTimeout(() => {
+      exportModalPanel.classList.remove('scale-95', 'opacity-0');
+      exportModalPanel.classList.add('scale-100', 'opacity-100');
+    }, 10);
+  }
+
+  function closeExportModal() {
+    exportModalPanel.classList.remove('scale-100', 'opacity-100');
+    exportModalPanel.classList.add('scale-95', 'opacity-0');
+    setTimeout(() => {
+      exportModal.classList.remove('flex');
+      exportModal.classList.add('hidden');
+    }, 300);
+  }
+
+  btnExportAssignment.addEventListener('click', openExportModal);
+  btnCloseExportModal.addEventListener('click', closeExportModal);
+  btnCancelExport.addEventListener('click', closeExportModal);
+  exportModal.addEventListener('click', (e) => {
+    if (e.target === exportModal) closeExportModal();
+  });
+
+  exportForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const studentName = studentNameInput.value.trim();
+    const rollNumber = studentRollInput.value.trim();
+
+    if (!studentName || !rollNumber) return;
+
+    localStorage.setItem('scicalcx_student_name', studentName);
+    localStorage.setItem('scicalcx_student_roll', rollNumber);
+
+    btnGenerateImage.disabled = true;
+    const originalText = btnGenerateText.innerHTML;
+    btnGenerateText.innerHTML = `
+      <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+      Generating...
+    `;
+
+    let tempContainer: HTMLDivElement | null = null;
+    const disabledSheets: { sheet: HTMLLinkElement | HTMLStyleElement; wasEnabled: boolean }[] = [];
+
+    try {
+      const html2canvasLib = await loadHtml2Canvas();
+
+      let activeChallengeTitle = "";
+      let activeLessonTitle = "";
+      if (isSandboxMode) {
+        activeLessonTitle = "Practice Playground";
+        activeChallengeTitle = `Sandbox Mode (${activeLanguage.toUpperCase()})`;
+      } else {
+        const activeLesson = lessons.find(l => l.id === activeLessonId);
+        if (activeLesson) {
+          activeLessonTitle = activeLesson.title;
+          const activeChallenge = activeLesson.challenges.find(c => c.subId === activeSubId);
+          if (activeChallenge) {
+            activeChallengeTitle = activeChallenge.title;
+          }
+        }
+      }
+
+      const now = new Date();
+      const formattedDateTime = now.toLocaleString('en-US', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+
+      const codeLines = codeEditor.value.split('\n');
+      const formattedCodeLines = codeLines.map((line, idx) => {
+        return `<div style="display: flex; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; margin-bottom: 2px;">
+          <div style="width: 40px; text-align: right; padding-right: 12px; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; margin-right: 12px; font-weight: 500;">${idx + 1}</div>
+          <div style="flex: 1; white-space: pre-wrap; word-break: break-all;">${escapeHTML(line || ' ')}</div>
+        </div>`;
+      }).join('');
+
+      let terminalHTML = terminalContent.innerHTML.trim();
+      // Remove leading spaces, tabs, and newlines from the cloned HTML to prevent html2canvas alignment shift
+      terminalHTML = terminalHTML.replace(/^\s+/g, '');
+
+      tempContainer = document.createElement('div');
+      tempContainer.id = 'temp-export-container';
+      
+      // Inline styling to render it off-screen as specified
+      tempContainer.style.position = 'absolute';
+      tempContainer.style.left = '-9999px';
+      tempContainer.style.top = '0';
+      tempContainer.style.width = '800px';
+      tempContainer.style.background = 'white';
+      tempContainer.style.zIndex = '-1';
+
+      tempContainer.innerHTML = `
+        <style>
+          #temp-export-container {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            padding: 40px;
+            box-sizing: border-box;
+            width: 800px;
+          }
+          #temp-export-container .header {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+          }
+          #temp-export-container .header-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 4px;
+          }
+          #temp-export-container .header-subtitle {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+            font-weight: 600;
+          }
+          #temp-export-container .meta-grid {
+            display: grid;
+            grid-template-cols: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+            font-size: 13px;
+          }
+          #temp-export-container .meta-item {
+            display: flex;
+            flex-direction: column;
+          }
+          #temp-export-container .meta-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+            font-weight: 700;
+            margin-bottom: 2px;
+          }
+          #temp-export-container .meta-value {
+            font-weight: 600;
+            color: #1f2937;
+          }
+          #temp-export-container .section-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            color: #374151;
+            margin-top: 24px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 6px;
+          }
+          #temp-export-container .code-block {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #334155;
+            margin-bottom: 24px;
+          }
+          #temp-export-container .terminal-block {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-all;
+            text-indent: 0px !important;
+            margin-left: 0px !important;
+          }
+          #temp-export-container .terminal-block span { color: #f1f5f9; }
+          #temp-export-container .terminal-block .text-brand-blue { color: #3b82f6 !important; }
+          #temp-export-container .terminal-block .text-brand-blue-neon { color: #38bdf8 !important; }
+          #temp-export-container .terminal-block .text-emerald-400 { color: #34d399 !important; font-weight: bold; }
+          #temp-export-container .terminal-block .text-amber-400 { color: #fbbf24 !important; font-weight: bold; }
+          #temp-export-container .terminal-block .text-red-500 { color: #f87171 !important; font-weight: bold; }
+          #temp-export-container .terminal-block .text-brand-text-dim { color: #94a3b8 !important; }
+        </style>
+        <div class="header">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <div class="header-title">Generated by SciCalcX</div>
+              <div class="header-subtitle">Verified Code & Output Execution</div>
+            </div>
+            <div style="text-align: right; font-size: 10px; color: #94a3b8; font-family: monospace; font-weight: bold; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 4px;">
+              SECURE ACADEMIC EXPORT
+            </div>
+          </div>
+          
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Student Name</span>
+              <span class="meta-value">${escapeHTML(studentName)}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Roll Number</span>
+              <span class="meta-value">${escapeHTML(rollNumber)}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Topic / Challenge</span>
+              <span class="meta-value">${escapeHTML(activeLessonTitle)} &mdash; ${escapeHTML(activeChallengeTitle)}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Date & Time</span>
+              <span class="meta-value">${formattedDateTime}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="section-title">Source Code (${activeLanguage.toUpperCase()})</div>
+        <div class="code-block">
+          ${formattedCodeLines}
+        </div>
+        
+        <div class="section-title">Terminal Console Output</div>
+        <div class="terminal-block">${terminalHTML || '<span class="text-brand-text-dim">// No execution logs available.</span>'}</div>
+        
+        <div style="margin-top: 30px; text-align: center; font-size: 10px; color: #94a3b8; font-family: monospace; border-top: 1px dashed #e2e8f0; padding-top: 15px;">
+          This document was automatically generated by SciCalcX Code Tutor & Online Compiler. Programs execute via isolated cloud sandboxes (Judge0 CE / Wandbox).
+        </div>
+      `;
+
+      // 1. Attach to DOM
+      document.body.appendChild(tempContainer);
+
+      // Temporarily disable global/cross-origin stylesheets to prevent html2canvas crashes on modern CSS parsing
+      try {
+        const stylesAndLinks = document.querySelectorAll('link[rel="stylesheet"], style');
+        stylesAndLinks.forEach((el) => {
+          if (el.parentNode === tempContainer || el.closest('#temp-export-container')) {
+            return;
+          }
+          const sheetEl = el as HTMLLinkElement | HTMLStyleElement;
+          disabledSheets.push({
+            sheet: sheetEl,
+            wasEnabled: !sheetEl.disabled
+          });
+          sheetEl.disabled = true;
+        });
+      } catch (styleErr) {
+        console.warn('Style pre-processing warning:', styleErr);
+      }
+
+      // 3. Await Capture
+      const canvas = await html2canvasLib(tempContainer, {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        backgroundColor: '#ffffff'
+      });
+
+      const imgData = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      const safeName = studentName.replace(/[^a-zA-Z0-9_-]/g, '_');
+      link.download = `${safeName}_Assignment.png`;
+      link.href = imgData;
+      link.click();
+
+      closeExportModal();
+    } catch (err: any) {
+      console.error(err);
+      alert('Error rendering assignment image: ' + (err.message || err));
+    } finally {
+      // Restore disabled stylesheets
+      try {
+        disabledSheets.forEach(({ sheet, wasEnabled }) => {
+          sheet.disabled = !wasEnabled;
+        });
+      } catch (restoreErr) {
+        console.error('Style post-processing restore warning:', restoreErr);
+      }
+
+      if (tempContainer && tempContainer.parentNode) {
+        document.body.removeChild(tempContainer);
+      }
+      btnGenerateImage.disabled = false;
+      btnGenerateText.innerHTML = originalText;
+    }
+  });
+
+  // Vertical resizing logic for console containers
+  function makeVerticalResizable(resizerId, containerId, isBottomElement = true) {
+    const resizer = document.getElementById(resizerId);
+    const container = document.getElementById(containerId);
+    if (!resizer || !container) return;
+
+    resizer.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      const startY = e.clientY;
+      const startHeight = container.getBoundingClientRect().height;
+
+      function onMouseMove(moveEvent) {
+        const deltaY = moveEvent.clientY - startY;
+        const newHeight = isBottomElement ? startHeight - deltaY : startHeight + deltaY;
+        
+        // Boundaries: minimum height of 60px, max of 600px
+        if (newHeight >= 60 && newHeight <= 600) {
+          container.style.height = `${newHeight}px`;
+        }
+      }
+
+      function onMouseUp() {
+        document.removeEventListener('mousemove', onMouseMove);
+        document.removeEventListener('mouseup', onMouseUp);
+      }
+
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', onMouseUp);
+    });
+  }
+
+  // Initialize resizable terminals
+  makeVerticalResizable('normal-terminal-resizer', 'normal-terminal-container', true);
+  makeVerticalResizable('fullscreen-terminal-resizer', 'fullscreen-terminal-pane', true);
+
+  // Run Startup
+  initWorkspace();
+</script>

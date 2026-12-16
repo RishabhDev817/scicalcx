@@ -1,0 +1,7 @@
+# Robots.txt file for SciCalcX.com
+User-agent: *
+Allow: /
+
+# Sitemap Links
+Sitemap: https://scicalcx.com/sitemap-index.xml
+Sitemap: https://scicalcx.com/sitemap.xml

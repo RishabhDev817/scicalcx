@@ -1,0 +1,521 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations } from '../../i18n/utils';
+import type { SupportedLanguage } from '../../i18n/ui';
+import { LOCALES, formatNumber } from '../../lib/numfmt';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+
+const categories = [
+  { id: 'length', label: t('converter.cat.length') },
+  { id: 'mass', label: t('converter.cat.mass') },
+  { id: 'temperature', label: t('converter.cat.temperature') },
+  { id: 'speed', label: t('converter.cat.speed') },
+  { id: 'area', label: t('converter.cat.area') },
+  { id: 'volume', label: t('converter.cat.volume') },
+  { id: 'time', label: t('converter.cat.time') },
+  { id: 'data', label: t('converter.cat.data') },
+];
+
+const unitNames: Record<string, string> = {
+  in: t('converter.unit.in'),
+  ft: t('converter.unit.ft'),
+  yd: t('converter.unit.yd'),
+  mi: t('converter.unit.mi'),
+  t: t('converter.unit.t'),
+  oz: t('converter.unit.oz'),
+  lb: t('converter.unit.lb'),
+  ms: t('converter.unit.ms'),
+  s: t('converter.unit.s'),
+  min: t('converter.unit.min'),
+  h: t('converter.unit.h'),
+  day: t('converter.unit.day'),
+  week: t('converter.unit.week'),
+  kmh: t('converter.unit.km/h'),
+  mph: t('converter.unit.mph'),
+  kn: t('converter.unit.kn'),
+  ha: t('converter.unit.ha'),
+  ac: t('converter.unit.ac'),
+  tsp: t('converter.unit.tsp'),
+  tbsp: t('converter.unit.tbsp'),
+  cup: t('converter.unit.cup'),
+  gal: t('converter.unit.gal(US)'),
+};
+
+const speedMsLabel = t('converter.unit.m/s');
+const copyLabel = t('converter.copy');
+const copiedLabel = t('converter.copied');
+const hasNativeDigits = Boolean(LOCALES[lang]?.nativeNu);
+const defaultInputValue = formatNumber(1, lang);
+const inputPlaceholder = formatNumber(12.5, lang);
+const defaultOutputValue = formatNumber(0.6213711922, lang);
+---
+
+<Layout
+  activeTab="converter"
+  lang={lang}
+  title={t('meta.converter.title')}
+  description={t('meta.converter.desc')}
+  keywords={t('meta.converter.keywords')}
+>
+  <div class="w-full max-w-4xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
+        {t('converter.eyebrow')}
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight text-brand-text">
+        {t('converter.heading')}<span class="text-brand-blue">.</span>
+      </h1>
+      <p class="text-sm sm:text-base text-brand-text-muted max-w-prose">
+        {t('converter.intro')}
+      </p>
+    </div>
+
+    <!-- Category Selector -->
+    <div id="category-tabs" class="flex flex-wrap gap-2" aria-label={t('converter.heading')}>
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-category={cat.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class={`cat-btn px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
+            idx === 0
+              ? 'bg-brand-blue text-white border-brand-blue font-semibold shadow-sm'
+              : 'bg-brand-gray-dark/60 text-brand-text-muted border-brand-border hover:text-brand-text hover:border-brand-blue/60'
+          }`}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Main Converter Card -->
+    <div class="border border-brand-border bg-brand-gray-dark/60 rounded-xl p-5 sm:p-6 space-y-5 shadow-lg">
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-end">
+        <!-- Value & From -->
+        <div class="space-y-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="conv-input" class="text-xs font-mono uppercase tracking-wider text-brand-text-dim">
+              {t('converter.value')}
+            </label>
+            <input
+              id="conv-input"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              aria-label={t('converter.value')}
+              value={defaultInputValue}
+              placeholder={inputPlaceholder}
+              class="w-full bg-brand-black border border-brand-border rounded-lg px-3.5 py-2.5 font-mono text-base text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/30"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="conv-from" class="text-xs font-mono uppercase tracking-wider text-brand-text-dim">
+              {t('converter.from')}
+            </label>
+            <select
+              id="conv-from"
+              class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2.5 font-mono text-base sm:text-sm text-brand-text focus:outline-none focus:border-brand-blue cursor-pointer"
+            ></select>
+          </div>
+        </div>
+
+        <!-- Swap Button -->
+        <div class="flex justify-center md:pb-1">
+          <button
+            id="btn-swap"
+            type="button"
+            aria-label={t('converter.swap')}
+            title={t('converter.swap')}
+            class="px-3 py-2.5 rounded-lg border border-brand-border bg-brand-gray-light/60 text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors font-mono text-sm cursor-pointer"
+          >
+            ⇄
+          </button>
+        </div>
+
+        <!-- Result & To -->
+        <div class="space-y-3">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-brand-text-dim">
+                {t('converter.result')}
+              </span>
+              <div class="flex items-center gap-1.5">
+                {hasNativeDigits && (
+                  <button
+                    id="btn-native-digits"
+                    type="button"
+                    aria-pressed="false"
+                    class="text-xs font-mono px-2 py-0.5 rounded border border-brand-border bg-brand-gray-light/60 text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors cursor-pointer"
+                  >
+                    {t('converter.nativeDigits')}
+                  </button>
+                )}
+                <button
+                  id="btn-copy-result"
+                  type="button"
+                  class="text-xs font-mono px-2 py-0.5 rounded border border-brand-border bg-brand-gray-light/60 text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors cursor-pointer"
+                >
+                  {copyLabel}
+                </button>
+              </div>
+            </div>
+            <div
+              class="w-full bg-brand-black/80 border border-brand-border rounded-lg px-3.5 py-2.5 font-mono text-base font-bold text-brand-blue-neon flex items-baseline justify-between gap-2 min-h-[46px]"
+              aria-live="polite"
+            >
+              <span id="conv-output" class="truncate">{defaultOutputValue}</span>
+              <span id="conv-output-unit" class="text-xs font-normal text-brand-text-muted shrink-0">mi</span>
+            </div>
+            <div id="conv-readable" class="text-[11px] font-mono text-brand-text-muted min-h-[16px]"></div>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="conv-to" class="text-xs font-mono uppercase tracking-wider text-brand-text-dim">
+              {t('converter.to')}
+            </label>
+            <select
+              id="conv-to"
+              class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2.5 font-mono text-base sm:text-sm text-brand-text focus:outline-none focus:border-brand-blue cursor-pointer"
+            ></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Conversions Table -->
+    <div class="border border-brand-border bg-brand-gray-dark/40 rounded-xl p-5 space-y-3">
+      <h2 class="text-xs font-mono uppercase tracking-wider text-brand-text-muted font-semibold">
+        {t('converter.common')}
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left font-mono text-xs">
+          <tbody id="common-conversions-body" class="divide-y divide-brand-border/40">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ unitNames, speedMsLabel, copyLabel, copiedLabel }} is:inline>
+    window.__CONVERTER_I18N__ = { unitNames, speedMsLabel, copyLabel, copiedLabel };
+  </script>
+
+  <script>
+    import { CATEGORIES, convert, type UnitCategory } from '../../lib/units';
+    import { LOCALES, formatNumber, formatReadable, parseLocalizedNumber } from '../../lib/numfmt';
+
+    interface CategoryDefaults {
+      defaultFrom: string;
+      defaultTo: string;
+      common: [number, string, string][];
+    }
+
+    const CATEGORY_DEFAULTS: Record<UnitCategory, CategoryDefaults> = {
+      length: {
+        defaultFrom: 'km',
+        defaultTo: 'mi',
+        common: [
+          [1, 'mi', 'km'],
+          [1, 'km', 'mi'],
+          [1, 'ft', 'm'],
+          [1, 'm', 'ft'],
+          [1, 'in', 'cm'],
+        ],
+      },
+      mass: {
+        defaultFrom: 'kg',
+        defaultTo: 'lb',
+        common: [
+          [1, 'kg', 'lb'],
+          [1, 'lb', 'kg'],
+          [1, 'oz', 'g'],
+          [1, 't', 'kg'],
+          [100, 'g', 'oz'],
+        ],
+      },
+      temperature: {
+        defaultFrom: 'C',
+        defaultTo: 'F',
+        common: [
+          [0, 'C', 'F'],
+          [100, 'C', 'F'],
+          [-40, 'C', 'F'],
+          [0, 'K', 'C'],
+          [25, 'C', 'K'],
+        ],
+      },
+      speed: {
+        defaultFrom: 'kmh',
+        defaultTo: 'mph',
+        common: [
+          [100, 'kmh', 'mph'],
+          [60, 'mph', 'kmh'],
+          [1, 'ms', 'kmh'],
+          [1, 'kn', 'kmh'],
+          [10, 'ms', 'mph'],
+        ],
+      },
+      area: {
+        defaultFrom: 'm2',
+        defaultTo: 'ft2',
+        common: [
+          [1, 'm2', 'ft2'],
+          [1, 'ha', 'ac'],
+          [1, 'ac', 'm2'],
+          [1, 'km2', 'ha'],
+          [1, 'ft2', 'cm2'],
+        ],
+      },
+      volume: {
+        defaultFrom: 'l',
+        defaultTo: 'gal',
+        common: [
+          [1, 'gal', 'l'],
+          [1, 'l', 'ml'],
+          [1, 'cup', 'ml'],
+          [1, 'm3', 'l'],
+          [1, 'tbsp', 'ml'],
+        ],
+      },
+      time: {
+        defaultFrom: 'h',
+        defaultTo: 'min',
+        common: [
+          [60, 'min', 'h'],
+          [1, 'h', 's'],
+          [1, 'day', 'h'],
+          [1, 'week', 'day'],
+          [1000, 'ms', 's'],
+        ],
+      },
+      data: {
+        defaultFrom: 'GB',
+        defaultTo: 'MB',
+        common: [
+          [1, 'GiB', 'MB'],
+          [1, 'GB', 'MB'],
+          [1, 'TB', 'GB'],
+          [1, 'MiB', 'KB'],
+          [1, 'KB', 'B'],
+        ],
+      },
+    };
+
+    const i18n = (window as unknown as {
+      __CONVERTER_I18N__: {
+        unitNames: Record<string, string>;
+        speedMsLabel: string;
+        copyLabel: string;
+        copiedLabel: string;
+      };
+    }).__CONVERTER_I18N__;
+
+    const pageLang = document.documentElement.lang || 'en';
+    const hasNativeSupport = Boolean(LOCALES[pageLang]?.nativeNu);
+    const NATIVE_STORAGE_KEY = 'scicalcx_native_digits';
+    const CAT_STORAGE_KEY = 'scicalcx_conv_cat';
+    let useNativeDigits = hasNativeSupport && localStorage.getItem(NATIVE_STORAGE_KEY) === '1';
+
+    const inputEl = document.getElementById('conv-input') as HTMLInputElement;
+    const fromEl = document.getElementById('conv-from') as HTMLSelectElement;
+    const toEl = document.getElementById('conv-to') as HTMLSelectElement;
+    const outputEl = document.getElementById('conv-output') as HTMLElement;
+    const outputUnitEl = document.getElementById('conv-output-unit') as HTMLElement;
+    const readableEl = document.getElementById('conv-readable') as HTMLElement;
+    const nativeBtn = document.getElementById('btn-native-digits') as HTMLButtonElement | null;
+    const swapBtn = document.getElementById('btn-swap') as HTMLButtonElement;
+    const copyBtn = document.getElementById('btn-copy-result') as HTMLButtonElement;
+    const commonBody = document.getElementById('common-conversions-body') as HTMLElement;
+    const catButtons = document.querySelectorAll<HTMLButtonElement>('.cat-btn');
+
+    let currentCategory: UnitCategory = 'length';
+    let lastPlainResult = '';
+
+    function unitSymbol(id: string, category: UnitCategory): string {
+      if (category === 'speed' && id === 'ms') return 'm/s';
+      if (category === 'speed' && id === 'kmh') return 'km/h';
+      return id;
+    }
+
+    function formatUnitOption(id: string, category: UnitCategory): string {
+      const sym = unitSymbol(id, category);
+      const name = category === 'speed' && id === 'ms' ? i18n.speedMsLabel : i18n.unitNames[id];
+      return name ? `${name} (${sym})` : sym;
+    }
+
+    function syncNativeToggleUI() {
+      if (!nativeBtn) return;
+      nativeBtn.setAttribute('aria-pressed', useNativeDigits ? 'true' : 'false');
+      nativeBtn.className = `text-xs font-mono px-2 py-0.5 rounded border transition-colors cursor-pointer ${
+        useNativeDigits
+          ? 'border-brand-blue bg-brand-blue text-white font-semibold'
+          : 'border-brand-border bg-brand-gray-light/60 text-brand-text-muted hover:text-brand-text hover:border-brand-blue'
+      }`;
+    }
+
+    function populateSelects(category: UnitCategory) {
+      const unitIds = CATEGORIES[category];
+      const defaults = CATEGORY_DEFAULTS[category];
+      fromEl.textContent = '';
+      toEl.textContent = '';
+
+      for (const unitId of unitIds) {
+        const label = formatUnitOption(unitId, category);
+        const optFrom = document.createElement('option');
+        optFrom.value = unitId;
+        optFrom.textContent = label;
+        fromEl.appendChild(optFrom);
+
+        const optTo = document.createElement('option');
+        optTo.value = unitId;
+        optTo.textContent = label;
+        toEl.appendChild(optTo);
+      }
+
+      fromEl.value = defaults.defaultFrom;
+      toEl.value = defaults.defaultTo;
+    }
+
+    function renderCommonTable(category: UnitCategory) {
+      const rows = CATEGORY_DEFAULTS[category].common;
+      commonBody.textContent = '';
+
+      for (const [val, from, to] of rows) {
+        const res = convert(val, from, to, category);
+        const tr = document.createElement('tr');
+
+        const tdLeft = document.createElement('td');
+        tdLeft.className = 'py-2 pr-4 text-brand-text-muted';
+        tdLeft.textContent = `${formatNumber(val, pageLang, { native: useNativeDigits })} ${unitSymbol(from, category)}`;
+
+        const tdEq = document.createElement('td');
+        tdEq.className = 'py-2 px-2 text-brand-text-dim';
+        tdEq.textContent = '=';
+
+        const tdRight = document.createElement('td');
+        tdRight.className = 'py-2 pl-4 text-brand-text font-semibold text-right';
+        tdRight.textContent = `${formatNumber(res, pageLang, { native: useNativeDigits })} ${unitSymbol(to, category)}`;
+
+        tr.appendChild(tdLeft);
+        tr.appendChild(tdEq);
+        tr.appendChild(tdRight);
+        commonBody.appendChild(tr);
+      }
+    }
+
+    function updateResult() {
+      const toUnit = toEl.value;
+      const toSym = unitSymbol(toUnit, currentCategory);
+      outputUnitEl.textContent = toSym;
+
+      const num = parseLocalizedNumber(inputEl.value, pageLang);
+      if (Number.isNaN(num)) {
+        inputEl.setAttribute('aria-invalid', 'true');
+        outputEl.textContent = '—';
+        readableEl.textContent = '';
+        lastPlainResult = '';
+        return;
+      }
+
+      inputEl.removeAttribute('aria-invalid');
+      const converted = convert(num, fromEl.value, toUnit, currentCategory);
+      if (!Number.isFinite(converted)) {
+        outputEl.textContent = '—';
+        readableEl.textContent = '';
+        lastPlainResult = '';
+        return;
+      }
+
+      outputEl.textContent = formatNumber(converted, pageLang, { native: useNativeDigits });
+      readableEl.textContent = formatReadable(converted, pageLang);
+      lastPlainResult = `${converted} ${toSym}`;
+    }
+
+    function selectCategory(category: UnitCategory) {
+      currentCategory = category;
+      try {
+        localStorage.setItem(CAT_STORAGE_KEY, category);
+      } catch {
+        // Storage unavailable
+      }
+      catButtons.forEach((btn) => {
+        const active = btn.dataset.category === category;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = `cat-btn px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
+          active
+            ? 'bg-brand-blue text-white border-brand-blue font-semibold shadow-sm'
+            : 'bg-brand-gray-dark/60 text-brand-text-muted border-brand-border hover:text-brand-text hover:border-brand-blue/60'
+        }`;
+      });
+      populateSelects(category);
+      renderCommonTable(category);
+      updateResult();
+    }
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.category as UnitCategory | undefined;
+        if (cat && CATEGORIES[cat]) {
+          selectCategory(cat);
+        }
+      });
+    });
+
+    inputEl.addEventListener('input', updateResult);
+    fromEl.addEventListener('change', updateResult);
+    toEl.addEventListener('change', updateResult);
+
+    swapBtn.addEventListener('click', () => {
+      const prevFrom = fromEl.value;
+      fromEl.value = toEl.value;
+      toEl.value = prevFrom;
+      updateResult();
+    });
+
+    if (nativeBtn) {
+      nativeBtn.addEventListener('click', () => {
+        useNativeDigits = !useNativeDigits;
+        try {
+          localStorage.setItem(NATIVE_STORAGE_KEY, useNativeDigits ? '1' : '0');
+        } catch {
+          // Storage unavailable
+        }
+        syncNativeToggleUI();
+        renderCommonTable(currentCategory);
+        updateResult();
+      });
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      if (!lastPlainResult) return;
+      try {
+        await navigator.clipboard.writeText(lastPlainResult);
+        copyBtn.textContent = i18n.copiedLabel;
+        setTimeout(() => {
+          copyBtn.textContent = i18n.copyLabel;
+        }, 1500);
+      } catch {
+        // Clipboard unavailable in insecure context
+      }
+    });
+
+    let initialCat: UnitCategory = 'length';
+    try {
+      const saved = localStorage.getItem(CAT_STORAGE_KEY) as UnitCategory | null;
+      if (saved && CATEGORIES[saved]) {
+        initialCat = saved;
+      }
+    } catch {
+      // Storage unavailable
+    }
+
+    syncNativeToggleUI();
+    selectCategory(initialCat);
+  </script>
+</Layout>

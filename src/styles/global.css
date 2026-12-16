@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@custom-variant light (.light &);
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-black: #0f1319;
+  --color-brand-gray-dark: #151a22;
+  --color-brand-gray-light: #1b212b;
+  --color-brand-gray-hover: #232a36;
+  --color-brand-border: #2a3140;
+  --color-brand-border-hover: #384050;
+  --color-brand-border-strong: #4a5468;
+  
+  /* TradingView Precision Action Blue */
+  --color-brand-blue: #6aa8f7;
+  --color-brand-blue-hover: #4d94f2;
+  --color-brand-blue-neon: #7db4f8;
+
+  /* Wolfram Computational Orange & Teal */
+  --color-brand-orange: #f0801f;
+  --color-brand-orange-hover: #f59640;
+  --color-brand-teal: #2a7eb9;
+  --color-brand-teal-hover: #3593d6;
+
+  /* Raycast / TradingView Semantic Signals */
+  --color-brand-red: #f23645;
+  --color-brand-red-hover: #d82b39;
+  --color-brand-green: #59d499;
+  --color-brand-green-hover: #4ac087;
+
+  /* Wolfram Atmospheric Depth */
+  --color-brand-surface-math: #121a2b;
+  --color-brand-surface-math-border: #26334f;
+  --color-brand-formula: #b0ccec;
+
+  /* Text & Ink Tokens (High-Contrast Clear Hierarchy) */
+  --color-brand-text: #e6eaf0;
+  --color-brand-text-muted: #b4bfce;
+  --color-brand-text-dim: #8d99ab;
+
+  --font-sans: "Inter", "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07080a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e222a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d3340;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Light Mode overrides */
+html.light {
+  --color-brand-black: #faf8f5;
+  --color-brand-gray-dark: #f3f0ea;
+  --color-brand-gray-light: #ece8e0;
+  --color-brand-gray-hover: #e4dfd5;
+  --color-brand-border: #d9d3c7;
+  --color-brand-border-hover: #c8c0b0;
+  --color-brand-border-strong: #a89f8d;
+  --color-brand-blue: #1a66d1;
+  --color-brand-blue-hover: #1456ae;
+  --color-brand-blue-neon: #1a66d1;
+  --color-brand-orange: #b54f08;
+  --color-brand-orange-hover: #9a4206;
+  --color-brand-teal: #2a7eb9;
+  --color-brand-teal-hover: #1557b0;
+  --color-brand-red: #d32f2f;
+  --color-brand-green: #2e7d32;
+  --color-brand-surface-math: #f1eee7;
+  --color-brand-surface-math-border: #d9d3c7;
+  --color-brand-formula: #004085;
+  --color-brand-text: #1f2430;
+  --color-brand-text-muted: #4a5160;
+  --color-brand-text-dim: #667085;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f8f9fa;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #dee2e6;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #ced4da;
+}
+
+/* Global Reset overrides */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-brand-black);
+  color: var(--color-brand-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Raycast Tactile Keycap Utility Classes */
+.keycap-tactile {
+  background: linear-gradient(180deg, #171920 0%, #0f1116 100%);
+  border: 1px solid #1e222a;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.45);
+  transition: all 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+.keycap-tactile:hover {
+  background: linear-gradient(180deg, #20242e 0%, #15181f 100%);
+  border-color: #2d3340;
+}
+.keycap-tactile:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.65);
+}
+
+html.light .keycap-tactile {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f3f5 100%);
+  border: 1px solid #dee2e6;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+html.light .keycap-tactile:hover {
+  background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+  border-color: #ced4da;
+}
+html.light .keycap-tactile:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* Raycast / Command Palette <kbd> Token */
+.kbd-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--color-brand-text-muted);
+  background-color: #12141a;
+  border: 1px solid #242934;
+  border-radius: 4px;
+  box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.4);
+}
+html.light .kbd-shortcut {
+  background-color: #e9ecef;
+  border-color: #ced4da;
+  color: #495057;
+  box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Theme-adaptable Token Matching Styles (Clean & High-Contrast) */
+.token-number {
+  color: #ffffff;
+  font-weight: 500;
+}
+html.light .token-number {
+  color: #0f141c;
+}
+.token-constant {
+  color: #60a5fa;
+  font-weight: 500;
+}
+html.light .token-constant {
+  color: #0284c7;
+}
+.token-function {
+  color: #93c5fd;
+  font-weight: 500;
+}
+html.light .token-function {
+  color: #0369a1;
+}
+.token-operator {
+  color: #ff851a;
+  font-weight: 600;
+}
+html.light .token-operator {
+  color: #ea580c;
+}
+.token-paren-match {
+  color: #cbd5e1;
+}
+html.light .token-paren-match {
+  color: #334155;
+}
+.token-paren-error {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.focus-compute-orange:focus-within {
+  border-color: #ff6c00;
+  box-shadow: 0 0 10px rgba(255, 108, 0, 0.25);
+  transition: all 0.2s ease-in-out;
+}
+
+.hover-glow:hover {
+  border-color: #2d3340;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.04);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

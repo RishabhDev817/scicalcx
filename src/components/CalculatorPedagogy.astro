@@ -1,0 +1,408 @@
+---
+import type { SupportedLanguage } from '../i18n/ui';
+import { useTranslatedPath } from '../i18n/utils';
+
+export interface WorkedStep {
+  label: string;
+  expression: string;
+  note: string;
+}
+
+export interface RelatedTool {
+  title: string;
+  desc: string;
+  href: string;
+  badge: string;
+}
+
+interface Props {
+  lang?: SupportedLanguage;
+  conceptTitle: string;
+  conceptBadge: string;
+  conceptDescription: string[];
+  howToSteps: string[];
+  formulas: { title: string; math: string; explanation: string }[];
+  workedExample: {
+    title: string;
+    input: string;
+    steps: WorkedStep[];
+    result: string;
+    explanation: string;
+  };
+  howItWorks: {
+    title: string;
+    paragraphs: string[];
+  };
+  limitations: {
+    title: string;
+    points: string[];
+  };
+  commonMistakes: {
+    mistake: string;
+    fix: string;
+  }[];
+  useCases: {
+    title: string;
+    desc: string;
+  }[];
+  relatedTools: RelatedTool[];
+}
+
+const {
+  lang = 'en',
+  conceptTitle,
+  conceptBadge,
+  conceptDescription,
+  howToSteps,
+  formulas,
+  workedExample,
+  howItWorks,
+  limitations,
+  commonMistakes,
+  useCases,
+  relatedTools,
+} = Astro.props;
+
+const translatePath = useTranslatedPath(lang);
+
+const labels = {
+  en: {
+    howToBadge: 'Step-by-Step Instructions',
+    howToTitle: 'How to Use This Calculator',
+    formulaBadge: 'Formal Methodology',
+    formulaTitle: 'Underlying Mathematical Formulas',
+    exampleBadge: 'Practical Application',
+    stepExecution: 'Step-by-Step Execution:',
+    inputLabel: 'INPUT:',
+    resultLabel: 'RESULT:',
+    mechanicsBadge: 'Implementation Mechanics',
+    trapsTitle: 'Common User Traps & Fixes',
+    useCasesBadge: 'Applications',
+    useCasesTitle: 'Real-World Engineering & Science Applications',
+    toolsBadge: 'Tool Ecosystem',
+    toolsTitle: 'Related Computational Tools & Guides',
+    openTool: 'Open Tool',
+  },
+  es: {
+    howToBadge: 'Instrucciones Paso a Paso',
+    howToTitle: 'Cómo Usar Esta Calculadora',
+    formulaBadge: 'Metodología Formal',
+    formulaTitle: 'Fórmulas Matemáticas Subyacentes',
+    exampleBadge: 'Aplicación Práctica',
+    stepExecution: 'Ejecución Paso a Paso:',
+    inputLabel: 'ENTRADA:',
+    resultLabel: 'RESULTADO:',
+    mechanicsBadge: 'Mecánica de Implementación',
+    trapsTitle: 'Errores Habituales y Soluciones',
+    useCasesBadge: 'Aplicaciones',
+    useCasesTitle: 'Aplicaciones en Ingeniería y Ciencia',
+    toolsBadge: 'Ecosistema de Herramientas',
+    toolsTitle: 'Herramientas y Guías Relacionadas',
+    openTool: 'Abrir Herramienta',
+  },
+  fr: {
+    howToBadge: 'Instructions Étape par Étape',
+    howToTitle: 'Comment Utiliser Cette Calculatrice',
+    formulaBadge: 'Méthodologie Formelle',
+    formulaTitle: 'Formules Mathématiques Sous-jacentes',
+    exampleBadge: 'Application Pratique',
+    stepExecution: 'Exécution Étape par Étape :',
+    inputLabel: 'ENTRÉE :',
+    resultLabel: 'RÉSULTAT :',
+    mechanicsBadge: 'Mécanique d\'Implémentation',
+    trapsTitle: 'Erreurs Courantes et Solutions',
+    useCasesBadge: 'Applications',
+    useCasesTitle: 'Applications en Ingénierie et Sciences',
+    toolsBadge: 'Écosystème d\'Outils',
+    toolsTitle: 'Outils et Guides Connexes',
+    openTool: 'Ouvrir l\'Outil',
+  },
+  de: {
+    howToBadge: 'Schritt-für-Schritt-Anleitung',
+    howToTitle: 'Bedienung dieses Rechners',
+    formulaBadge: 'Formale Methodik',
+    formulaTitle: 'Zugrunde liegende mathematische Formeln',
+    exampleBadge: 'Praktische Anwendung',
+    stepExecution: 'Schritt-für-Schritt-Berechnung:',
+    inputLabel: 'EINGABE:',
+    resultLabel: 'ERGEBNIS:',
+    mechanicsBadge: 'Implementierungsdetails',
+    trapsTitle: 'Häufige Fehler und Lösungen',
+    useCasesBadge: 'Anwendungsbereiche',
+    useCasesTitle: 'Praktische Anwendungen in Technik & Wissenschaft',
+    toolsBadge: 'Werkzeug-Ökosystem',
+    toolsTitle: 'Verwandte Rechenwerkzeuge & Anleitungen',
+    openTool: 'Werkzeug öffnen',
+  },
+  ja: {
+    howToBadge: 'ステップバイステップの手順',
+    howToTitle: 'この計算ツールの使い方',
+    formulaBadge: '計算手法・数式モデル',
+    formulaTitle: '基礎となる数学的公式',
+    exampleBadge: '実践的な適用例',
+    stepExecution: 'ステップごとの計算プロセス:',
+    inputLabel: '入力:',
+    resultLabel: '結果:',
+    mechanicsBadge: 'アルゴリズムと内部実装',
+    trapsTitle: 'よくある誤りと回避策',
+    useCasesBadge: '応用分野',
+    useCasesTitle: '工学・科学分野における実世界での応用',
+    toolsBadge: 'ツールエコシステム',
+    toolsTitle: '関連する計算スイートとガイド',
+    openTool: 'ツールを開く',
+  },
+  nl: {
+    howToBadge: 'Stap-voor-stap Instructies',
+    howToTitle: 'Hoe Deze Rekenmachine te Gebruiken',
+    formulaBadge: 'Formele Methodologie',
+    formulaTitle: 'Onderliggende Wiskundige Formules',
+    exampleBadge: 'Praktische Toepassing',
+    stepExecution: 'Stap-voor-stap Uitvoering:',
+    inputLabel: 'INVOER:',
+    resultLabel: 'RESULTAAT:',
+    mechanicsBadge: 'Implementatiemechanismen',
+    trapsTitle: 'Veelvoorkomende Valkuilen & Oplossingen',
+    useCasesBadge: 'Toepassingen',
+    useCasesTitle: 'Praktijktoepassingen in Techniek & Wetenschap',
+    toolsBadge: 'Gereedschapsecosysteem',
+    toolsTitle: 'Verwante Rekenhulpmiddelen & Gidsen',
+    openTool: 'Tool Openen',
+  },
+  pt: {
+    howToBadge: 'Instruções Passo a Passo',
+    howToTitle: 'Como Usar Esta Calculadora',
+    formulaBadge: 'Metodologia Formal',
+    formulaTitle: 'Fórmulas Matemáticas Subjacentes',
+    exampleBadge: 'Aplicação Prática',
+    stepExecution: 'Execução Passo a Passo:',
+    inputLabel: 'ENTRADA:',
+    resultLabel: 'RESULTADO:',
+    mechanicsBadge: 'Mecânica de Implementação',
+    trapsTitle: 'Erros Comuns e Soluções',
+    useCasesBadge: 'Aplicações',
+    useCasesTitle: 'Aplicações Práticas em Engenharia e Ciência',
+    toolsBadge: 'Ecossistema de Ferramentas',
+    toolsTitle: 'Ferramentas e Guias Computacionais Relacionados',
+    openTool: 'Abrir Ferramenta',
+  },
+  ko: {
+    howToBadge: '단계별 사용 지침',
+    howToTitle: '이 계산기 사용 방법',
+    formulaBadge: '수학적 방법론',
+    formulaTitle: '기반 수학 공식',
+    exampleBadge: '실제 적용 예제',
+    stepExecution: '단계별 계산 과정:',
+    inputLabel: '입력:',
+    resultLabel: '결과:',
+    mechanicsBadge: '구현 메커니즘 및 알고리즘',
+    trapsTitle: '자주 발생하는 실수와 해결책',
+    useCasesBadge: '활용 분야',
+    useCasesTitle: '실제 공학 및 과학 분야 응용',
+    toolsBadge: '도구 생태계',
+    toolsTitle: '관련 계산 도구 및 가이드',
+    openTool: '도구 열기',
+  },
+  it: {
+    howToBadge: 'Istruzioni Passo-Passo',
+    howToTitle: 'Come Usare Questa Calcolatrice',
+    formulaBadge: 'Metodologia Formale',
+    formulaTitle: 'Formule Matematiche Sottostanti',
+    exampleBadge: 'Applicazione Pratica',
+    stepExecution: 'Esecuzione Passo-Passo:',
+    inputLabel: 'INPUT:',
+    resultLabel: 'RISULTATO:',
+    mechanicsBadge: 'Meccanica di Implementazione',
+    trapsTitle: 'Errori Comuni e Soluzioni',
+    useCasesBadge: 'Applicazioni',
+    useCasesTitle: 'Applicazioni Reali in Ingegneria e Scienza',
+    toolsBadge: 'Ecosistema di Strumenti',
+    toolsTitle: 'Strumenti e Guide Computazionali Correlati',
+    openTool: 'Apri Strumento',
+  },
+}[lang] || {
+  howToBadge: 'Step-by-Step Instructions',
+  howToTitle: 'How to Use This Calculator',
+  formulaBadge: 'Formal Methodology',
+  formulaTitle: 'Underlying Mathematical Formulas',
+  exampleBadge: 'Practical Application',
+  stepExecution: 'Step-by-Step Execution:',
+  inputLabel: 'INPUT:',
+  resultLabel: 'RESULT:',
+  mechanicsBadge: 'Implementation Mechanics',
+  trapsTitle: 'Common User Traps & Fixes',
+  useCasesBadge: 'Applications',
+  useCasesTitle: 'Real-World Engineering & Science Applications',
+  toolsBadge: 'Tool Ecosystem',
+  toolsTitle: 'Related Computational Tools & Guides',
+  openTool: 'Open Tool',
+};
+---
+
+<div class="w-full space-y-8 font-sans text-xs sm:text-sm text-brand-text-muted mt-8">
+  
+  <!-- 1. What is Concept & Mathematical Foundation -->
+  <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl backdrop-blur-sm">
+    <div class="border-b border-brand-border/40 pb-3">
+      <span class="text-brand-blue-neon font-mono text-xs uppercase tracking-widest block">{conceptBadge}</span>
+      <h2 class="text-lg sm:text-xl font-bold text-brand-text tracking-tight mt-1">{conceptTitle}</h2>
+    </div>
+    <div class="space-y-3 leading-relaxed">
+      {conceptDescription.map((p) => (
+        <p>{p}</p>
+      ))}
+    </div>
+  </section>
+
+  <!-- 2. Step-by-Step How-To Guide -->
+  <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
+    <div class="border-b border-brand-border/40 pb-3">
+      <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest block">{labels.howToBadge}</span>
+      <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{labels.howToTitle}</h2>
+    </div>
+    <ol class="space-y-3 pl-2">
+      {howToSteps.map((step, idx) => (
+        <li class="flex items-start gap-3">
+          <span class="shrink-0 w-6 h-6 rounded-full bg-brand-blue/15 border border-brand-blue/30 text-brand-blue-neon font-mono font-bold text-xs flex items-center justify-center">
+            {idx + 1}
+          </span>
+          <span class="pt-0.5 leading-relaxed">{step}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- 3. Mathematical Formulas & Notation -->
+  <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-5 shadow-xl">
+    <div class="border-b border-brand-border/40 pb-3">
+      <span class="text-brand-blue-neon font-mono text-xs uppercase tracking-widest block">{labels.formulaBadge}</span>
+      <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{labels.formulaTitle}</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {formulas.map((f) => (
+        <div class="border border-brand-border/80 bg-brand-black/60 rounded-lg p-4 space-y-2.5">
+          <h3 class="text-xs font-semibold uppercase font-mono text-brand-text tracking-wider">{f.title}</h3>
+          <div class="p-3 bg-brand-gray-dark/80 border border-brand-border/60 rounded font-mono text-xs text-brand-blue-neon text-center overflow-x-auto select-all">
+            {f.math}
+          </div>
+          <p class="text-xs text-brand-text-dim leading-relaxed">{f.explanation}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. Worked Numerical Example -->
+  <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
+    <div class="border-b border-brand-border/40 pb-3">
+      <span class="text-amber-400 font-mono text-xs uppercase tracking-widest block">{labels.exampleBadge}</span>
+      <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{workedExample.title}</h2>
+    </div>
+    <div class="space-y-4">
+      <div class="p-3.5 bg-brand-black/80 border border-brand-border rounded font-mono text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <div><span class="text-brand-text-dim">{labels.inputLabel}</span> <span class="text-brand-text font-bold">{workedExample.input}</span></div>
+        <div><span class="text-brand-text-dim">{labels.resultLabel}</span> <span class="text-emerald-400 font-bold">{workedExample.result}</span></div>
+      </div>
+      
+      <div class="space-y-2">
+        <h3 class="text-xs font-mono uppercase tracking-wider text-brand-text">{labels.stepExecution}</h3>
+        <div class="border border-brand-border/60 rounded-lg overflow-hidden font-mono text-xs">
+          {workedExample.steps.map((st, i) => (
+            <div class={`p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 ${i % 2 === 0 ? 'bg-brand-black/40' : 'bg-brand-gray-dark/20'} border-b border-brand-border/30 last:border-b-0`}>
+              <span class="text-brand-blue-neon font-semibold text-[11px]">{st.label}</span>
+              <span class="text-brand-text font-bold">{st.expression}</span>
+              <span class="text-brand-text-dim text-[11px]">{st.note}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <p class="text-xs text-brand-text-muted leading-relaxed italic border-l-2 border-brand-blue/50 pl-3">
+        {workedExample.explanation}
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. How the Calculation Works in SciCalcX -->
+  <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
+    <div class="border-b border-brand-border/40 pb-3">
+      <span class="text-brand-blue-neon font-mono text-xs uppercase tracking-widest block">{labels.mechanicsBadge}</span>
+      <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{howItWorks.title}</h2>
+    </div>
+    <div class="space-y-3 leading-relaxed">
+      {howItWorks.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+    </div>
+  </section>
+
+  <!-- 6. Accuracy, Limitations & Common Pitfalls Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Limitations -->
+    <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 space-y-3 shadow-xl">
+      <h3 class="text-sm font-semibold uppercase font-mono text-amber-400 flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> {limitations.title}
+      </h3>
+      <ul class="space-y-2 text-xs text-brand-text-muted list-disc pl-4 leading-relaxed">
+        {limitations.points.map((pt) => (
+          <li>{pt}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Common Mistakes -->
+    <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 space-y-3 shadow-xl">
+      <h3 class="text-sm font-semibold uppercase font-mono text-rose-400 flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> {labels.trapsTitle}
+      </h3>
+      <div class="space-y-2.5 text-xs">
+        {commonMistakes.map((cm) => (
+          <div class="border-b border-brand-border/40 pb-2 last:border-b-0 last:pb-0 space-y-0.5">
+            <div class="text-brand-text font-semibold flex items-center gap-1">
+              <span class="text-rose-400">✕</span> {cm.mistake}
+            </div>
+            <div class="text-brand-text-dim pl-3 flex items-center gap-1">
+              <span class="text-emerald-400">✓</span> {cm.fix}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <!-- 7. Real-World Engineering & Academic Use Cases -->
+  <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
+    <div class="border-b border-brand-border/40 pb-3">
+      <span class="text-brand-blue-neon font-mono text-xs uppercase tracking-widest block">{labels.useCasesBadge}</span>
+      <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{labels.useCasesTitle}</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      {useCases.map((uc) => (
+        <div class="border border-brand-border/60 bg-brand-black/40 rounded-lg p-4 space-y-1.5">
+          <h3 class="text-xs font-semibold text-brand-text font-mono uppercase">{uc.title}</h3>
+          <p class="text-xs text-brand-text-dim leading-relaxed">{uc.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 8. Connected SciCalcX Ecosystem Tools -->
+  <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
+    <div class="border-b border-brand-border/40 pb-3">
+      <span class="text-brand-blue font-mono text-xs uppercase tracking-widest block">{labels.toolsBadge}</span>
+      <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{labels.toolsTitle}</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      {relatedTools.map((tool) => (
+        <a 
+          href={translatePath(tool.href)} 
+          class="border border-brand-border bg-brand-black/50 hover:bg-brand-gray-hover/60 hover:border-brand-border-hover rounded-xl p-4 space-y-2 transition-all block group"
+        >
+          <span class="text-xs font-mono text-brand-blue-neon uppercase tracking-wider block">{tool.badge}</span>
+          <h3 class="text-sm font-semibold text-brand-text group-hover:text-brand-blue-neon transition-colors">{tool.title}</h3>
+          <p class="text-xs text-brand-text-dim line-clamp-2 leading-relaxed">{tool.desc}</p>
+          <span class="text-[11px] font-mono text-brand-blue-neon pt-1 block font-semibold">{labels.openTool} &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+</div>

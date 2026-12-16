@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { useTranslations, useTranslatedPath } from '../../i18n/utils';
+import type { SupportedLanguage } from '../../i18n/ui';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const allPosts = await getCollection('blog');
+const basePosts = allPosts.filter((p) => !p.id.includes('/'));
+basePosts.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
+
+const displayItems = lang === 'en'
+  ? basePosts.map((post) => ({ post, href: translatePath(`/blog/${post.id}`) }))
+  : basePosts
+      .map((basePost) => {
+        const localizedPost = allPosts.find((p) => p.id === `${lang}/${basePost.id}`);
+        if (!localizedPost) return null;
+        return { post: localizedPost, href: translatePath(`/blog/${basePost.id}`) };
+      })
+      .filter((item): item is { post: (typeof allPosts)[number]; href: string } => item !== null);
+
+function formatDate(date: Date) {
+  return new Intl.DateTimeFormat(
+    lang === 'ja' ? 'ja-JP' : lang === 'ko' ? 'ko-KR' : lang === 'de' ? 'de-DE' : lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : lang === 'it' ? 'it-IT' : lang === 'pt' ? 'pt-PT' : 'en-US',
+    {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }
+  ).format(new Date(date));
+}
+
+// Collect unique categories
+const categories = Array.from(
+  new Set(displayItems.map((item) => item.post.data.category).filter(Boolean))
+) as string[];
+---
+
+<Layout
+  activeTab="blog"
+  title={t('meta.blog.title')}
+  description={t('meta.blog.desc')}
+  lang={lang}
+>
+  <div class="w-full max-w-5xl mx-auto space-y-8 font-sans pb-12">
+    <!-- Page Header -->
+    <div class="text-center md:text-left space-y-2 border-b border-brand-border/60 pb-6">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon flex items-center justify-center md:justify-start gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon animate-pulse"></span>
+        {t('blog.eyebrow')}
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-text">
+        {t('blog.heading')}<span class="text-brand-blue">.</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-brand-text-muted max-w-3xl leading-relaxed">
+        {t('blog.subheading')}
+      </p>
+
+      <!-- Category Filter Pills -->
+      {categories.length > 0 && (
+        <div class="pt-4 flex flex-wrap gap-2 items-center" id="category-filter-bar">
+          <button
+            type="button"
+            data-filter="all"
+            class="category-btn active px-3 py-1 rounded-full text-xs font-mono transition-all border border-brand-blue bg-brand-blue text-white shadow-sm"
+          >
+            {t('blog.categoryAll')} ({displayItems.length})
+          </button>
+          {categories.map((cat) => {
+            const count = displayItems.filter((i) => i.post.data.category === cat).length;
+            return (
+              <button
+                type="button"
+                data-filter={cat}
+                class="category-btn px-3 py-1 rounded-full text-xs font-mono transition-all border border-brand-border bg-brand-gray-dark/40 hover:border-brand-blue/50 text-brand-text-muted hover:text-brand-text"
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+
+    <!-- Blog Posts Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="blog-posts-grid">
+      {displayItems.map(({ post: displayPost, href: postHref }) => {
+        const bodyWords = (displayPost.body || '').trim().split(/\s+/).filter(Boolean).length;
+        const estMin = Math.max(3, Math.ceil(bodyWords / 200));
+        const readTimeStr = displayPost.data.readTime || `${estMin} ${t('blog.readTime')}`;
+        const itemCategory = displayPost.data.category || 'General';
+
+        return (
+          <article
+            data-category={itemCategory}
+            class="article-card border border-brand-border bg-brand-gray-dark/40 hover:border-brand-border-strong rounded-xl p-6 flex flex-col justify-between space-y-4 shadow-lg backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 group"
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-[11px] font-mono text-brand-text-dim">
+                <span class="px-2 py-0.5 rounded bg-brand-blue/10 border border-brand-blue/20 text-brand-blue-neon text-xs font-semibold">
+                  {itemCategory}
+                </span>
+                <div class="flex items-center gap-2">
+                  <time datetime={displayPost.data.pubDate.toISOString()}>
+                    {formatDate(displayPost.data.pubDate)}
+                  </time>
+                  <span>&bull;</span>
+                  <span>{readTimeStr}</span>
+                </div>
+              </div>
+
+              <h2 class="text-base sm:text-lg font-bold text-brand-text group-hover:text-brand-blue-neon transition-colors leading-snug">
+                <a href={postHref} class="focus:outline-none">
+                  {displayPost.data.title}
+                </a>
+              </h2>
+
+              <p class="text-xs text-brand-text-muted line-clamp-3 leading-relaxed">
+                {displayPost.data.description}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-brand-border/40 flex items-center justify-between text-xs font-mono">
+              <span class="text-[11px] text-brand-text-dim">
+                By {displayPost.data.author}
+              </span>
+              <a
+                href={postHref}
+                class="font-semibold text-brand-blue-neon hover:text-brand-blue-hover hover:underline flex items-center gap-1 group-hover:translate-x-0.5 transition-all"
+              >
+                {t('btn.readArticle')} &rarr;
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Educational Mission Callout Box -->
+    <div class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
+      <div class="space-y-1.5 text-center sm:text-left max-w-xl">
+        <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+          Computational Science & Educational Rigor
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-brand-text">
+          Accurate Calculations Combined with Intuitive Explanations
+        </h3>
+        <p class="text-xs text-brand-text-muted leading-relaxed">
+          SciCalcX exists to make advanced mathematics, algorithmic computer science, and scientific computing accessible, rigorous, and completely free of tracking paywalls.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+        <a
+          href={translatePath('/')}
+          class="text-xs font-mono font-semibold px-4 py-2.5 rounded-lg bg-brand-blue hover:bg-brand-blue-hover text-white transition-all shadow-md text-center"
+        >
+          Scientific Calculator &rarr;
+        </a>
+        <a
+          href={translatePath('/compiler')}
+          class="text-xs font-mono font-semibold px-4 py-2.5 rounded-lg border border-brand-border bg-brand-black hover:border-brand-border-strong text-brand-text transition-all text-center"
+        >
+          Code Sandbox &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    // Client-side category filtering
+    (function () {
+      const filterBar = document.getElementById('category-filter-bar');
+      if (!filterBar) return;
+      const buttons = filterBar.querySelectorAll('.category-btn');
+      const cards = document.querySelectorAll('.article-card');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          // Toggle active classes
+          buttons.forEach((b) => {
+            b.classList.remove('active', 'bg-brand-blue', 'text-white', 'border-brand-blue');
+            b.classList.add('bg-brand-gray-dark/40', 'text-brand-text-muted', 'border-brand-border');
+          });
+          btn.classList.add('active', 'bg-brand-blue', 'text-white', 'border-brand-blue');
+          btn.classList.remove('bg-brand-gray-dark/40', 'text-brand-text-muted', 'border-brand-border');
+
+          // Filter cards
+          cards.forEach((card) => {
+            const cardCat = card.getAttribute('data-category');
+            if (filter === 'all' || cardCat === filter) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</Layout>

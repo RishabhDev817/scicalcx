@@ -1,0 +1,606 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import LanguagePicker from '../components/LanguagePicker.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { getLangFromUrl, useTranslations, useTranslatedPath, getAlternateLanguageLinks } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  activeTab?: 'scientific' | 'matrix' | 'statistics' | 'programming' | 'calculus' | 'graphing' | 'compiler' | 'converter' | 'blog';
+  lang?: SupportedLanguage;
+  robots?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  category?: string;
+  extraSchema?: Record<string, any>[];
+}
+
+const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+const translatePath = useTranslatedPath(currentLang);
+const alternateLinks = getAlternateLanguageLinks(Astro.url);
+
+const {
+  title = t('meta.scientific.title'),
+  description = t('meta.scientific.desc'),
+  keywords = t('meta.scientific.keywords'),
+  activeTab = 'scientific',
+  robots,
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  author,
+  category,
+  extraSchema = [],
+} = Astro.props;
+
+const canonicalPath = Astro.url.pathname === '/' ? '/' : (Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`);
+const canonicalURL = new URL(canonicalPath, 'https://scicalcx.com');
+
+const isArticle = ogType === 'article';
+
+const articleSchema = isArticle ? {
+  '@type': 'TechArticle',
+  '@id': `${canonicalURL.href}#article`,
+  'isPartOf': {
+    '@id': 'https://scicalcx.com/#website',
+  },
+  'headline': title.replace(/ \| SciCalcX$/, ''),
+  'description': description,
+  'url': canonicalURL.href,
+  'inLanguage': currentLang,
+  'author': {
+    '@type': author === 'SciCalcX' || !author ? 'Organization' : 'Person',
+    'name': author || 'SciCalcX',
+    'url': 'https://scicalcx.com/about/',
+  },
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'SciCalcX',
+    'url': 'https://scicalcx.com/',
+    'logo': {
+      '@type': 'ImageObject',
+      'url': 'https://scicalcx.com/favicon-96x96.png',
+    },
+  },
+  ...(publishedTime ? { 'datePublished': publishedTime } : {}),
+  ...(modifiedTime ? { 'dateModified': modifiedTime } : (publishedTime ? { 'dateModified': publishedTime } : {})),
+  ...(category ? { 'articleSection': category } : {}),
+} : null;
+
+const pageEntity = isArticle ? articleSchema : {
+  '@type': 'WebApplication',
+  '@id': `${canonicalURL.href}#webapp`,
+  'url': canonicalURL.href,
+  'name': title,
+  'description': description,
+  'applicationCategory': 'EducationalApplication',
+  'operatingSystem': 'Any modern web browser',
+  'offers': {
+    '@type': 'Offer',
+    'price': '0',
+    'priceCurrency': 'USD',
+  },
+  'browserRequirements': 'Requires JavaScript. Requires HTML5 Canvas for graphing.',
+};
+
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://scicalcx.com/#website',
+      'url': 'https://scicalcx.com/',
+      'name': 'SciCalcX',
+      'description': 'Free online scientific computational platform offering high-precision calculators, statistics analysis, matrix algebra, graphing, and code compilation.',
+      'publisher': {
+        '@type': 'Organization',
+        '@id': 'https://scicalcx.com/#organization',
+        'name': 'SciCalcX',
+        'url': 'https://scicalcx.com/',
+        'logo': {
+          '@type': 'ImageObject',
+          'url': 'https://scicalcx.com/favicon-96x96.png',
+        },
+      },
+      'inLanguage': currentLang,
+    },
+    pageEntity,
+    ...extraSchema,
+  ].filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang={currentLang}>
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XSYVYWTGTS"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XSYVYWTGTS');
+    </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6912369602230053"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8" />
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="canonical" href={canonicalURL} />
+    {alternateLinks.map((alt) => (
+      <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+    ))}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="SciCalcX" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content="https://scicalcx.com/og-image.png" />
+    <meta property="og:site_name" content="SciCalcX" />
+    {isArticle && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {isArticle && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {isArticle && author && <meta property="article:author" content={author} />}
+    {isArticle && category && <meta property="article:section" content={category} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://scicalcx.com/og-image.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>
+      // Run theme initialization before HTML paints to avoid layout flashing
+      (function() {
+        const saved = localStorage.getItem('theme');
+        const theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        if (theme === 'light') {
+          document.documentElement.classList.add('light');
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.remove('light');
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(siteSchema)} />
+  </head>
+  <body class="bg-brand-black text-brand-text min-h-screen flex flex-col font-sans selection:bg-brand-blue selection:text-white">
+    <!-- Atmospheric Mesh Grid Background -->
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#0f0f0f_1px,transparent_1px),linear-gradient(to_bottom,#0f0f0f_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-70"></div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-brand-black/80 backdrop-blur-md border-b border-brand-border h-14 flex items-center justify-between px-3 sm:px-6">
+      <div class="flex items-center space-x-3 sm:space-x-6">
+        <a href={translatePath('/')} class="flex items-center space-x-2 group focus:outline-none">
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-brand-text flex items-center gap-1.5">
+            <span class="text-brand-blue transition-transform group-hover:scale-110">▲</span>
+            SciCalc<span class="text-brand-blue-neon">X</span>
+          </span>
+        </a>
+        <nav class="hidden lg:flex items-center space-x-1">
+          <a
+            href={translatePath('/')}
+            class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+              activeTab === 'scientific'
+                ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+            }`}
+          >
+            {t('nav.scientific')}
+          </a>
+          <a
+            href={translatePath('/matrix')}
+            class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+              activeTab === 'matrix'
+                ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+            }`}
+          >
+            {t('nav.matrix')}
+          </a>
+          <a
+            href={translatePath('/calculus')}
+            class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+              activeTab === 'calculus'
+                ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+            }`}
+          >
+            {t('nav.calculus')}
+          </a>
+          <a
+            href={translatePath('/graphing')}
+            class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+              activeTab === 'graphing'
+                ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+            }`}
+          >
+            {t('nav.graphing')}
+          </a>
+          <a
+            href={translatePath('/programming')}
+            class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+              activeTab === 'programming'
+                ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+            }`}
+          >
+            {t('nav.programming')}
+          </a>
+          <a
+            href={translatePath('/statistics')}
+            class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+              activeTab === 'statistics'
+                ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+            }`}
+          >
+            {t('nav.statistics')}
+          </a>
+          <a
+            href={translatePath('/converter')}
+            class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+              activeTab === 'converter'
+                ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+            }`}
+          >
+            {t('nav.converter')}
+          </a>
+          <a
+            href={translatePath('/compiler')}
+            class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+              activeTab === 'compiler'
+                ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+            }`}
+          >
+            {t('nav.compiler')}
+          </a>
+          <a
+            href={translatePath('/blog')}
+            class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+              activeTab === 'blog'
+                ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+            }`}
+          >
+            {t('nav.blog')}
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <!-- Universal Command Palette Trigger (Raycast ⌘K) -->
+        <button
+          id="cmd-palette-toggle"
+          class="flex items-center space-x-1.5 px-2 sm:px-2.5 py-1.5 rounded-md text-xs font-mono text-brand-text-muted hover:text-brand-text border border-brand-border bg-brand-gray-light/60 hover:bg-brand-gray-hover hover:border-brand-border-hover transition-all cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand-blue"
+          aria-label="Open Command Palette (⌘K)"
+          title="Open Command Palette (⌘K)"
+        >
+          <svg class="h-3.5 w-3.5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <span class="hidden xl:inline text-[11px]">Command Palette</span>
+          <kbd class="kbd-shortcut hidden sm:inline-flex text-xs px-1 py-0.5">⌘K</kbd>
+        </button>
+
+        <!-- Language Picker Dropdown -->
+        <LanguagePicker variant="select" />
+
+        <!-- Theme Toggle Button -->
+        <button
+          id="theme-toggle"
+          class="flex items-center justify-center p-1.5 rounded-md text-brand-text-muted hover:text-brand-text border border-brand-border bg-brand-gray-light/60 hover:bg-brand-gray-hover hover:border-brand-border-hover transition-all cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand-blue"
+          aria-label={t('header.theme')}
+        >
+          <!-- Sun Icon (Visible in dark mode) -->
+          <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <!-- Moon Icon (Visible in light mode) -->
+          <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- History Sidebar Toggle -->
+        <button
+          id="history-toggle"
+          class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border border-brand-border bg-brand-gray-light/60 hover:bg-brand-gray-hover hover:border-brand-border-hover text-brand-text-muted hover:text-brand-text transition-all cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand-blue"
+          aria-label="Toggle history sidebar"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="hidden sm:inline">{t('header.history')}</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile & Tablet Scrollable Sub-Nav -->
+    <div class="lg:hidden relative border-b border-brand-border bg-brand-black/90">
+      <div class="py-2 px-3 pr-10 flex items-center space-x-1.5 overflow-x-auto scrollbar-none">
+      <a
+        href={translatePath('/')}
+        class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+          activeTab === 'scientific' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+        }`}
+      >
+        {t('nav.scientific')}
+      </a>
+      <a
+        href={translatePath('/matrix')}
+        class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+          activeTab === 'matrix' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+        }`}
+      >
+        {t('nav.matrix')}
+      </a>
+      <a
+        href={translatePath('/calculus')}
+        class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+          activeTab === 'calculus' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+        }`}
+      >
+        {t('nav.calculus')}
+      </a>
+      <a
+        href={translatePath('/graphing')}
+        class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+          activeTab === 'graphing' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+        }`}
+      >
+        {t('nav.graphing')}
+      </a>
+      <a
+        href={translatePath('/programming')}
+        class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+          activeTab === 'programming' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+        }`}
+      >
+        {t('nav.programming')}
+      </a>
+      <a
+        href={translatePath('/statistics')}
+        class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+          activeTab === 'statistics' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+        }`}
+      >
+        {t('nav.statistics')}
+      </a>
+      <a
+        href={translatePath('/converter')}
+        class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+          activeTab === 'converter' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+        }`}
+      >
+        {t('nav.converter')}
+      </a>
+      <a
+        href={translatePath('/compiler')}
+        class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+          activeTab === 'compiler' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+        }`}
+      >
+        {t('nav.compiler')}
+      </a>
+      <a
+        href={translatePath('/blog')}
+        class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+          activeTab === 'blog' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+        }`}
+      >
+        {t('nav.blog')}
+      </a>
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-brand-black to-transparent"></div>
+    </div>
+
+    <!-- Main Workspace Layout -->
+    <div class="flex-1 flex relative overflow-hidden">
+      <!-- Main Content Area -->
+      <main class="flex-1 flex flex-col items-center justify-start p-3 sm:p-4 lg:p-6 overflow-y-auto max-w-5xl mx-auto w-full">
+        <slot />
+      </main>
+
+      <!-- History Sidebar -->
+      <aside
+        id="history-sidebar"
+        class="fixed inset-y-14 right-0 w-full sm:w-80 bg-brand-gray-dark border-l border-brand-border transform translate-x-full transition-transform duration-300 ease-in-out z-30 flex flex-col shadow-2xl md:shadow-none"
+      >
+        <div class="p-4 border-b border-brand-border flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text-muted flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon"></span>
+            {t('history.title')}
+          </h2>
+          <div class="flex items-center gap-3">
+            <button
+              id="clear-history"
+              aria-label={t('history.clear')}
+              class="text-xs text-brand-text-dim hover:text-brand-red font-mono transition-colors uppercase cursor-pointer focus:outline-none"
+            >
+              {t('history.clear')}
+            </button>
+            <button
+              id="close-history-sidebar"
+              aria-label="Close history sidebar"
+              class="sm:hidden text-brand-text-muted hover:text-brand-text p-1 cursor-pointer focus:outline-none text-xs font-mono"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- History Content -->
+        <div id="history-list" class="flex-1 overflow-y-auto p-4 space-y-3 font-mono text-xs" data-empty-msg={t('history.empty')} data-local-note={t('history.localNote')}>
+          <!-- Populated by client JS -->
+          <div class="text-brand-text-dim text-center py-8 space-y-1.5">
+            <div>{t('history.empty')}</div>
+            <p class="text-[11px] text-brand-text-dim/80 font-sans">{t('history.localNote')}</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Ko-fi Integrated Footer -->
+    <Footer lang={currentLang} />
+
+    <!-- GDPR & AdSense Consent Banner -->
+    <CookieBanner lang={currentLang} />
+
+    <!-- Client Script for UI Controls -->
+    <script>
+      // Sidebar Toggle Logic
+      const historyToggle = document.getElementById('history-toggle');
+      const historySidebar = document.getElementById('history-sidebar');
+      const historyList = document.getElementById('history-list');
+      const clearHistoryBtn = document.getElementById('clear-history');
+      const closeHistoryBtn = document.getElementById('close-history-sidebar');
+
+      let isSidebarOpen = false;
+
+      // Read history from state
+      function getHistory() {
+        try {
+          return JSON.parse(localStorage.getItem('scicalcx_history') || '[]');
+        } catch {
+          return [];
+        }
+      }
+
+      // Add to history
+      function saveHistory(expr: string, result: string, mode = 'scientific') {
+        const history = getHistory();
+        history.unshift({ id: Date.now(), expr, result, mode, time: new Date().toLocaleTimeString() });
+        localStorage.setItem('scicalcx_history', JSON.stringify(history.slice(0, 50))); // Cap at 50
+        renderHistory();
+      }
+
+      // Render history list
+      function renderHistory() {
+        if (!historyList) return;
+        const history = getHistory();
+        const emptyMsg = historyList.getAttribute('data-empty-msg') || 'No calculations recorded.';
+        const localNote = historyList.getAttribute('data-local-note') || '';
+        
+        if (history.length === 0) {
+          historyList.innerHTML = `<div class="text-brand-text-dim text-center py-8 space-y-1.5"><div>${emptyMsg}</div><p class="text-[11px] text-brand-text-dim/80 font-sans">${localNote}</p></div>`;
+          return;
+        }
+
+        historyList.innerHTML = history
+          .map(
+            (item: any) => `
+            <div class="p-2.5 rounded border border-brand-border bg-brand-gray-light/40 hover:bg-brand-gray-hover/60 cursor-pointer group transition-all relative overflow-hidden" 
+                 data-expr="${encodeURIComponent(item.expr)}"
+                 data-mode="${item.mode}">
+              <div class="absolute right-1.5 top-1 text-xs text-brand-text-dim font-sans uppercase bg-brand-black px-1.5 rounded border border-brand-border">
+                ${item.mode}
+              </div>
+              <div class="text-brand-text-muted group-hover:text-brand-blue-neon transition-colors break-words pr-8 mt-1 font-mono">${item.expr}</div>
+              <div class="text-brand-text font-semibold text-right mt-1.5 border-t border-brand-border/30 pt-1 text-sm break-all font-mono">= ${item.result}</div>
+            </div>
+          `
+          )
+          .join('');
+
+        // Bind clicks to history load
+        historyList.querySelectorAll('[data-expr]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const rawExpr = el.getAttribute('data-expr');
+            const expr = decodeURIComponent(rawExpr || '');
+            const mode = el.getAttribute('data-mode');
+            
+            // Dispatch dynamic event to load expression into active calculator page
+            window.dispatchEvent(
+              new CustomEvent('load-expression', {
+                detail: { expression: expr, mode: mode }
+              })
+            );
+          });
+        });
+      }
+
+      // Toggle functionality
+      function toggleSidebar() {
+        isSidebarOpen = !isSidebarOpen;
+        if (isSidebarOpen) {
+          historySidebar?.classList.remove('translate-x-full');
+          historyToggle?.classList.add('border-brand-blue', 'text-brand-text');
+        } else {
+          historySidebar?.classList.add('translate-x-full');
+          historyToggle?.classList.remove('border-brand-blue', 'text-brand-text');
+        }
+      }
+
+      historyToggle?.addEventListener('click', toggleSidebar);
+      closeHistoryBtn?.addEventListener('click', toggleSidebar);
+
+      clearHistoryBtn?.addEventListener('click', () => {
+        if (confirm('Clear calculation history?')) {
+          localStorage.removeItem('scicalcx_history');
+          renderHistory();
+        }
+      });
+
+      // Listen to new calculations added from calculators
+      window.addEventListener('add-history', (e: any) => {
+        const { expr, result, mode } = e.detail;
+        saveHistory(expr, result, mode);
+      });
+
+      // Theme Toggle Logic
+      const themeToggle = document.getElementById('theme-toggle');
+      const sunIcon = document.getElementById('sun-icon');
+      const moonIcon = document.getElementById('moon-icon');
+
+      function updateThemeUI() {
+        const isLight = document.documentElement.classList.contains('light');
+        if (isLight) {
+          sunIcon?.classList.add('hidden');
+          moonIcon?.classList.remove('hidden');
+        } else {
+          sunIcon?.classList.remove('hidden');
+          moonIcon?.classList.add('hidden');
+        }
+      }
+
+      themeToggle?.addEventListener('click', () => {
+        const isLight = document.documentElement.classList.toggle('light');
+        document.documentElement.classList.toggle('dark', !isLight);
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        updateThemeUI();
+        window.dispatchEvent(new CustomEvent('theme-changed', { detail: { theme: isLight ? 'light' : 'dark' } }));
+      });
+
+      // Initial theme icon setup
+      updateThemeUI();
+
+      // Initial render
+      renderHistory();
+    </script>
+    <!-- Universal Command Palette -->
+    <CommandPalette lang={currentLang} />
+  </body>
+</html>
