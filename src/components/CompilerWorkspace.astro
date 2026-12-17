@@ -53,6 +53,79 @@ const ui: Record<SupportedLanguage, {
   localPrivacyText: string;
   cancel: string;
   generateImage: string;
+  tabTask: string;
+  tabHints: string;
+  tabExplain: string;
+  tabCode: string;
+  tabOutput: string;
+  unlockAll: string;
+  relock: string;
+  levelOf: string;
+  statusReady: string;
+  statusRunning: string;
+  statusFinished: string;
+  statusError: string;
+  copyOutput: string;
+  copiedOutput: string;
+  whatThisMeans: string;
+  challengeComplete: string;
+  nextChallenge: string;
+  difficultyEasy: string;
+  difficultyMedium: string;
+  difficultyHard: string;
+  progressLabel: string;
+  runShortcutTitle: string;
+  clearConsole: string;
+  submitBtn: string;
+  submitShortcutTitle: string;
+  tabTests: string;
+  runningTestProgress: string;
+  testsPassedSummary: string;
+  hiddenTestLabel: string;
+  passedWord: string;
+  failedWord: string;
+  inputLabel: string;
+  expectedLabel: string;
+  actualLabel: string;
+  compileErrorTestsNote: string;
+  runnerBusyMsg: string;
+  groupBeginner: string;
+  groupBeginnerDesc: string;
+  groupIntermediate: string;
+  groupIntermediateDesc: string;
+  groupAdvanced: string;
+  groupAdvancedDesc: string;
+  doneWord: string;
+  showNextHint: string;
+  hintsUsedLabel: string;
+  showSolution: string;
+  hideSolution: string;
+  solutionLockedReason: string;
+  pgPickFirst: string;
+  pgSolvedCount: string;
+  pgDailyTitle: string;
+  pgSolveIt: string;
+  pgDoneToday: string;
+  pgSurpriseMe: string;
+  pgScratchpad: string;
+  pgTabProblems: string;
+  pgTabTeasers: string;
+  pgSearchPlaceholder: string;
+  pgFilterAll: string;
+  pgFilterUnsolved: string;
+  pgSortDifficulty: string;
+  pgSortAlpha: string;
+  pgEmptyFilter: string;
+  pgSolvedBadge: string;
+  pgAttemptsLabel: string;
+  pgBackToList: string;
+  pgSnippetsLabel: string;
+  pgCustomStdin: string;
+  pgStdinPlaceholder: string;
+  pgThinkFirst: string;
+  pgThoughtAboutIt: string;
+  pgAhaTitle: string;
+  pgAhaAttempts: string;
 }> = {
   en: {
     headerBadge: "Interactive Learning Playground",
@@ -98,6 +171,79 @@ const ui: Record<SupportedLanguage, {
     localPrivacyText: "Student Name and Roll Number are processed locally in your browser memory to render your assignment snapshot image. For convenience, they are cached in your device's localStorage (scicalcx_student_name, scicalcx_student_roll) and are never sent to any server or external API.",
     cancel: "Cancel",
     generateImage: "Generate Image",
+    tabTask: "Task",
+    tabHints: "Hints",
+    tabExplain: "Explain",
+    tabCode: "Code",
+    tabOutput: "Output",
+    unlockAll: "Unlock all levels",
+    relock: "Re-lock",
+    levelOf: "Level {n} of {total}",
+    statusReady: "Ready",
+    statusRunning: "Running…",
+    statusFinished: "Finished in",
+    statusError: "Error",
+    copyOutput: "Copy output",
+    copiedOutput: "Copied!",
+    whatThisMeans: "What this means",
+    challengeComplete: "Challenge complete",
+    nextChallenge: "Next challenge →",
+    difficultyEasy: "Easy",
+    difficultyMedium: "Medium",
+    difficultyHard: "Hard",
+    progressLabel: "Progress",
+    runShortcutTitle: "Run code (Ctrl/Cmd + Enter)",
+    clearConsole: "Clear",
+    submitBtn: "Submit",
+    submitShortcutTitle: "Submit & test all cases (Ctrl/Cmd + Shift + Enter)",
+    tabTests: "Tests",
+    runningTestProgress: "Running test {i} of {n}",
+    testsPassedSummary: "{passed} / {total} passed",
+    hiddenTestLabel: "Hidden test {i}",
+    passedWord: "passed",
+    failedWord: "failed",
+    inputLabel: "Input",
+    expectedLabel: "Expected",
+    actualLabel: "Actual",
+    compileErrorTestsNote: "Compilation failed — check the Output tab for the compiler error message.",
+    runnerBusyMsg: "The code runner is busy. Wait a few seconds and try again.",
+    groupBeginner: "Beginner (Levels 1–6)",
+    groupBeginnerDesc: "Core syntax, functions, and string basics.",
+    groupIntermediate: "Intermediate (Levels 7–8)",
+    groupIntermediateDesc: "Lists, arrays, and classic number puzzles.",
+    groupAdvanced: "Advanced (Levels 9–10)",
+    groupAdvancedDesc: "Recursion, sorting, dynamic programming, and backtracking.",
+    doneWord: "done",
+    showNextHint: "Show next hint",
+    hintsUsedLabel: "{used}/{total} hints used",
+    showSolution: "Show solution",
+    hideSolution: "Hide solution",
+    solutionLockedReason: "Solve the problem or make 3 failed attempts to unlock ({attempts}/3).",
+    pgPickFirst: "Pick your first problem.",
+    pgSolvedCount: "You've solved {n} problems.",
+    pgDailyTitle: "Daily challenge",
+    pgSolveIt: "Solve it",
+    pgDoneToday: "Done today",
+    pgSurpriseMe: "Surprise me",
+    pgScratchpad: "Scratchpad",
+    pgTabProblems: "Problems",
+    pgTabTeasers: "Brain Teasers",
+    pgSearchPlaceholder: "Search problems...",
+    pgFilterAll: "All",
+    pgFilterUnsolved: "Unsolved only",
+    pgSortDifficulty: "Sort: Difficulty",
+    pgSortAlpha: "Sort: A–Z",
+    pgEmptyFilter: "No problems match these filters.",
+    pgSolvedBadge: "Solved",
+    pgAttemptsLabel: "{n} attempts",
+    pgBackToList: "← Back to list",
+    pgSnippetsLabel: "Starter snippets",
+    pgCustomStdin: "Custom input (stdin)",
+    pgStdinPlaceholder: "Optional input passed to stdin when you click Run...",
+    pgThinkFirst: "Think before you type",
+    pgThoughtAboutIt: "I've thought about it",
+    pgAhaTitle: "Aha!",
+    pgAhaAttempts: "Solved in {n} attempt(s).",
   },
   es: {
     headerBadge: "Entorno de Aprendizaje Interactivo",
@@ -143,6 +289,79 @@ const ui: Record<SupportedLanguage, {
     localPrivacyText: "El nombre y la matrícula del estudiante se procesan localmente en la memoria de tu navegador para generar la imagen de tu tarea. Se almacenan en el localStorage de tu dispositivo (scicalcx_student_name, scicalcx_student_roll) y nunca se envían a ningún servidor o API externa.",
     cancel: "Cancelar",
     generateImage: "Generar Imagen",
+    tabTask: "Tarea",
+    tabHints: "Pistas",
+    tabExplain: "Explicar",
+    tabCode: "Código",
+    tabOutput: "Salida",
+    unlockAll: "Desbloquear todo",
+    relock: "Volver a bloquear",
+    levelOf: "Nivel {n} de {total}",
+    statusReady: "Listo",
+    statusRunning: "Ejecutando…",
+    statusFinished: "Terminado en",
+    statusError: "Error",
+    copyOutput: "Copiar salida",
+    copiedOutput: "¡Copiado!",
+    whatThisMeans: "Qué significa esto",
+    challengeComplete: "Reto completado",
+    nextChallenge: "Siguiente reto →",
+    difficultyEasy: "Fácil",
+    difficultyMedium: "Media",
+    difficultyHard: "Difícil",
+    progressLabel: "Progreso",
+    runShortcutTitle: "Ejecutar código (Ctrl/Cmd + Enter)",
+    clearConsole: "Limpiar",
+    submitBtn: "Enviar",
+    submitShortcutTitle: "Enviar y probar todos los casos (Ctrl/Cmd + Shift + Enter)",
+    tabTests: "Pruebas",
+    runningTestProgress: "Ejecutando prueba {i} de {n}",
+    testsPassedSummary: "{passed} / {total} aprobadas",
+    hiddenTestLabel: "Prueba oculta {i}",
+    passedWord: "aprobada",
+    failedWord: "fallida",
+    inputLabel: "Entrada",
+    expectedLabel: "Esperado",
+    actualLabel: "Obtenido",
+    compileErrorTestsNote: "Error de compilación: revisa la pestaña Salida para ver el mensaje.",
+    runnerBusyMsg: "El ejecutor de código está ocupado. Espera unos segundos e inténtalo de nuevo.",
+    groupBeginner: "Principiante (Niveles 1–6)",
+    groupBeginnerDesc: "Sintaxis básica, funciones y manejo de cadenas.",
+    groupIntermediate: "Intermedio (Niveles 7–8)",
+    groupIntermediateDesc: "Listas, arreglos y acertijos numéricos clásicos.",
+    groupAdvanced: "Avanzado (Niveles 9–10)",
+    groupAdvancedDesc: "Recursión, ordenamiento, programación dinámica y backtracking.",
+    doneWord: "completados",
+    showNextHint: "Mostrar siguiente pista",
+    hintsUsedLabel: "{used}/{total} pistas usadas",
+    showSolution: "Mostrar solución",
+    hideSolution: "Ocultar solución",
+    solutionLockedReason: "Resuelve el reto o haz 3 intentos fallidos para desbloquear ({attempts}/3).",
+    pgPickFirst: "Elige tu primer problema.",
+    pgSolvedCount: "Has resuelto {n} problemas.",
+    pgDailyTitle: "Reto diario",
+    pgSolveIt: "Resolver",
+    pgDoneToday: "Hecho hoy",
+    pgSurpriseMe: "Sorpréndeme",
+    pgScratchpad: "Bloc libre",
+    pgTabProblems: "Problemas",
+    pgTabTeasers: "Acertijos",
+    pgSearchPlaceholder: "Buscar problemas...",
+    pgFilterAll: "Todos",
+    pgFilterUnsolved: "Solo sin resolver",
+    pgSortDifficulty: "Orden: Dificultad",
+    pgSortAlpha: "Orden: A–Z",
+    pgEmptyFilter: "Ningún problema coincide con estos filtros.",
+    pgSolvedBadge: "Resuelto",
+    pgAttemptsLabel: "{n} intentos",
+    pgBackToList: "← Volver a la lista",
+    pgSnippetsLabel: "Plantillas",
+    pgCustomStdin: "Entrada personalizada (stdin)",
+    pgStdinPlaceholder: "Entrada opcional para stdin al pulsar Ejecutar...",
+    pgThinkFirst: "Piensa antes de escribir",
+    pgThoughtAboutIt: "Ya lo pensé",
+    pgAhaTitle: "¡Ajá!",
+    pgAhaAttempts: "Resuelto en {n} intento(s).",
   },
   fr: {
     headerBadge: "Environnement d'Apprentissage Interactif",
@@ -188,6 +407,79 @@ const ui: Record<SupportedLanguage, {
     localPrivacyText: "Le nom et le matricule de l'étudiant sont traités localement dans la mémoire de votre navigateur pour générer l'image du devoir. Ils sont conservés dans le localStorage de votre appareil (scicalcx_student_name, scicalcx_student_roll) et ne sont jamais transmis à un serveur ou une API tierce.",
     cancel: "Annuler",
     generateImage: "Générer l'Image",
+    tabTask: "Tâche",
+    tabHints: "Indices",
+    tabExplain: "Expliquer",
+    tabCode: "Code",
+    tabOutput: "Sortie",
+    unlockAll: "Tout débloquer",
+    relock: "Reverrouiller",
+    levelOf: "Niveau {n} sur {total}",
+    statusReady: "Prêt",
+    statusRunning: "Exécution…",
+    statusFinished: "Terminé en",
+    statusError: "Erreur",
+    copyOutput: "Copier la sortie",
+    copiedOutput: "Copié !",
+    whatThisMeans: "Ce que cela signifie",
+    challengeComplete: "Défi réussi",
+    nextChallenge: "Défi suivant →",
+    difficultyEasy: "Facile",
+    difficultyMedium: "Moyen",
+    difficultyHard: "Difficile",
+    progressLabel: "Progression",
+    runShortcutTitle: "Exécuter le code (Ctrl/Cmd + Entrée)",
+    clearConsole: "Effacer",
+    submitBtn: "Soumettre",
+    submitShortcutTitle: "Soumettre et tester tous les cas (Ctrl/Cmd + Shift + Entrée)",
+    tabTests: "Tests",
+    runningTestProgress: "Exécution du test {i} sur {n}",
+    testsPassedSummary: "{passed} / {total} réussis",
+    hiddenTestLabel: "Test caché {i}",
+    passedWord: "réussi",
+    failedWord: "échoué",
+    inputLabel: "Entrée",
+    expectedLabel: "Attendu",
+    actualLabel: "Obtenu",
+    compileErrorTestsNote: "Échec de compilation — consultez l'onglet Sortie pour le message d'erreur.",
+    runnerBusyMsg: "Le serveur d'exécution est occupé. Attendez quelques secondes et réessayez.",
+    groupBeginner: "Débutant (Niveaux 1–6)",
+    groupBeginnerDesc: "Syntaxe de base, fonctions et chaînes de caractères.",
+    groupIntermediate: "Intermédiaire (Niveaux 7–8)",
+    groupIntermediateDesc: "Listes, tableaux et énigmes numériques classiques.",
+    groupAdvanced: "Avancé (Niveaux 9–10)",
+    groupAdvancedDesc: "Récursivité, tri, programmation dynamique et backtracking.",
+    doneWord: "terminés",
+    showNextHint: "Afficher l'indice suivant",
+    hintsUsedLabel: "{used}/{total} indices utilisés",
+    showSolution: "Afficher la solution",
+    hideSolution: "Masquer la solution",
+    solutionLockedReason: "Résolvez le problème ou faites 3 essais infructueux pour débloquer ({attempts}/3).",
+    pgPickFirst: "Choisissez votre premier problème.",
+    pgSolvedCount: "Vous avez résolu {n} problèmes.",
+    pgDailyTitle: "Défi du jour",
+    pgSolveIt: "Résoudre",
+    pgDoneToday: "Fait aujourd'hui",
+    pgSurpriseMe: "Surprends-moi",
+    pgScratchpad: "Brouillon",
+    pgTabProblems: "Problèmes",
+    pgTabTeasers: "Casse-têtes",
+    pgSearchPlaceholder: "Rechercher...",
+    pgFilterAll: "Tous",
+    pgFilterUnsolved: "Non résolus uniquement",
+    pgSortDifficulty: "Tri : Difficulté",
+    pgSortAlpha: "Tri : A–Z",
+    pgEmptyFilter: "Aucun problème ne correspond à ces filtres.",
+    pgSolvedBadge: "Résolu",
+    pgAttemptsLabel: "{n} essais",
+    pgBackToList: "← Retour à la liste",
+    pgSnippetsLabel: "Extraits",
+    pgCustomStdin: "Entrée personnalisée (stdin)",
+    pgStdinPlaceholder: "Entrée optionnelle envoyée sur stdin lors de l'exécution...",
+    pgThinkFirst: "Réfléchissez avant de coder",
+    pgThoughtAboutIt: "J'y ai réfléchi",
+    pgAhaTitle: "Aha !",
+    pgAhaAttempts: "Résolu en {n} essai(s).",
   },
   de: {
     headerBadge: "Interaktive Lernumgebung",
@@ -233,6 +525,79 @@ const ui: Record<SupportedLanguage, {
     localPrivacyText: "Name und Matrikelnummer des Studierenden werden lokal im Speicher Ihres Browsers verarbeitet, um das Bild der Aufgabe zu rendern. Zur Bequemlichkeit werden sie im localStorage Ihres Geräts (scicalcx_student_name, scicalcx_student_roll) gespeichert und niemals an Server oder externe APIs übermittelt.",
     cancel: "Abbrechen",
     generateImage: "Bild Generieren",
+    tabTask: "Aufgabe",
+    tabHints: "Hinweise",
+    tabExplain: "Erklären",
+    tabCode: "Code",
+    tabOutput: "Ausgabe",
+    unlockAll: "Alle freischalten",
+    relock: "Wieder sperren",
+    levelOf: "Level {n} von {total}",
+    statusReady: "Bereit",
+    statusRunning: "Läuft…",
+    statusFinished: "Fertig in",
+    statusError: "Fehler",
+    copyOutput: "Ausgabe kopieren",
+    copiedOutput: "Kopiert!",
+    whatThisMeans: "Was das bedeutet",
+    challengeComplete: "Aufgabe gelöst",
+    nextChallenge: "Nächste Aufgabe →",
+    difficultyEasy: "Leicht",
+    difficultyMedium: "Mittel",
+    difficultyHard: "Schwer",
+    progressLabel: "Fortschritt",
+    runShortcutTitle: "Code ausführen (Ctrl/Cmd + Enter)",
+    clearConsole: "Leeren",
+    submitBtn: "Abgeben",
+    submitShortcutTitle: "Alle Testfälle prüfen (Ctrl/Cmd + Shift + Enter)",
+    tabTests: "Tests",
+    runningTestProgress: "Test {i} von {n} läuft",
+    testsPassedSummary: "{passed} / {total} bestanden",
+    hiddenTestLabel: "Versteckter Test {i}",
+    passedWord: "bestanden",
+    failedWord: "fehlgeschlagen",
+    inputLabel: "Eingabe",
+    expectedLabel: "Erwartet",
+    actualLabel: "Ausgabe",
+    compileErrorTestsNote: "Kompilierung fehlgeschlagen — siehe Ausgabe-Tab für die Fehlermeldung.",
+    runnerBusyMsg: "Der Code-Runner ist ausgelastet. Bitte warte kurz und versuche es erneut.",
+    groupBeginner: "Anfänger (Level 1–6)",
+    groupBeginnerDesc: "Grundlagen, Funktionen und Zeichenketten.",
+    groupIntermediate: "Mittelstufe (Level 7–8)",
+    groupIntermediateDesc: "Listen, Arrays und klassische Zahlenrätsel.",
+    groupAdvanced: "Fortgeschritten (Level 9–10)",
+    groupAdvancedDesc: "Rekursion, Sortieren, dynamische Programmierung und Backtracking.",
+    doneWord: "erledigt",
+    showNextHint: "Nächsten Hinweis zeigen",
+    hintsUsedLabel: "{used}/{total} Hinweise genutzt",
+    showSolution: "Lösung anzeigen",
+    hideSolution: "Lösung ausblenden",
+    solutionLockedReason: "Löse die Aufgabe oder mache 3 Fehlversuche zum Freischalten ({attempts}/3).",
+    pgPickFirst: "Wähle deine erste Aufgabe.",
+    pgSolvedCount: "Du hast {n} Aufgaben gelöst.",
+    pgDailyTitle: "Tages-Challenge",
+    pgSolveIt: "Lösen",
+    pgDoneToday: "Heute erledigt",
+    pgSurpriseMe: "Überrasch mich",
+    pgScratchpad: "Notizblock",
+    pgTabProblems: "Aufgaben",
+    pgTabTeasers: "Denksport",
+    pgSearchPlaceholder: "Aufgaben suchen...",
+    pgFilterAll: "Alle",
+    pgFilterUnsolved: "Nur ungelöste",
+    pgSortDifficulty: "Sortierung: Schwierigkeit",
+    pgSortAlpha: "Sortierung: A–Z",
+    pgEmptyFilter: "Keine Aufgaben passen zu diesen Filtern.",
+    pgSolvedBadge: "Gelöst",
+    pgAttemptsLabel: "{n} Versuche",
+    pgBackToList: "← Zurück zur Liste",
+    pgSnippetsLabel: "Vorlagen",
+    pgCustomStdin: "Eigene Eingabe (stdin)",
+    pgStdinPlaceholder: "Optionale Eingabe für stdin beim Ausführen...",
+    pgThinkFirst: "Erst denken, dann tippen",
+    pgThoughtAboutIt: "Ich habe nachgedacht",
+    pgAhaTitle: "Aha!",
+    pgAhaAttempts: "Gelöst in {n} Versuch(en).",
   },
   ja: {
     headerBadge: "対話型プログラミング環境",
@@ -278,6 +643,79 @@ const ui: Record<SupportedLanguage, {
     localPrivacyText: "氏名と学籍番号は、課題スナップショット画像を生成するためにブラウザのメモリ内でのみローカルに処理されます。利便性のためお使いの端末のlocalStorageに保存されますが、外部サーバーやAPIに送信されることは一切ありません。",
     cancel: "キャンセル",
     generateImage: "画像を生成",
+    tabTask: "課題",
+    tabHints: "ヒント",
+    tabExplain: "解説",
+    tabCode: "コード",
+    tabOutput: "出力",
+    unlockAll: "すべて解除",
+    relock: "ロックに戻す",
+    levelOf: "レベル {n} / {total}",
+    statusReady: "準備完了",
+    statusRunning: "実行中…",
+    statusFinished: "完了:",
+    statusError: "エラー",
+    copyOutput: "出力をコピー",
+    copiedOutput: "コピーしました！",
+    whatThisMeans: "エラーの意味",
+    challengeComplete: "チャレンジ達成",
+    nextChallenge: "次のチャレンジ →",
+    difficultyEasy: "初級",
+    difficultyMedium: "中級",
+    difficultyHard: "上級",
+    progressLabel: "進捗",
+    runShortcutTitle: "実行 (Ctrl/Cmd + Enter)",
+    clearConsole: "クリア",
+    submitBtn: "提出",
+    submitShortcutTitle: "すべてのテストを実行 (Ctrl/Cmd + Shift + Enter)",
+    tabTests: "テスト",
+    runningTestProgress: "テスト {i} / {n} を実行中",
+    testsPassedSummary: "{passed} / {total} 合格",
+    hiddenTestLabel: "非公開テスト {i}",
+    passedWord: "合格",
+    failedWord: "不合格",
+    inputLabel: "入力",
+    expectedLabel: "期待値",
+    actualLabel: "実際の出力",
+    compileErrorTestsNote: "コンパイルに失敗しました。出力タブでエラー内容を確認してください。",
+    runnerBusyMsg: "実行サーバーが混み合っています。数秒待ってから再試行してください。",
+    groupBeginner: "初級 (レベル 1–6)",
+    groupBeginnerDesc: "基本構文、関数、文字列の基礎。",
+    groupIntermediate: "中級 (レベル 7–8)",
+    groupIntermediateDesc: "リスト、配列、定番の数値パズル。",
+    groupAdvanced: "上級 (レベル 9–10)",
+    groupAdvancedDesc: "再帰、ソート、動的計画法、バックトラッキング。",
+    doneWord: "完了",
+    showNextHint: "次のヒントを見る",
+    hintsUsedLabel: "{used}/{total} ヒント使用",
+    showSolution: "解答を見る",
+    hideSolution: "解答を隠す",
+    solutionLockedReason: "正解するか、3回不正解でロック解除 ({attempts}/3)。",
+    pgPickFirst: "最初の問題を選んでみましょう。",
+    pgSolvedCount: "{n} 問をクリアしました。",
+    pgDailyTitle: "今日のチャレンジ",
+    pgSolveIt: "解く",
+    pgDoneToday: "今日クリア済み",
+    pgSurpriseMe: "ランダム出題",
+    pgScratchpad: "スクラッチパッド",
+    pgTabProblems: "問題集",
+    pgTabTeasers: "頭の体操",
+    pgSearchPlaceholder: "問題を検索...",
+    pgFilterAll: "すべて",
+    pgFilterUnsolved: "未解決のみ",
+    pgSortDifficulty: "並び替え: 難易度",
+    pgSortAlpha: "並び替え: A–Z",
+    pgEmptyFilter: "条件に一致する問題がありません。",
+    pgSolvedBadge: "解決済み",
+    pgAttemptsLabel: "{n} 回試行",
+    pgBackToList: "← 一覧に戻る",
+    pgSnippetsLabel: "スニペット",
+    pgCustomStdin: "カスタム入力 (stdin)",
+    pgStdinPlaceholder: "実行時に stdin へ渡す任意の入力...",
+    pgThinkFirst: "打つ前に考えてみよう",
+    pgThoughtAboutIt: "考えました",
+    pgAhaTitle: "なるほど！",
+    pgAhaAttempts: "{n} 回で解決しました。",
   },
   nl: {
     headerBadge: "Interactieve Leeromgeving",
@@ -323,6 +761,79 @@ const ui: Record<SupportedLanguage, {
     localPrivacyText: "De naam en het studentnummer worden lokaal in het browsergeheugen verwerkt om het opdrachtoverzicht te genereren. Ze worden opgeslagen in de localStorage van uw apparaat en worden nooit verzonden naar servers of externe API's.",
     cancel: "Annuleren",
     generateImage: "Afbeelding Genereren",
+    tabTask: "Opdracht",
+    tabHints: "Hints",
+    tabExplain: "Uitleg",
+    tabCode: "Code",
+    tabOutput: "Uitvoer",
+    unlockAll: "Alles ontgrendelen",
+    relock: "Opnieuw vergrendelen",
+    levelOf: "Niveau {n} van {total}",
+    statusReady: "Gereed",
+    statusRunning: "Uitvoeren…",
+    statusFinished: "Klaar in",
+    statusError: "Fout",
+    copyOutput: "Uitvoer kopiëren",
+    copiedOutput: "Gekopieerd!",
+    whatThisMeans: "Wat dit betekent",
+    challengeComplete: "Uitdaging voltooid",
+    nextChallenge: "Volgende uitdaging →",
+    difficultyEasy: "Makkelijk",
+    difficultyMedium: "Gemiddeld",
+    difficultyHard: "Moeilijk",
+    progressLabel: "Voortgang",
+    runShortcutTitle: "Code uitvoeren (Ctrl/Cmd + Enter)",
+    clearConsole: "Wissen",
+    submitBtn: "Indienen",
+    submitShortcutTitle: "Alle tests uitvoeren (Ctrl/Cmd + Shift + Enter)",
+    tabTests: "Tests",
+    runningTestProgress: "Test {i} van {n} uitvoeren",
+    testsPassedSummary: "{passed} / {total} geslaagd",
+    hiddenTestLabel: "Verborgen test {i}",
+    passedWord: "geslaagd",
+    failedWord: "mislukt",
+    inputLabel: "Invoer",
+    expectedLabel: "Verwacht",
+    actualLabel: "Werkelijk",
+    compileErrorTestsNote: "Compilatie mislukt — bekijk het tabblad Uitvoer voor de foutmelding.",
+    runnerBusyMsg: "De code-runner is bezet. Wacht enkele seconden en probeer het opnieuw.",
+    groupBeginner: "Beginner (Niveau 1–6)",
+    groupBeginnerDesc: "Basissyntaxis, functies en tekenreeksen.",
+    groupIntermediate: "Gevorderd (Niveau 7–8)",
+    groupIntermediateDesc: "Lijsten, arrays en klassieke getallenpuzzels.",
+    groupAdvanced: "Expert (Niveau 9–10)",
+    groupAdvancedDesc: "Recursie, sorteren, dynamisch programmeren en backtracking.",
+    doneWord: "klaar",
+    showNextHint: "Volgende hint tonen",
+    hintsUsedLabel: "{used}/{total} hints gebruikt",
+    showSolution: "Oplossing tonen",
+    hideSolution: "Oplossing verbergen",
+    solutionLockedReason: "Los de opdracht op of doe 3 mislukte pogingen om te ontgrendelen ({attempts}/3).",
+    pgPickFirst: "Kies je eerste probleem.",
+    pgSolvedCount: "Je hebt {n} problemen opgelost.",
+    pgDailyTitle: "Dagelijkse uitdaging",
+    pgSolveIt: "Oplossen",
+    pgDoneToday: "Vandaag gedaan",
+    pgSurpriseMe: "Verras me",
+    pgScratchpad: "Kladblok",
+    pgTabProblems: "Problemen",
+    pgTabTeasers: "Breinbrekers",
+    pgSearchPlaceholder: "Zoek problemen...",
+    pgFilterAll: "Alle",
+    pgFilterUnsolved: "Alleen onopgelost",
+    pgSortDifficulty: "Sorteer: Moeilijkheid",
+    pgSortAlpha: "Sorteer: A–Z",
+    pgEmptyFilter: "Geen problemen voldoen aan deze filters.",
+    pgSolvedBadge: "Opgelost",
+    pgAttemptsLabel: "{n} pogingen",
+    pgBackToList: "← Terug naar lijst",
+    pgSnippetsLabel: "Snippets",
+    pgCustomStdin: "Aangepaste invoer (stdin)",
+    pgStdinPlaceholder: "Optionele invoer voor stdin bij uitvoeren...",
+    pgThinkFirst: "Denk voor je typt",
+    pgThoughtAboutIt: "Ik heb erover nagedacht",
+    pgAhaTitle: "Aha!",
+    pgAhaAttempts: "Opgelost in {n} poging(en).",
   },
   pt: {
     headerBadge: "Ambiente Interativo de Aprendizagem",
@@ -368,6 +879,79 @@ const ui: Record<SupportedLanguage, {
     localPrivacyText: "O nome e a matrícula do estudante são processados localmente na memória do seu navegador para gerar a imagem do exercício. Ficam salvos no localStorage do seu dispositivo e nunca são enviados a servidores ou APIs externas.",
     cancel: "Cancelar",
     generateImage: "Gerar Imagem",
+    tabTask: "Tarefa",
+    tabHints: "Dicas",
+    tabExplain: "Explicar",
+    tabCode: "Código",
+    tabOutput: "Saída",
+    unlockAll: "Desbloquear tudo",
+    relock: "Bloquear novamente",
+    levelOf: "Nível {n} de {total}",
+    statusReady: "Pronto",
+    statusRunning: "Executando…",
+    statusFinished: "Concluído em",
+    statusError: "Erro",
+    copyOutput: "Copiar saída",
+    copiedOutput: "Copiado!",
+    whatThisMeans: "O que isso significa",
+    challengeComplete: "Desafio concluído",
+    nextChallenge: "Próximo desafio →",
+    difficultyEasy: "Fácil",
+    difficultyMedium: "Médio",
+    difficultyHard: "Difícil",
+    progressLabel: "Progresso",
+    runShortcutTitle: "Executar código (Ctrl/Cmd + Enter)",
+    clearConsole: "Limpar",
+    submitBtn: "Enviar",
+    submitShortcutTitle: "Enviar e testar todos os casos (Ctrl/Cmd + Shift + Enter)",
+    tabTests: "Testes",
+    runningTestProgress: "Executando teste {i} de {n}",
+    testsPassedSummary: "{passed} / {total} aprovados",
+    hiddenTestLabel: "Teste oculto {i}",
+    passedWord: "aprovado",
+    failedWord: "reprovado",
+    inputLabel: "Entrada",
+    expectedLabel: "Esperado",
+    actualLabel: "Obtido",
+    compileErrorTestsNote: "Falha na compilação — veja a aba Saída para a mensagem de erro.",
+    runnerBusyMsg: "O executor de código está ocupado. Aguarde alguns segundos e tente novamente.",
+    groupBeginner: "Iniciante (Níveis 1–6)",
+    groupBeginnerDesc: "Sintaxe básica, funções e manipulação de strings.",
+    groupIntermediate: "Intermediário (Níveis 7–8)",
+    groupIntermediateDesc: "Listas, arrays e quebra-cabeças numéricos clássicos.",
+    groupAdvanced: "Avançado (Níveis 9–10)",
+    groupAdvancedDesc: "Recursão, ordenação, programação dinâmica e backtracking.",
+    doneWord: "concluídos",
+    showNextHint: "Mostrar próxima dica",
+    hintsUsedLabel: "{used}/{total} dicas usadas",
+    showSolution: "Mostrar solução",
+    hideSolution: "Ocultar solução",
+    solutionLockedReason: "Resolva o problema ou faça 3 tentativas incorretas para desbloquear ({attempts}/3).",
+    pgPickFirst: "Escolha seu primeiro problema.",
+    pgSolvedCount: "Você resolveu {n} problemas.",
+    pgDailyTitle: "Desafio diário",
+    pgSolveIt: "Resolver",
+    pgDoneToday: "Feito hoje",
+    pgSurpriseMe: "Surpreenda-me",
+    pgScratchpad: "Rascunho",
+    pgTabProblems: "Problemas",
+    pgTabTeasers: "Quebra-cabeças",
+    pgSearchPlaceholder: "Buscar problemas...",
+    pgFilterAll: "Todos",
+    pgFilterUnsolved: "Apenas não resolvidos",
+    pgSortDifficulty: "Ordenar: Dificuldade",
+    pgSortAlpha: "Ordenar: A–Z",
+    pgEmptyFilter: "Nenhum problema corresponde a esses filtros.",
+    pgSolvedBadge: "Resolvido",
+    pgAttemptsLabel: "{n} tentativas",
+    pgBackToList: "← Voltar à lista",
+    pgSnippetsLabel: "Modelos",
+    pgCustomStdin: "Entrada personalizada (stdin)",
+    pgStdinPlaceholder: "Entrada opcional para stdin ao executar...",
+    pgThinkFirst: "Pense antes de digitar",
+    pgThoughtAboutIt: "Já pensei",
+    pgAhaTitle: "Aha!",
+    pgAhaAttempts: "Resolvido em {n} tentativa(s).",
   },
   ko: {
     headerBadge: "대화형 프로그래밍 학습 환경",
@@ -413,6 +997,79 @@ const ui: Record<SupportedLanguage, {
     localPrivacyText: "학생 성명과 학번은 과제 확인 이미지를 렌더링하기 위해 브라우저 메모리 내에서 로컬로 처리됩니다. 편의를 위해 기기의 localStorage에 보관되며 서버나 외부 API로 절대 전송되지 않습니다.",
     cancel: "취소",
     generateImage: "이미지 생성",
+    tabTask: "과제",
+    tabHints: "힌트",
+    tabExplain: "해설",
+    tabCode: "코드",
+    tabOutput: "출력",
+    unlockAll: "모든 레벨 잠금 해제",
+    relock: "다시 잠그기",
+    levelOf: "레벨 {n} / {total}",
+    statusReady: "준비됨",
+    statusRunning: "실행 중…",
+    statusFinished: "완료 시간:",
+    statusError: "오류",
+    copyOutput: "출력 복사",
+    copiedOutput: "복사됨!",
+    whatThisMeans: "오류 설명",
+    challengeComplete: "챌린지 완료",
+    nextChallenge: "다음 챌린지 →",
+    difficultyEasy: "쉬움",
+    difficultyMedium: "보통",
+    difficultyHard: "어려움",
+    progressLabel: "진행률",
+    runShortcutTitle: "코드 실행 (Ctrl/Cmd + Enter)",
+    clearConsole: "지우기",
+    submitBtn: "제출",
+    submitShortcutTitle: "모든 테스트 실행 (Ctrl/Cmd + Shift + Enter)",
+    tabTests: "테스트",
+    runningTestProgress: "테스트 {i} / {n} 실행 중",
+    testsPassedSummary: "{passed} / {total} 통과",
+    hiddenTestLabel: "숨겨진 테스트 {i}",
+    passedWord: "통과",
+    failedWord: "실패",
+    inputLabel: "입력",
+    expectedLabel: "예상 출력",
+    actualLabel: "실제 출력",
+    compileErrorTestsNote: "컴파일에 실패했습니다. 출력 탭에서 오류 메시지를 확인하세요.",
+    runnerBusyMsg: "코드 실행기가 바쁩니다. 몇 초 후 다시 시도하세요.",
+    groupBeginner: "초급 (레벨 1–6)",
+    groupBeginnerDesc: "기본 문법, 함수, 문자열 기초.",
+    groupIntermediate: "중급 (레벨 7–8)",
+    groupIntermediateDesc: "리스트, 배열, 고전 숫자 퍼즐.",
+    groupAdvanced: "고급 (레벨 9–10)",
+    groupAdvancedDesc: "재귀, 정렬, 동적 계획법, 백트래킹.",
+    doneWord: "완료",
+    showNextHint: "다음 힌트 보기",
+    hintsUsedLabel: "{used}/{total} 힌트 사용",
+    showSolution: "정답 보기",
+    hideSolution: "정답 숨기기",
+    solutionLockedReason: "문제를 풀거나 3번 실패하면 잠금이 해제됩니다 ({attempts}/3).",
+    pgPickFirst: "첫 번째 문제를 골라보세요.",
+    pgSolvedCount: "{n}개의 문제를 풀었습니다.",
+    pgDailyTitle: "오늘의 챌린지",
+    pgSolveIt: "풀기",
+    pgDoneToday: "오늘 완료",
+    pgSurpriseMe: "랜덤 추천",
+    pgScratchpad: "스크래치패드",
+    pgTabProblems: "문제 은행",
+    pgTabTeasers: "두뇌 퀴즈",
+    pgSearchPlaceholder: "문제 검색...",
+    pgFilterAll: "전체",
+    pgFilterUnsolved: "안 푼 문제만",
+    pgSortDifficulty: "정렬: 난이도",
+    pgSortAlpha: "정렬: A–Z",
+    pgEmptyFilter: "필터와 일치하는 문제가 없습니다.",
+    pgSolvedBadge: "해결됨",
+    pgAttemptsLabel: "{n}번 시도",
+    pgBackToList: "← 목록으로",
+    pgSnippetsLabel: "코드 조각",
+    pgCustomStdin: "사용자 입력 (stdin)",
+    pgStdinPlaceholder: "실행 시 stdin으로 전달할 입력값...",
+    pgThinkFirst: "입력하기 전에 먼저 생각해보세요",
+    pgThoughtAboutIt: "생각해봤어요",
+    pgAhaTitle: "아하!",
+    pgAhaAttempts: "{n}번 만에 해결했습니다.",
   },
   it: {
     headerBadge: "Ambiente Interattivo di Apprendimento",
@@ -458,150 +1115,634 @@ const ui: Record<SupportedLanguage, {
     localPrivacyText: "Il nome e il numero di matricola dello studente sono elaborati localmente nella memoria del browser per generare l'immagine della consegna. Vengono salvati nel localStorage del dispositivo e non vengono mai inviati a server o API esterne.",
     cancel: "Annulla",
     generateImage: "Genera Immagine",
+    tabTask: "Attività",
+    tabHints: "Suggerimenti",
+    tabExplain: "Spiegazione",
+    tabCode: "Codice",
+    tabOutput: "Output",
+    unlockAll: "Sblocca tutto",
+    relock: "Blocca di nuovo",
+    levelOf: "Livello {n} di {total}",
+    statusReady: "Pronto",
+    statusRunning: "In esecuzione…",
+    statusFinished: "Completato in",
+    statusError: "Errore",
+    copyOutput: "Copia output",
+    copiedOutput: "Copiato!",
+    whatThisMeans: "Cosa significa",
+    challengeComplete: "Sfida completata",
+    nextChallenge: "Prossima sfida →",
+    difficultyEasy: "Facile",
+    difficultyMedium: "Medio",
+    difficultyHard: "Difficile",
+    progressLabel: "Progresso",
+    runShortcutTitle: "Esegui codice (Ctrl/Cmd + Invio)",
+    clearConsole: "Pulisci",
+    submitBtn: "Invia",
+    submitShortcutTitle: "Invia e verifica tutti i test (Ctrl/Cmd + Shift + Invio)",
+    tabTests: "Test",
+    runningTestProgress: "Esecuzione test {i} di {n}",
+    testsPassedSummary: "{passed} / {total} superati",
+    hiddenTestLabel: "Test nascosto {i}",
+    passedWord: "superato",
+    failedWord: "fallito",
+    inputLabel: "Input",
+    expectedLabel: "Atteso",
+    actualLabel: "Ottenuto",
+    compileErrorTestsNote: "Compilazione fallita — controlla la scheda Output per il messaggio di errore.",
+    runnerBusyMsg: "Il runner di codice è occupato. Attendi qualche secondo e riprova.",
+    groupBeginner: "Principiante (Livelli 1–6)",
+    groupBeginnerDesc: "Sintassi di base, funzioni e stringhe.",
+    groupIntermediate: "Intermedio (Livelli 7–8)",
+    groupIntermediateDesc: "Liste, array e classici rompicapi numerici.",
+    groupAdvanced: "Avanzato (Livelli 9–10)",
+    groupAdvancedDesc: "Ricorsione, ordinamento, programmazione dinamica e backtracking.",
+    doneWord: "completati",
+    showNextHint: "Mostra suggerimento successivo",
+    hintsUsedLabel: "{used}/{total} suggerimenti usati",
+    showSolution: "Mostra soluzione",
+    hideSolution: "Nascondi soluzione",
+    solutionLockedReason: "Risolvi il problema o fai 3 tentativi falliti per sbloccare ({attempts}/3).",
+    pgPickFirst: "Scegli il tuo primo problema.",
+    pgSolvedCount: "Hai risolto {n} problemi.",
+    pgDailyTitle: "Sfida del giorno",
+    pgSolveIt: "Risolvi",
+    pgDoneToday: "Fatto oggi",
+    pgSurpriseMe: "Sorprendimi",
+    pgScratchpad: "Blocco note",
+    pgTabProblems: "Problemi",
+    pgTabTeasers: "Rompicapi",
+    pgSearchPlaceholder: "Cerca problemi...",
+    pgFilterAll: "Tutti",
+    pgFilterUnsolved: "Solo non risolti",
+    pgSortDifficulty: "Ordina: Difficoltà",
+    pgSortAlpha: "Ordina: A–Z",
+    pgEmptyFilter: "Nessun problema corrisponde a questi filtri.",
+    pgSolvedBadge: "Risolto",
+    pgAttemptsLabel: "{n} tentativi",
+    pgBackToList: "← Torna alla lista",
+    pgSnippetsLabel: "Frammenti",
+    pgCustomStdin: "Input personalizzato (stdin)",
+    pgStdinPlaceholder: "Input opzionale passato a stdin quando esegui...",
+    pgThinkFirst: "Pensa prima di scrivere",
+    pgThoughtAboutIt: "Ci ho pensato",
+    pgAhaTitle: "Aha!",
+    pgAhaAttempts: "Risolto in {n} tentativo/i.",
   },
 };
 
 const w = ui[lang] || ui.en;
 ---
 
-<div class="w-full max-w-6xl mx-auto space-y-6 animate-fade-in">
-  <!-- Workspace Header -->
-  <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
-    <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon flex items-center justify-center md:justify-start gap-1.5">
-      <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon animate-pulse"></span>
-      {w.headerBadge}
-    </div>
-    <h1 class="text-3xl font-bold tracking-tight text-brand-text">
-      {w.headerTitle}<span class="text-brand-blue">.</span>
-    </h1>
-    <p class="text-xs text-brand-text-muted">
-      {w.headerSub}
-    </p>
-  </div>
+<div id="compiler-workspace-root" data-ui={JSON.stringify({ unlockAll: w.unlockAll, relock: w.relock, levelOf: w.levelOf, statusReady: w.statusReady, statusRunning: w.statusRunning, statusFinished: w.statusFinished, statusError: w.statusError, copyOutput: w.copyOutput, copiedOutput: w.copiedOutput, runCode: w.runCode, submitBtn: w.submitBtn, runningTestProgress: w.runningTestProgress, testsPassedSummary: w.testsPassedSummary, hiddenTestLabel: w.hiddenTestLabel, passedWord: w.passedWord, failedWord: w.failedWord, inputLabel: w.inputLabel, expectedLabel: w.expectedLabel, actualLabel: w.actualLabel, compileErrorTestsNote: w.compileErrorTestsNote, runnerBusyMsg: w.runnerBusyMsg, groupBeginner: w.groupBeginner, groupBeginnerDesc: w.groupBeginnerDesc, groupIntermediate: w.groupIntermediate, groupIntermediateDesc: w.groupIntermediateDesc, groupAdvanced: w.groupAdvanced, groupAdvancedDesc: w.groupAdvancedDesc, doneWord: w.doneWord, showNextHint: w.showNextHint, hintsUsedLabel: w.hintsUsedLabel, showSolution: w.showSolution, hideSolution: w.hideSolution, solutionLockedReason: w.solutionLockedReason, difficultyEasy: w.difficultyEasy, difficultyMedium: w.difficultyMedium, difficultyHard: w.difficultyHard, pgPickFirst: w.pgPickFirst, pgSolvedCount: w.pgSolvedCount, pgDailyTitle: w.pgDailyTitle, pgSolveIt: w.pgSolveIt, pgDoneToday: w.pgDoneToday, pgSurpriseMe: w.pgSurpriseMe, pgScratchpad: w.pgScratchpad, pgTabProblems: w.pgTabProblems, pgTabTeasers: w.pgTabTeasers, pgEmptyFilter: w.pgEmptyFilter, pgSolvedBadge: w.pgSolvedBadge, pgAttemptsLabel: w.pgAttemptsLabel, pgAhaAttempts: w.pgAhaAttempts, pgSnippetsLabel: w.pgSnippetsLabel })} class="compiler-workspace-bg w-full max-w-7xl mx-auto space-y-3 animate-fade-in pb-20 lg:pb-4 relative rounded-2xl p-2 sm:p-3">
+  <!-- Slim Header Row -->
+  <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-brand-border/60 pb-3">
+    <!-- Left: Title & Badge -->
+    <div class="flex items-center justify-between lg:justify-start gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-brand-blue-neon animate-pulse shrink-0"></span>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-brand-text">
+          {w.headerTitle}<span class="text-brand-blue">.</span>
+        </h1>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono bg-brand-blue/10 text-brand-blue-neon border border-brand-blue/25">
+          {w.headerBadge}
+        </span>
+      </div>
 
-  <!-- Dual-Panel Grid layout -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-    <!-- Left Panel: Learning Track -->
-    <div class="lg:col-span-4 flex flex-col space-y-4">
-      <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-gray-dark/40 rounded-xl p-5 shadow-xl flex flex-col flex-1">
-        
-        <!-- Workspace Mode Segment Control Toggle -->
-        <div class="flex bg-slate-100 dark:bg-brand-black/60 p-1 rounded-lg border border-slate-200 dark:border-brand-border/80 mb-4 font-mono text-xs select-none">
-          <button 
-            id="btn-mode-lessons" 
-            class="flex-1 py-1.5 text-center rounded-md font-bold transition-all cursor-pointer bg-brand-blue/10 dark:bg-brand-blue/20 text-brand-blue dark:text-brand-blue-neon border border-brand-blue/30"
-          >
-            {w.btnLessons}
-          </button>
-          <button 
-            id="btn-mode-sandbox" 
-            class="flex-1 py-1.5 text-center rounded-md font-bold transition-all cursor-pointer text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-brand-gray-hover"
-          >
-            {w.btnSandbox}
-          </button>
+      <!-- Mobile Streak + Ring (visible < lg) -->
+      <div class="flex lg:hidden items-center gap-2">
+        <div class="flex items-center gap-1 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2 py-1">
+          <span class="text-xs font-mono font-bold text-amber-500 dark:text-amber-400" id="streak-count-text-mobile">{w.streakDays}</span>
         </div>
-
-        <!-- Roadmap nodes tree container -->
-        <div id="progress-map-container" class="flex flex-col flex-1">
-          <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
-            <div class="space-y-0.5">
-              <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                {w.roadmapTitle}
-              </h2>
-              <span class="text-xs text-slate-400 dark:text-slate-500 uppercase font-mono">{w.roadmapSub}</span>
-            </div>
-            
-            <!-- Streak Indicator -->
-            <div class="flex items-center space-x-1.5 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1">
-              <span class="text-[11px] font-mono font-bold text-amber-500 dark:text-amber-400" id="streak-count-text">{w.streakDays}</span>
-            </div>
-          </div>
-
-          <!-- Node Map Area -->
-          <div class="relative pl-1 py-2 flex-1">
-            <!-- Central connecting line -->
-            <div class="absolute left-[15px] top-6 bottom-6 w-[2px] bg-slate-200 dark:bg-brand-border/60 z-0"></div>
-            
-            <!-- Progress Tree Nodes -->
-            <div class="space-y-5 relative z-10" id="progress-map">
-              <!-- Rendered dynamically by Client-Side JS -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Current Active Lesson Instructions -->
-        <div class="border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-brand-black/40 rounded-lg p-4 space-y-3 font-mono text-xs mt-4">
-          <div class="text-xs text-slate-400 dark:text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800/40 pb-1.5 flex justify-between items-center">
-            <span>{w.lessonTarget}</span>
-            <span id="lesson-criteria" class="text-brand-blue dark:text-brand-blue-neon font-semibold text-xs lowercase bg-brand-blue/5 dark:bg-brand-blue/10 border border-brand-blue/20 dark:border-brand-blue/30 px-1.5 py-0.5 rounded">{w.criteria}</span>
-          </div>
-          
-          <!-- Sub-challenge Selector Tabs -->
-          <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-brand-black/60 p-1 rounded border border-slate-200 dark:border-slate-800 mb-2" id="sub-challenge-tabs">
-            <!-- Populated dynamically by script -->
-          </div>
-          
-          <h3 id="lesson-title" class="text-sm font-bold text-slate-800 dark:text-slate-200">
-            {w.loadingLesson}
-          </h3>
-          <p id="lesson-instruction" class="text-slate-600 dark:text-slate-400 leading-relaxed text-[11px] whitespace-pre-line">
-            {w.instructionsLoading}
-          </p>
+        <div class="relative w-8 h-8 flex items-center justify-center" title={w.progressLabel}>
+          <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-brand-border)" stroke-width="3"></circle>
+            <circle id="progress-ring-circle-mobile" cx="18" cy="18" r="14" fill="none" stroke="var(--color-brand-blue)" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" stroke-linecap="round"></circle>
+          </svg>
+          <span id="progress-ring-text-mobile" class="absolute text-[9px] font-mono font-bold text-brand-text">0/40</span>
         </div>
       </div>
     </div>
 
-    <!-- Right Panel: Code Workspace -->
-    <div class="lg:col-span-8 flex flex-col space-y-4">
-      <!-- Editor Card -->
-      <div 
-        id="editor-card" 
-        class="border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#090d13] rounded-xl overflow-hidden flex flex-col h-[400px] shadow-xl transition-all duration-300 relative"
+    <!-- Middle: Segmented Mode Control -->
+    <div class="flex bg-brand-gray-dark p-1 rounded-lg border border-brand-border font-mono text-xs select-none w-full lg:w-auto lg:min-w-[300px]">
+      <button
+        type="button"
+        id="btn-mode-lessons"
+        class="flex-1 py-1.5 px-3 text-center rounded-md font-semibold transition-all cursor-pointer bg-brand-blue/15 text-brand-blue-neon border border-brand-blue/30"
       >
-        <!-- Editor Header Tab -->
-        <div class="bg-slate-50 dark:bg-slate-900 border-b border-gray-300 dark:border-gray-700 px-3 sm:px-4 py-2 flex items-center justify-between gap-2 select-none">
-          <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
-            <span class="w-2 h-2 rounded-full bg-brand-blue-neon animate-pulse"></span>
-            <span class="text-[11px] sm:text-xs font-semibold text-gray-800 dark:text-gray-200 uppercase font-mono tracking-wider">{w.sourceEditor}</span>
-            <span id="save-indicator" class="text-xs text-emerald-400 font-mono transition-opacity duration-300 opacity-0 select-none hidden sm:inline">{w.savedDraft}</span>
-          </div>
-          
-          <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-            <!-- Header Run Button -->
-            <button 
-              id="btn-run-code-header" 
-              class="px-2 sm:px-2.5 py-1 text-xs bg-brand-blue hover:bg-brand-blue-hover text-white rounded font-mono font-bold transition-all focus:outline-none cursor-pointer flex items-center gap-1 select-none"
-              title="Run code output"
-            >
-              <span>▶</span>
-              <span class="hidden xs:inline">{w.runHeader}</span>
-            </button>
+        {w.btnLessons}
+      </button>
+      <button
+        type="button"
+        id="btn-mode-sandbox"
+        class="flex-1 py-1.5 px-3 text-center rounded-md font-semibold transition-all cursor-pointer text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover"
+      >
+        {w.btnSandbox}
+      </button>
+    </div>
 
-            <!-- Reset Button -->
-            <button 
-              id="btn-reset-code" 
-              class="text-xs px-2 sm:px-2.5 py-1 border border-gray-300 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-800 dark:border-gray-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-gray-200 dark:hover:text-white rounded font-mono transition-colors focus:outline-none cursor-pointer"
+    <!-- Right: Desktop Streak + Progress Ring -->
+    <div class="hidden lg:flex items-center gap-3 shrink-0">
+      <div class="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1">
+        <span class="text-xs font-mono font-bold text-amber-500 dark:text-amber-400" id="streak-count-text">{w.streakDays}</span>
+      </div>
+      <div class="flex items-center gap-2 bg-brand-gray-dark border border-brand-border rounded-lg px-2.5 py-1" title={w.progressLabel}>
+        <div class="relative w-7 h-7 flex items-center justify-center">
+          <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-brand-border)" stroke-width="3.5"></circle>
+            <circle id="progress-ring-circle" cx="18" cy="18" r="14" fill="none" stroke="var(--color-brand-blue)" stroke-width="3.5" stroke-dasharray="87.96" stroke-dashoffset="87.96" stroke-linecap="round"></circle>
+          </svg>
+        </div>
+        <span id="progress-ring-text" class="text-xs font-mono font-bold text-brand-text">0 / 40</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Collapsible Roadmap Stepper Strip (hidden in Sandbox mode) -->
+  <div id="progress-map-container" class="relative z-30">
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-brand-gray-dark/90 border border-brand-border rounded-xl px-3 py-2">
+      <button
+        type="button"
+        id="btn-toggle-roadmap"
+        aria-expanded="false"
+        aria-controls="progress-map-drawer"
+        class="flex items-center gap-2.5 text-left font-mono text-xs text-brand-text hover:text-brand-blue-neon transition-colors cursor-pointer"
+      >
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-brand-blue/15 text-brand-blue-neon border border-brand-blue/30 text-xs font-bold">
+          <svg id="roadmap-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </span>
+        <span id="roadmap-stepper-text" class="font-semibold">Level 1 of 4 · Hello World · 0/10</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="btn-unlock-all"
+          class="text-xs font-mono px-2.5 py-1 rounded border border-brand-border text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors cursor-pointer"
+        >
+          {w.unlockAll}
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Level Map Drawer / Popover -->
+    <div
+      id="progress-map-drawer"
+      class="hidden mt-2 bg-brand-gray-dark border border-brand-border rounded-xl p-4 shadow-2xl"
+    >
+      <div class="flex items-center justify-between border-b border-brand-border pb-2.5 mb-3">
+        <div>
+          <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-text">{w.roadmapTitle}</h2>
+          <p class="text-xs text-brand-text-dim font-mono">{w.roadmapSub}</p>
+        </div>
+        <button
+          type="button"
+          id="btn-close-roadmap"
+          aria-label={w.cancel}
+          class="p-1 text-brand-text-muted hover:text-brand-text rounded cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="progress-map" class="space-y-4">
+        <!-- Rendered dynamically by Client-Side JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Practice Playground Dashboard & Bank (visible in Sandbox mode) -->
+  <section id="playground-home" class="hidden space-y-3">
+    <!-- Dashboard Strip -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <!-- Greeting + Stats -->
+      <div class="lg:col-span-7 bg-brand-gray-dark/90 border border-brand-border rounded-xl p-4 flex flex-col justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono text-brand-blue-neon">Warm up · Level up</div>
+            <h2 id="pg-greeting" class="text-base sm:text-lg font-bold text-brand-text">{w.pgPickFirst}</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-pg-surprise" class="px-3 py-1.5 rounded-lg border border-brand-border bg-brand-black/50 hover:border-brand-blue text-xs font-mono font-semibold text-brand-text cursor-pointer transition-colors">
+              🎲 {w.pgSurpriseMe}
+            </button>
+            <button type="button" id="btn-pg-scratchpad-jump" class="px-3 py-1.5 rounded-lg bg-brand-blue/15 hover:bg-brand-blue/25 border border-brand-blue/30 text-xs font-mono font-semibold text-brand-blue-neon cursor-pointer transition-colors">
+              ⚡ {w.pgScratchpad}
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-3 py-2">
+            <div class="text-xs font-mono text-emerald-500 dark:text-emerald-400">{w.difficultyEasy}</div>
+            <div id="pg-stat-easy" class="text-sm font-mono font-bold text-brand-text">0/8</div>
+          </div>
+          <div class="rounded-lg border border-amber-500/25 bg-amber-500/5 px-3 py-2">
+            <div class="text-xs font-mono text-amber-600 dark:text-amber-400">{w.difficultyMedium}</div>
+            <div id="pg-stat-medium" class="text-sm font-mono font-bold text-brand-text">0/10</div>
+          </div>
+          <div class="rounded-lg border border-red-500/25 bg-red-500/5 px-3 py-2">
+            <div class="text-xs font-mono text-red-500 dark:text-red-400">{w.difficultyHard}</div>
+            <div id="pg-stat-hard" class="text-sm font-mono font-bold text-brand-text">0/6</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Challenge Card -->
+      <div id="pg-daily-card" class="lg:col-span-5 bg-brand-gray-dark/90 border border-brand-border rounded-xl p-4 flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-orange">☀ {w.pgDailyTitle}</span>
+          <span id="pg-daily-done-badge" class="hidden items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+            ✓ {w.pgDoneToday}
+          </span>
+        </div>
+        <div>
+          <div id="pg-daily-title" class="text-sm sm:text-base font-bold text-brand-text"></div>
+          <div class="flex items-center gap-2 mt-1">
+            <span id="pg-daily-diff" class="text-xs font-mono px-2 py-0.5 rounded-full border"></span>
+            <span id="pg-daily-topic" class="text-xs font-mono text-brand-text-dim"></span>
+          </div>
+        </div>
+        <button type="button" id="btn-pg-daily-solve" class="w-full py-2 rounded-lg bg-brand-orange hover:bg-brand-orange-hover text-brand-black font-mono text-xs font-semibold cursor-pointer transition-colors">
+          {w.pgSolveIt} →
+        </button>
+      </div>
+    </div>
+
+    <!-- Playground Tabs: Problems | Brain Teasers | Scratchpad -->
+    <div class="flex bg-brand-gray-dark p-1 rounded-lg border border-brand-border font-mono text-xs select-none" role="tablist">
+      <button type="button" id="btn-pg-tab-problems" role="tab" aria-selected="true" class="flex-1 py-2 px-3 rounded-md font-semibold cursor-pointer transition-colors bg-brand-blue/15 text-brand-blue-neon border border-brand-blue/30">
+        {w.pgTabProblems}
+      </button>
+      <button type="button" id="btn-pg-tab-teasers" role="tab" aria-selected="false" class="flex-1 py-2 px-3 rounded-md font-semibold cursor-pointer transition-colors text-brand-text-muted hover:text-brand-text">
+        {w.pgTabTeasers}
+      </button>
+      <button type="button" id="btn-pg-tab-scratchpad" role="tab" aria-selected="false" class="flex-1 py-2 px-3 rounded-md font-semibold cursor-pointer transition-colors text-brand-text-muted hover:text-brand-text">
+        {w.pgScratchpad}
+      </button>
+    </div>
+
+    <!-- Problems Bank Panel -->
+    <div id="pg-panel-problems" class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2 bg-brand-gray-dark/80 border border-brand-border rounded-xl p-3">
+        <input
+          type="search"
+          id="pg-search"
+          placeholder={w.pgSearchPlaceholder}
+          aria-label={w.pgSearchPlaceholder}
+          class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg bg-brand-black border border-brand-border text-base sm:text-sm text-brand-text focus:outline-none focus:border-brand-blue"
+        />
+        <div class="flex items-center gap-1" role="group" aria-label="Difficulty filter">
+          <button type="button" data-pg-diff="all" class="pg-diff-chip px-2.5 py-1 rounded-full text-xs font-mono border border-brand-blue bg-brand-blue/15 text-brand-blue-neon cursor-pointer">{w.pgFilterAll}</button>
+          <button type="button" data-pg-diff="easy" class="pg-diff-chip px-2.5 py-1 rounded-full text-xs font-mono border border-brand-border text-brand-text-muted hover:text-brand-text cursor-pointer">{w.difficultyEasy}</button>
+          <button type="button" data-pg-diff="medium" class="pg-diff-chip px-2.5 py-1 rounded-full text-xs font-mono border border-brand-border text-brand-text-muted hover:text-brand-text cursor-pointer">{w.difficultyMedium}</button>
+          <button type="button" data-pg-diff="hard" class="pg-diff-chip px-2.5 py-1 rounded-full text-xs font-mono border border-brand-border text-brand-text-muted hover:text-brand-text cursor-pointer">{w.difficultyHard}</button>
+        </div>
+        <select id="pg-topic-filter" aria-label="Topic filter" class="px-2.5 py-1.5 rounded-lg bg-brand-black border border-brand-border text-xs font-mono text-brand-text cursor-pointer">
+          <option value="all">{w.pgFilterAll}</option>
+        </select>
+        <button type="button" id="btn-pg-unsolved" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg border border-brand-border text-xs font-mono text-brand-text-muted hover:text-brand-text cursor-pointer">
+          {w.pgFilterUnsolved}
+        </button>
+        <select id="pg-sort" aria-label="Sort problems" class="px-2.5 py-1.5 rounded-lg bg-brand-black border border-brand-border text-xs font-mono text-brand-text cursor-pointer">
+          <option value="difficulty">{w.pgSortDifficulty}</option>
+          <option value="alpha">{w.pgSortAlpha}</option>
+        </select>
+      </div>
+
+      <div id="pg-problems-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      <div id="pg-empty-msg" class="hidden text-center py-8 text-sm text-brand-text-muted border border-dashed border-brand-border rounded-xl">
+        {w.pgEmptyFilter}
+      </div>
+    </div>
+
+    <!-- Brain Teasers Panel -->
+    <div id="pg-panel-teasers" class="hidden space-y-3">
+      <div id="pg-teasers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </div>
+  </section>
+
+  <!-- Mobile 3-Tab Switcher (< 1024px) -->
+  <div class="flex lg:hidden bg-brand-gray-dark p-1 rounded-lg border border-brand-border font-mono text-xs select-none" role="tablist">
+    <button
+      type="button"
+      id="btn-mobile-tab-task"
+      role="tab"
+      aria-selected="true"
+      class="flex-1 py-2 text-center rounded-md font-semibold transition-all cursor-pointer bg-brand-blue/15 text-brand-blue-neon border border-brand-blue/30"
+    >
+      {w.tabTask}
+    </button>
+    <button
+      type="button"
+      id="btn-mobile-tab-code"
+      role="tab"
+      aria-selected="false"
+      class="flex-1 py-2 text-center rounded-md font-semibold transition-all cursor-pointer text-brand-text-muted hover:text-brand-text"
+    >
+      {w.tabCode}
+    </button>
+    <button
+      type="button"
+      id="btn-mobile-tab-output"
+      role="tab"
+      aria-selected="false"
+      class="flex-1 py-2 text-center rounded-md font-semibold transition-all cursor-pointer text-brand-text-muted hover:text-brand-text"
+    >
+      {w.tabOutput}
+    </button>
+  </div>
+
+  <!-- Main Split Workspace (Desktop 40/60 split with draggable divider) -->
+  <div id="split-workspace" class="flex flex-col lg:flex-row lg:items-stretch gap-3 lg:gap-0 lg:min-h-[600px]">
+    <!-- LEFT COLUMN: Problem Panel -->
+    <section
+      id="left-problem-pane"
+      class="w-full lg:w-[var(--split-left,40%)] shrink-0 flex flex-col border border-brand-border bg-brand-gray-dark/90 rounded-xl overflow-hidden shadow-lg"
+    >
+      <!-- Thin Language Accent Line -->
+      <div id="problem-accent-bar" class="h-1 w-full bg-[var(--color-brand-blue)] transition-colors duration-200"></div>
+
+      <!-- Problem Tabs: Task | Hints (hidden) | Explain -->
+      <div class="flex items-center justify-between border-b border-brand-border px-3 pt-2 bg-brand-black/40 select-none">
+        <div class="flex items-center gap-1" role="tablist">
+          <button
+            type="button"
+            id="btn-prob-tab-task"
+            role="tab"
+            aria-selected="true"
+            class="px-3 py-2 text-xs font-mono font-semibold border-b-2 border-brand-blue text-brand-text cursor-pointer transition-colors"
+          >
+            {w.tabTask}
+          </button>
+          <button
+            type="button"
+            id="btn-prob-tab-hints"
+            role="tab"
+            aria-selected="false"
+            class="hidden px-3 py-2 text-xs font-mono font-semibold border-b-2 border-transparent text-brand-text-muted hover:text-brand-text cursor-pointer transition-colors"
+          >
+            {w.tabHints}
+          </button>
+          <button
+            type="button"
+            id="btn-prob-tab-explain"
+            role="tab"
+            aria-selected="false"
+            class="px-3 py-2 text-xs font-mono font-semibold border-b-2 border-transparent text-brand-text-muted hover:text-brand-text cursor-pointer transition-colors"
+          >
+            {w.tabExplain}
+          </button>
+        </div>
+
+        <!-- Difficulty Badge & Topic Tag -->
+        <div class="mb-1 flex items-center gap-1.5">
+          <span
+            id="lesson-topic-tag"
+            class="hidden items-center px-2 py-0.5 rounded-full text-xs font-mono bg-brand-gray-dark text-brand-text-muted border border-brand-border"
+          ></span>
+          <span
+            id="lesson-difficulty-badge"
+            class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+          >
+            {w.difficultyEasy}
+          </span>
+        </div>
+      </div>
+
+      <!-- Tab Panel: Task -->
+      <div id="prob-panel-task" class="p-4 flex-1 flex flex-col space-y-3 overflow-y-auto">
+        <div class="flex items-center justify-between gap-2 border-b border-brand-border/60 pb-2">
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-text-dim">{w.lessonTarget}</span>
+          <span id="lesson-criteria" class="text-brand-blue-neon font-mono font-semibold text-xs bg-brand-blue/10 border border-brand-blue/25 px-2 py-0.5 rounded">
+            {w.criteria}
+          </span>
+        </div>
+
+        <!-- Sub-challenge Selector Tabs -->
+        <div class="flex flex-wrap gap-1 bg-brand-black/50 p-1 rounded-lg border border-brand-border" id="sub-challenge-tabs">
+          <!-- Populated dynamically by script -->
+        </div>
+
+        <!-- Playground Back Bar & Brain Teaser Story/Think/Aha -->
+        <button
+          type="button"
+          id="btn-pg-back"
+          class="hidden self-start text-xs font-mono text-brand-blue-neon hover:underline cursor-pointer"
+        >
+          {w.pgBackToList}
+        </button>
+
+        <div id="teaser-story-box" class="hidden rounded-lg border border-brand-blue/30 bg-brand-blue/5 p-3 text-sm text-brand-text leading-relaxed"></div>
+
+        <div id="teaser-think-box" class="hidden rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 space-y-2">
+          <div class="text-xs font-mono font-bold text-amber-500 dark:text-amber-300">💡 {w.pgThinkFirst}</div>
+          <p id="teaser-think-text" class="text-xs sm:text-sm text-brand-text-muted leading-relaxed"></p>
+          <button
+            type="button"
+            id="btn-teaser-thought"
+            class="px-3 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-mono font-semibold text-amber-600 dark:text-amber-200 cursor-pointer transition-colors"
+          >
+            {w.pgThoughtAboutIt}
+          </button>
+        </div>
+
+        <div id="teaser-aha-box" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 space-y-1.5 aha-reveal">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-bold text-emerald-400">✨ {w.pgAhaTitle}</span>
+            <span id="teaser-aha-attempts" class="text-xs font-mono text-emerald-300/80"></span>
+          </div>
+          <p id="teaser-aha-text" class="text-xs sm:text-sm text-brand-text leading-relaxed"></p>
+        </div>
+
+        <h2 id="lesson-title" class="text-base font-bold text-brand-text">
+          {w.loadingLesson}
+        </h2>
+        <p id="lesson-instruction" class="text-sm text-brand-text-muted leading-relaxed whitespace-pre-line">
+          {w.instructionsLoading}
+        </p>
+
+        <!-- Show Solution Section (for problems with reference solutions) -->
+        <div id="solution-section" class="hidden pt-2 border-t border-brand-border/60 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              id="btn-show-solution"
+              class="px-3 py-1.5 rounded-lg border border-brand-border bg-brand-black/50 hover:bg-brand-gray-hover text-xs font-mono font-semibold text-brand-text transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {w.showSolution}
+            </button>
+            <span id="solution-lock-reason" class="text-xs text-brand-text-dim"></span>
+          </div>
+          <div id="solution-code-box" class="hidden space-y-2 rounded-lg border border-brand-border bg-brand-black/70 p-3">
+            <pre id="solution-code-pre" class="text-xs font-mono text-brand-text overflow-x-auto whitespace-pre"></pre>
+            <p id="solution-explanation-text" class="text-xs text-brand-text-muted leading-relaxed border-t border-brand-border/60 pt-2"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel: Hints (hidden until hints exist) -->
+      <div id="prob-panel-hints" class="hidden p-4 flex-1 flex-col space-y-3 overflow-y-auto text-sm text-brand-text-muted">
+        <div class="flex items-center justify-between gap-2">
+          <span id="hints-counter" class="text-xs font-mono text-brand-text-dim"></span>
+          <button
+            type="button"
+            id="btn-next-hint"
+            class="px-3 py-1 rounded-md border border-brand-border bg-brand-black/50 hover:border-brand-blue text-xs font-mono text-brand-blue-neon cursor-pointer transition-colors"
+          >
+            {w.showNextHint}
+          </button>
+        </div>
+        <div id="hints-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Tab Panel: Explain -->
+      <div id="prob-panel-explain" class="hidden p-4 flex-1 flex-col space-y-4 overflow-y-auto">
+        <div class="border border-brand-border bg-brand-black/40 rounded-lg p-3.5 space-y-2">
+          <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-text flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon"></span>
+            {w.logicTitle}
+          </h3>
+          <p id="tutor-breakdown" class="text-xs sm:text-sm text-brand-text-muted leading-relaxed font-mono whitespace-pre-line">
+            {w.logicPlaceholder}
+          </p>
+        </div>
+
+        <div class="border border-brand-border bg-brand-black/40 rounded-lg p-3.5 space-y-2">
+          <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-text flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon"></span>
+            {w.analogyTitle}
+          </h3>
+          <p id="tutor-analogy" class="text-xs sm:text-sm text-brand-text-muted leading-relaxed">
+            {w.analogyPlaceholder}
+          </p>
+        </div>
+
+        <!-- Smart Debugger Card (kept in Explain for error context) -->
+        <div id="tutor-bug-card" class="border border-brand-border bg-brand-black/40 rounded-lg p-3.5 space-y-2 transition-all duration-300">
+          <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-text flex items-center gap-1.5" id="tutor-bug-header">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-text-dim" id="tutor-bug-dot"></span>
+            {w.debuggerTitle}
+          </h3>
+          <div id="tutor-bug-content" class="text-xs sm:text-sm text-brand-text-muted leading-relaxed">
+            <p class="italic text-brand-text-dim">{w.debuggerPlaceholder}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Draggable Vertical Divider (Desktop >= 1024px) -->
+    <div
+      id="split-divider"
+      role="separator"
+      aria-orientation="vertical"
+      aria-valuemin="25"
+      aria-valuemax="65"
+      aria-valuenow="40"
+      aria-label="Resize problem and editor panels"
+      tabindex="0"
+      class="hidden lg:flex items-center justify-center w-3 cursor-col-resize group select-none focus-visible:outline-2 focus-visible:outline-brand-blue"
+    >
+      <div class="w-1 h-12 rounded-full bg-brand-border group-hover:bg-brand-blue transition-colors"></div>
+    </div>
+
+    <!-- RIGHT COLUMN: Editor (top) + Console (bottom) -->
+    <div id="right-workspace-pane" class="flex-1 min-w-0 flex flex-col">
+      <!-- Editor Card -->
+      <div
+        id="editor-card"
+        class="border border-brand-border bg-brand-gray-dark rounded-xl overflow-hidden flex flex-col flex-1 min-h-[300px] shadow-lg relative"
+      >
+        <!-- Editor Header Toolbar -->
+        <div class="bg-brand-black/60 border-b border-brand-border px-3 py-2 flex flex-wrap items-center justify-between gap-2 select-none">
+          <!-- Segmented Language Switcher (Python / C / C++) -->
+          <div class="flex items-center gap-1 bg-brand-gray-dark p-1 rounded-lg border border-brand-border" role="group" aria-label="Programming Language">
+            <button
+              type="button"
+              data-lang-tab="python"
+              class="lang-tab-btn px-2.5 py-1 rounded text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer transition-all bg-brand-blue/15 text-brand-blue-neon border border-brand-blue/30"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-3 0-3 2-3 4v2h6V7c0-2 0-4-3-4zm-5 6c-2 0-4 0-4 3s2 3 4 3h2v-2c0-2 1-3 3-3H7zm10 6c2 0 4 0 4-3s-2-3-4-3h-2v2c0 2-1 3-3 3h5zm-5 6c3 0 3-2 3-4v-2H9v2c0 2 0 4 3 4z"/>
+              </svg>
+              <span>Python</span>
+            </button>
+            <button
+              type="button"
+              data-lang-tab="c"
+              class="lang-tab-btn px-2.5 py-1 rounded text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer transition-all text-brand-text-muted hover:text-brand-text"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8a6 6 0 1 0 0 8"/>
+              </svg>
+              <span>C</span>
+            </button>
+            <button
+              type="button"
+              data-lang-tab="cpp"
+              class="lang-tab-btn px-2.5 py-1 rounded text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer transition-all text-brand-text-muted hover:text-brand-text"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 8a5 5 0 1 0 0 8m4-4h4m-2-2v4m4-2h3"/>
+              </svg>
+              <span>C++</span>
+            </button>
+            <!-- Hidden select synced for compatibility -->
+            <select id="select-language" aria-label="Select Programming Language" class="sr-only" tabindex="-1">
+              <option value="python">Python 3</option>
+              <option value="c">C (GCC 14)</option>
+              <option value="cpp">C++20 (GCC 14)</option>
+            </select>
+          </div>
+
+          <!-- Right Editor Controls: Snippets (Scratchpad), Saved indicator, A-/A+, Reset, Fullscreen -->
+          <div class="flex items-center gap-1.5">
+            <select
+              id="pg-snippet-select"
+              aria-label={w.pgSnippetsLabel}
+              class="hidden px-2 py-1 rounded-md border border-brand-border bg-brand-gray-dark text-xs font-mono text-brand-text cursor-pointer max-w-[140px]"
+            >
+              <option value="">{w.pgSnippetsLabel}…</option>
+            </select>
+            <span id="save-indicator" class="text-xs text-emerald-400 font-mono transition-opacity duration-300 opacity-0 select-none hidden sm:inline mr-1">{w.savedDraft}</span>
+
+            <div class="flex items-center border border-brand-border rounded-md overflow-hidden bg-brand-gray-dark">
+              <button
+                type="button"
+                id="btn-font-dec"
+                aria-label="Decrease editor font size"
+                class="px-2 py-1 text-xs font-mono text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover cursor-pointer transition-colors"
+              >
+                A-
+              </button>
+              <button
+                type="button"
+                id="btn-font-inc"
+                aria-label="Increase editor font size"
+                class="px-2 py-1 text-xs font-mono text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover border-l border-brand-border cursor-pointer transition-colors"
+              >
+                A+
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="btn-reset-code"
+              class="text-xs px-2.5 py-1 border border-brand-border bg-brand-gray-dark hover:bg-brand-gray-hover text-brand-text-muted hover:text-brand-text rounded-md font-mono transition-colors cursor-pointer"
               title="Reset template back to default code"
             >
               <span class="hidden sm:inline">{w.resetCode}</span>
               <span class="sm:hidden">↺</span>
             </button>
-            
-            <!-- Language Dropdown -->
-            <select 
-              id="select-language" 
-              aria-label="Select Programming Language"
-              class="bg-white border border-gray-300 text-gray-800 dark:bg-slate-900 dark:border-gray-700 dark:text-gray-200 text-[11px] sm:text-xs rounded px-2 sm:px-2.5 py-1 font-mono focus:outline-none focus:border-brand-blue cursor-pointer max-w-[85px] sm:max-w-none"
-            >
-              <option value="python">Python 3</option>
-              <option value="c">C (GCC 14)</option>
-              <option value="cpp">C++20 (GCC 14)</option>
-            </select>
 
-            <!-- Fullscreen Enlarge Toggle Icon Button -->
-            <button 
-              id="btn-toggle-fullscreen" 
-              class="p-1 sm:p-1.5 border border-gray-300 dark:border-gray-700 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-gray-200 dark:hover:text-white rounded-md transition-all focus:outline-none cursor-pointer flex items-center justify-center hover:scale-105 active:scale-95"
+            <button
+              type="button"
+              id="btn-toggle-fullscreen"
+              class="p-1.5 border border-brand-border bg-brand-gray-dark hover:bg-brand-gray-hover text-brand-text-muted hover:text-brand-text rounded-md transition-colors cursor-pointer flex items-center justify-center"
               title={w.fullscreenTitle}
               aria-label={w.fullscreenTitle || "Toggle Fullscreen Editor"}
             >
@@ -611,23 +1752,20 @@ const w = ui[lang] || ui.en;
             </button>
           </div>
         </div>
-        
-        <!-- Editor Body: Side-by-Side Gutter + Textarea -->
-        <div class="flex-1 flex overflow-hidden relative font-mono text-sm">
-          <!-- Gutter Column -->
-          <div 
-            id="editor-gutter" 
-            class="w-10 bg-slate-50 dark:bg-slate-900 border-r border-gray-300 dark:border-gray-700 text-slate-400 dark:text-slate-500 text-right pr-2.5 select-none py-3 overflow-hidden text-xs flex flex-col font-mono"
+
+        <!-- Editor Body: CodeMirror Host + Fallback Gutter & Textarea -->
+        <div id="editor-body-wrap" class="flex-1 flex overflow-hidden relative font-mono text-sm min-h-[240px]">
+          <div id="cm-host" class="hidden w-full h-full overflow-hidden"></div>
+          <div
+            id="editor-gutter"
+            class="w-10 bg-brand-black/50 border-r border-brand-border text-brand-text-dim text-right pr-2.5 select-none py-3 overflow-hidden text-xs flex flex-col font-mono"
             style="line-height: 20px;"
           >
-            <!-- Generated dynamically -->
           </div>
-          
-          <!-- Textarea Input Area -->
-          <textarea 
-            id="code-editor" 
+          <textarea
+            id="code-editor"
             aria-label={w.sourceEditor || "Source Code Editor"}
-            class="flex-1 bg-white dark:bg-[#0d1117] text-gray-900 dark:text-gray-300 px-3 py-3 resize-none focus:outline-none overflow-auto text-base sm:text-sm h-full font-mono whitespace-pre"
+            class="flex-1 bg-brand-black text-brand-text px-3 py-3 resize-none focus:outline-none overflow-auto text-base sm:text-sm h-full font-mono whitespace-pre"
             style="line-height: 20px;"
             placeholder={w.editorPlaceholder}
             spellcheck="false"
@@ -636,137 +1774,218 @@ const w = ui[lang] || ui.en;
         </div>
 
         <!-- Fullscreen Terminal Pane (only visible in fullscreen overlay mode) -->
-        <div id="fullscreen-terminal-pane" class="hidden border-t border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-black h-[180px] flex-col font-mono relative">
-          <!-- Fullscreen resize handle separator -->
-          <div id="fullscreen-terminal-resizer" class="h-1 bg-gray-200 dark:bg-gray-700 hover:bg-brand-blue cursor-row-resize transition-colors w-full absolute top-0 left-0 z-20" title="Drag to Resize Terminal"></div>
-          
-          <div class="bg-gray-200 dark:bg-gray-800 border-b border-gray-300 dark:border-gray-700 px-4 py-1.5 flex items-center justify-between select-none h-[31px] mt-1">
-            <span class="text-xs text-gray-800 dark:text-gray-300 uppercase font-bold tracking-wider">{w.terminalOutput}</span>
-            <button 
-              id="btn-clear-fullscreen-terminal" 
-              class="text-xs px-2 py-0.5 border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white rounded transition-colors cursor-pointer"
+        <div id="fullscreen-terminal-pane" class="hidden border-t border-brand-border bg-brand-black h-[180px] flex-col font-mono relative">
+          <div id="fullscreen-terminal-resizer" class="h-1.5 bg-brand-border hover:bg-brand-blue cursor-row-resize transition-colors w-full absolute top-0 left-0 z-20" title="Drag to Resize Terminal"></div>
+          <div class="bg-brand-gray-dark border-b border-brand-border px-4 py-1.5 flex items-center justify-between select-none h-[32px] mt-1">
+            <span class="text-xs text-brand-text uppercase font-semibold tracking-wider">{w.terminalOutput}</span>
+            <button
+              type="button"
+              id="btn-clear-fullscreen-terminal"
+              class="text-xs px-2 py-0.5 border border-brand-border bg-brand-black hover:bg-brand-gray-hover text-brand-text-muted hover:text-brand-text rounded transition-colors cursor-pointer"
             >
-              {w.clear}
+              {w.clearConsole}
             </button>
           </div>
-          <div 
-            id="fullscreen-terminal-content" 
-            class="flex-1 p-3 text-sm font-mono overflow-y-auto whitespace-pre-wrap select-text leading-tight bg-gray-50 dark:bg-black text-gray-800 dark:text-gray-300"
+          <div
+            id="fullscreen-terminal-content"
+            class="flex-1 p-3 text-sm font-mono overflow-y-auto whitespace-pre-wrap select-text leading-tight bg-brand-black text-brand-text"
           >
-            <!-- Synced content -->
           </div>
         </div>
       </div>
 
-      <!-- Execution Panel: Run Code trigger & Output Console -->
-      <div class="flex flex-col space-y-3">
-        <div class="flex items-center justify-between select-none">
-          <div class="flex items-center gap-3">
-            <!-- Glowing Run Button -->
-            <button 
+      <!-- Draggable Horizontal Divider (Desktop >= 1024px) -->
+      <div
+        id="normal-terminal-resizer"
+        role="separator"
+        aria-orientation="horizontal"
+        aria-valuemin="120"
+        aria-valuemax="480"
+        aria-valuenow="220"
+        aria-label="Resize editor and console"
+        tabindex="0"
+        class="hidden lg:flex items-center justify-center h-3 cursor-row-resize group select-none"
+      >
+        <div class="h-1 w-12 rounded-full bg-brand-border group-hover:bg-brand-blue transition-colors"></div>
+      </div>
+
+      <!-- Console Panel -->
+      <div
+        id="normal-terminal-container"
+        class="border border-brand-border bg-[#0b0e14] text-slate-200 rounded-xl overflow-hidden flex flex-col h-[260px] lg:h-[220px] shadow-lg"
+      >
+        <!-- Console Header -->
+        <div class="bg-[#131822] border-b border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 select-none">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-emerald-400">$</span>
+            <div class="flex items-center gap-1 bg-slate-900/80 p-0.5 rounded-md border border-slate-800" role="tablist">
+              <button
+                type="button"
+                id="btn-console-tab-output"
+                role="tab"
+                aria-selected="true"
+                class="px-2.5 py-1 rounded text-xs font-mono font-semibold bg-slate-800 text-slate-100 cursor-pointer transition-colors"
+              >
+                {w.tabOutput}
+              </button>
+              <button
+                type="button"
+                id="btn-console-tab-tests"
+                role="tab"
+                aria-selected="false"
+                class="hidden px-2.5 py-1 rounded text-xs font-mono font-semibold text-slate-400 hover:text-slate-200 cursor-pointer transition-colors"
+              >
+                {w.tabTests}
+              </button>
+            </div>
+            <span
+              id="console-status-chip"
+              class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700"
+            >
+              <span id="console-status-spinner" class="hidden w-3 h-3 border-2 border-brand-blue border-t-transparent rounded-full animate-spin"></span>
+              <span id="console-status-text">{w.statusReady}</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <!-- Primary Desktop Run Button -->
+            <button
+              type="button"
               id="btn-run-code"
-              class="relative h-11 px-6 rounded-lg bg-brand-orange text-brand-black font-bold hover:bg-brand-orange-hover hover:shadow-[0_0_15px_rgba(255,108,0,0.4)] active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 overflow-hidden shadow-md"
+              title={w.runShortcutTitle}
+              class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orange-hover text-brand-black font-mono text-xs font-semibold transition-all cursor-pointer shadow-sm"
             >
               <span id="btn-run-icon">▶</span>
-              <span id="btn-run-text" class="font-mono text-xs tracking-wider font-bold">{w.runCode}</span>
-              <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full animate-shimmer pointer-events-none"></span>
+              <span id="btn-run-text">{w.runCode}</span>
             </button>
 
-            <!-- Export Assignment Button -->
-            <button 
+            <!-- Submit Button (shown when challenge has tests) -->
+            <button
+              type="button"
+              id="btn-submit-code"
+              title={w.submitShortcutTitle}
+              class="hidden lg:hidden items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-semibold transition-all cursor-pointer shadow-sm"
+            >
+              <span id="btn-submit-icon">✓</span>
+              <span id="btn-submit-text">{w.submitBtn}</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-copy-output"
+              class="text-xs px-2.5 py-1 border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-200 rounded font-mono transition-colors cursor-pointer"
+            >
+              {w.copyOutput}
+            </button>
+
+            <button
+              type="button"
+              id="btn-clear-terminal"
+              class="text-xs px-2.5 py-1 border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-200 rounded font-mono transition-colors cursor-pointer"
+            >
+              {w.clearConsole}
+            </button>
+
+            <button
+              type="button"
               id="btn-export-assignment"
-              class="relative h-11 px-4 rounded-md border border-slate-300 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs font-bold active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 overflow-hidden shadow-sm"
+              class="text-xs px-2.5 py-1 border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-200 rounded font-mono transition-colors cursor-pointer flex items-center gap-1"
               title="Export assignment report"
             >
               <span>📸</span>
-              <span>{w.exportAssignment}</span>
+              <span class="hidden sm:inline">{w.exportAssignment}</span>
             </button>
           </div>
-          
-          <span class="text-xs text-brand-text-dim font-mono tracking-wide uppercase">
-            {w.sandboxNotice}
-          </span>
         </div>
 
-        <!-- Visible Pre-Execution Privacy Notice -->
-        <div class="px-3.5 py-2.5 rounded-lg border border-brand-border/70 bg-brand-gray-dark/40 text-[11px] text-brand-text-muted leading-relaxed font-sans flex items-start gap-2.5">
-          <span class="text-brand-blue-neon font-bold text-xs mt-0.5 select-none">🔒</span>
-          <div>
-            <strong class="text-brand-text font-medium">{w.privacyNoticeTitle}</strong> {w.privacyNoticeP1}<code class="text-brand-blue-neon font-mono text-xs">stdin</code>{w.privacyNoticeP2}
+        <!-- Scratchpad Collapsible Custom Stdin -->
+        <details id="pg-stdin-details" class="hidden border-b border-slate-800 bg-[#0e131b] px-3 py-2">
+          <summary class="text-xs font-mono text-slate-300 cursor-pointer select-none">{w.pgCustomStdin}</summary>
+          <textarea
+            id="pg-stdin-input"
+            rows="2"
+            placeholder={w.pgStdinPlaceholder}
+            aria-label={w.pgCustomStdin}
+            class="mt-2 w-full rounded-lg bg-[#0b0e14] border border-slate-700 px-2.5 py-1.5 font-mono text-base sm:text-xs text-slate-200 focus:outline-none focus:border-brand-blue"
+          ></textarea>
+        </details>
+
+        <!-- Output Viewport -->
+        <div id="console-output-panel" class="flex-1 overflow-y-auto p-3.5 font-mono text-sm space-y-3 bg-[#0b0e14]">
+          <div id="terminal-content" class="whitespace-pre-wrap leading-relaxed select-text text-slate-200">
+            <span class="text-slate-400">{w.terminalHint}</span>
           </div>
-        </div>
 
-        <!-- Resizer Separator -->
-        <div id="normal-terminal-resizer" class="h-1 bg-gray-200 dark:bg-gray-700 hover:bg-brand-blue cursor-row-resize transition-colors w-full rounded-t-lg" title="Drag to Resize Terminal"></div>
+          <!-- Separate "What this means" Callout for Errors -->
+          <div id="console-meaning-callout" class="hidden rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-sans text-amber-200 space-y-1">
+            <div class="font-mono font-semibold text-amber-300 uppercase tracking-wider">{w.whatThisMeans}</div>
+            <div id="console-meaning-text" class="leading-relaxed"></div>
+          </div>
 
-        <!-- Terminal Output Div -->
-        <div id="normal-terminal-container" class="border-x border-b border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-black rounded-b-xl overflow-hidden flex flex-col h-[200px] shadow-lg">
-          <!-- Terminal Header -->
-          <div class="bg-gray-200 dark:bg-gray-800 border-b border-gray-300 dark:border-gray-700 px-4 py-2 flex items-center justify-between select-none">
-            <div class="flex items-center space-x-1.5">
-              <!-- Console lights decoration -->
-              <span class="w-2.5 h-2.5 rounded-full bg-[#ea4335]"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#fbbc05]"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#34a853]"></span>
-              <span class="text-xs font-mono text-gray-800 dark:text-gray-300 ml-3 uppercase font-bold tracking-wider">{w.consoleOutput}</span>
+          <!-- Inline Success Card -->
+          <div id="console-success-card" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <svg class="w-7 h-7 text-emerald-400 shrink-0 success-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10" class="opacity-30"></circle>
+                <path class="success-check-path" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.5l3 3 6-6"></path>
+              </svg>
+              <div>
+                <div class="font-mono font-bold text-sm text-emerald-300">{w.challengeComplete}</div>
+                <div id="console-unlock-msg" class="text-xs text-emerald-200/80 hidden"></div>
+              </div>
             </div>
-            
-            <button 
-              id="btn-clear-terminal" 
-              class="text-xs px-2 py-0.5 border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white rounded font-mono transition-colors cursor-pointer"
+            <button
+              type="button"
+              id="btn-next-challenge"
+              class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-bold cursor-pointer transition-colors shrink-0"
             >
-              {w.clear}
+              {w.nextChallenge}
             </button>
           </div>
-          <!-- Output logs viewport -->
-          <div 
-            id="terminal-content" 
-            class="flex-1 p-4 font-mono text-sm overflow-y-auto whitespace-pre-wrap leading-tight select-text bg-gray-50 dark:bg-black text-gray-800 dark:text-gray-300"
-          >
-            <span class="text-gray-400 dark:text-gray-500">{w.terminalHint}</span>
+        </div>
+
+        <!-- Tests Viewport -->
+        <div id="console-tests-panel" class="hidden flex-1 overflow-y-auto p-3.5 font-mono text-xs space-y-3 bg-[#0b0e14] text-slate-200">
+          <div id="tests-progress-wrap" class="hidden space-y-1.5">
+            <div id="tests-progress-label" class="text-slate-300"></div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="tests-progress-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%"></div>
+            </div>
           </div>
+          <div id="tests-summary-line" class="hidden text-sm font-bold"></div>
+          <div id="tests-notice-line" class="hidden rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5 text-amber-200 font-sans"></div>
+          <div id="tests-results-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Compact Privacy Footer -->
+        <div class="px-3 py-1.5 border-t border-slate-800/80 bg-[#0e131b] text-xs text-slate-400 flex items-center justify-between gap-2">
+          <span class="truncate">🔒 <strong class="text-slate-300">{w.privacyNoticeTitle}</strong> {w.privacyNoticeP1}<code class="text-brand-blue-neon">stdin</code>{w.privacyNoticeP2}</span>
+          <span class="hidden sm:inline font-mono text-slate-400 shrink-0">{w.sandboxNotice}</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bottom Panel: Dynamic AI Tutor Dashboard -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-2">
-    <!-- Logic Breakdown -->
-    <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-gray-dark/40 rounded-xl p-5 shadow-xl flex flex-col">
-      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3 select-none">
-        <span class="w-1.5 h-1.5 rounded-full bg-brand-blue dark:bg-brand-blue-neon"></span>
-        {w.logicTitle}
-      </h3>
-      <p id="tutor-breakdown" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-mono flex-1 whitespace-pre-line">
-        {w.logicPlaceholder}
-      </p>
-    </div>
-    
-    <!-- Real-Life Analogy -->
-    <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-gray-dark/40 rounded-xl p-5 shadow-xl flex flex-col">
-      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3 select-none">
-        <span class="w-1.5 h-1.5 rounded-full bg-brand-blue dark:bg-brand-blue-neon"></span>
-        {w.analogyTitle}
-      </h3>
-      <p id="tutor-analogy" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
-        {w.analogyPlaceholder}
-      </p>
-    </div>
-    
-    <!-- Fix My Bug / Smart Debugger -->
-    <div id="tutor-bug-card" class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-gray-dark/40 rounded-xl p-5 shadow-xl flex flex-col transition-all duration-300">
-      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3 select-none" id="tutor-bug-header">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-brand-text-dim" id="tutor-bug-dot"></span>
-        {w.debuggerTitle}
-      </h3>
-      <div id="tutor-bug-content" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
-        <p class="italic text-slate-400 dark:text-slate-500">{w.debuggerPlaceholder}</p>
-      </div>
-    </div>
+  <!-- Mobile Sticky Bottom Run Bar (< 1024px) -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-brand-gray-dark/95 backdrop-blur border-t border-brand-border p-2.5 flex gap-2">
+    <button
+      type="button"
+      id="btn-run-code-mobile"
+      class="flex-1 min-h-[48px] rounded-lg bg-brand-orange hover:bg-brand-orange-hover text-brand-black font-mono text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+    >
+      <span id="btn-run-icon-mobile">▶</span>
+      <span id="btn-run-text-mobile">{w.runCode}</span>
+    </button>
+    <button
+      type="button"
+      id="btn-submit-code-mobile"
+      class="hidden flex-1 min-h-[48px] rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-sm font-semibold items-center justify-center gap-2 cursor-pointer shadow-lg"
+    >
+      <span>✓</span>
+      <span>{w.submitBtn}</span>
+    </button>
   </div>
 </div>
-
 
 <!-- Export Assignment Modal -->
 <div id="export-modal" class="fixed inset-0 z-[300] hidden items-center justify-center bg-black/60 backdrop-blur-sm transition-all duration-300">
@@ -831,14 +2050,45 @@ const w = ui[lang] || ui.en;
 </div>
 
 <style>
-  /* Shimmer glowing transition overlay */
-  @keyframes shimmer {
-    100% {
-      transform: translateX(100%);
+  .compiler-workspace-bg {
+    background-image: radial-gradient(color-mix(in srgb, var(--color-brand-border-strong) 20%, transparent) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  @keyframes checkStroke {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
     }
   }
-  .animate-shimmer {
-    animation: shimmer 2.5s infinite;
+  .success-check-path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 0;
+    animation: checkStroke 0.35s ease-out forwards;
+  }
+  @keyframes ahaSlide {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .aha-reveal {
+    animation: ahaSlide 0.25s ease-out forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .success-check-path {
+      animation: none !important;
+      stroke-dashoffset: 0;
+    }
+    .aha-reveal {
+      animation: none !important;
+    }
   }
 
   /* Native CSS Toggle expand/collapse icon based on editor-fullscreen class */
@@ -868,14 +2118,20 @@ const w = ui[lang] || ui.en;
     transition: background-color 0.2s ease;
   }
   :global(.light .editor-fullscreen) {
-    background-color: #f1f5f9 !important;
+    background-color: #faf8f5 !important;
   }
   :global(.dark .editor-fullscreen) {
-    background-color: #0b0c0f !important;
+    background-color: #0f1319 !important;
   }
 </style>
 
 <script>
+  import { runOnce, type RunnerLanguage } from '../lib/runner';
+  import { grade, type TestCase, type GradeResult } from '../lib/grader';
+  import { CURRICULUM_LEVELS, mapProblemToChallenge } from '../data/compiler/index';
+  import { PLAYGROUND_PROBLEMS } from '../data/compiler/playground';
+  import { BRAIN_TEASERS } from '../data/compiler/brainteasers';
+  import type { Problem } from '../data/compiler/types';
   // Expanded step-by-step roadmap lessons structure containing 10 sub-challenges each (40 total)
   const lessons = [
     {
@@ -1615,7 +2871,13 @@ const w = ui[lang] || ui.en;
           analogy: { python: "Sorting letters into distinct mailbox categories.", c: "Log character matches.", cpp: "Streaming matching confirmations." }
         }
       ]
-    }
+    },
+    ...CURRICULUM_LEVELS.map((lvl) => ({
+      id: lvl.id,
+      title: lvl.title,
+      shortTitle: lvl.shortTitle,
+      challenges: lvl.problems.map((p, idx) => mapProblemToChallenge(p, idx)),
+    }))
   ];
 
   // Core variables
@@ -1626,17 +2888,683 @@ const w = ui[lang] || ui.en;
   let isSandboxMode = false;
 
   // DOM Elements
+  const workspaceRoot = document.getElementById('compiler-workspace-root')!;
+  const uiStrings = (() => {
+    try { return JSON.parse(workspaceRoot.getAttribute('data-ui') || '{}'); } catch { return {}; }
+  })();
   const codeEditor = document.getElementById('code-editor') as HTMLTextAreaElement;
+  const cmHost = document.getElementById('cm-host')!;
   const editorGutter = document.getElementById('editor-gutter')!;
   const selectLanguage = document.getElementById('select-language') as HTMLSelectElement;
   const btnRunCode = document.getElementById('btn-run-code') as HTMLButtonElement;
+  const btnRunCodeMobile = document.getElementById('btn-run-code-mobile') as HTMLButtonElement | null;
   const btnRunText = document.getElementById('btn-run-text')!;
   const btnRunIcon = document.getElementById('btn-run-icon')!;
   const btnClearTerminal = document.getElementById('btn-clear-terminal')!;
+  const btnCopyOutput = document.getElementById('btn-copy-output') as HTMLButtonElement | null;
   const btnResetCode = document.getElementById('btn-reset-code')!;
   const terminalContent = document.getElementById('terminal-content')!;
   const progressMap = document.getElementById('progress-map')!;
   const saveIndicator = document.getElementById('save-indicator')!;
+
+  // New layout & editor controls
+  const btnToggleRoadmap = document.getElementById('btn-toggle-roadmap');
+  const btnCloseRoadmap = document.getElementById('btn-close-roadmap');
+  const progressMapDrawer = document.getElementById('progress-map-drawer');
+  const roadmapChevron = document.getElementById('roadmap-chevron');
+  const roadmapStepperText = document.getElementById('roadmap-stepper-text');
+  const btnUnlockAll = document.getElementById('btn-unlock-all');
+  const problemAccentBar = document.getElementById('problem-accent-bar');
+  const consoleStatusChip = document.getElementById('console-status-chip');
+  const consoleStatusSpinner = document.getElementById('console-status-spinner');
+  const consoleStatusText = document.getElementById('console-status-text');
+  const consoleMeaningCallout = document.getElementById('console-meaning-callout');
+  const consoleMeaningText = document.getElementById('console-meaning-text');
+  const consoleSuccessCard = document.getElementById('console-success-card');
+  const consoleUnlockMsg = document.getElementById('console-unlock-msg');
+  const btnNextChallenge = document.getElementById('btn-next-challenge');
+
+  let cmEditor: import('../lib/editor').CodeEditorWrapper | null = null;
+  let editorFontSize = Math.min(20, Math.max(12, parseInt(localStorage.getItem('scicalcx_editor_font') || '14', 10) || 14));
+  let unlockAllLevels = localStorage.getItem('scicalcx_unlock_all') === '1';
+  let runStartTime = 0;
+
+  function getCode(): string {
+    return cmEditor ? cmEditor.getValue() : codeEditor.value;
+  }
+
+  function setCode(val: string) {
+    codeEditor.value = val;
+    if (cmEditor) {
+      cmEditor.setValue(val);
+    }
+    updateLineNumbers();
+  }
+
+  function setConsoleStatus(state: 'ready' | 'running' | 'finished' | 'error', durationSec?: string) {
+    if (!consoleStatusChip || !consoleStatusText || !consoleStatusSpinner) return;
+    consoleStatusSpinner.classList.toggle('hidden', state !== 'running');
+    consoleStatusChip.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-mono border ';
+    if (state === 'running') {
+      consoleStatusChip.className += 'bg-brand-blue/15 text-brand-blue-neon border-brand-blue/30';
+      consoleStatusText.textContent = uiStrings.statusRunning || 'Running…';
+    } else if (state === 'finished') {
+      consoleStatusChip.className += 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      consoleStatusText.textContent = `${uiStrings.statusFinished || 'Finished in'} ${durationSec || '0.00'} s`;
+    } else if (state === 'error') {
+      consoleStatusChip.className += 'bg-red-500/15 text-red-300 border-red-500/30';
+      consoleStatusText.textContent = uiStrings.statusError || 'Error';
+    } else {
+      consoleStatusChip.className += 'bg-slate-800 text-slate-300 border-slate-700';
+      consoleStatusText.textContent = uiStrings.statusReady || 'Ready';
+    }
+  }
+
+  function updateLanguageUI(lang: string) {
+    selectLanguage.value = lang;
+    document.querySelectorAll<HTMLButtonElement>('[data-lang-tab]').forEach(btn => {
+      const isMatch = btn.getAttribute('data-lang-tab') === lang;
+      if (isMatch) {
+        btn.classList.add('bg-brand-blue/15', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+        btn.classList.remove('text-brand-text-muted', 'hover:text-brand-text');
+      } else {
+        btn.classList.remove('bg-brand-blue/15', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+        btn.classList.add('text-brand-text-muted', 'hover:text-brand-text');
+      }
+    });
+    if (problemAccentBar) {
+      if (lang === 'python') problemAccentBar.style.backgroundColor = 'var(--color-brand-blue)';
+      else if (lang === 'c') problemAccentBar.style.backgroundColor = 'var(--color-brand-teal)';
+      else problemAccentBar.style.backgroundColor = 'var(--color-brand-orange)';
+    }
+    if (cmEditor && (lang === 'python' || lang === 'c' || lang === 'cpp')) {
+      cmEditor.setLanguage(lang);
+    }
+  }
+
+  function isLessonUnlocked(idx: number): boolean {
+    return unlockAllLevels || idx === 0 || isLessonCompleted(lessons[idx - 1].id);
+  }
+
+  const btnSubmitCode = document.getElementById('btn-submit-code') as HTMLButtonElement | null;
+  const btnSubmitCodeMobile = document.getElementById('btn-submit-code-mobile') as HTMLButtonElement | null;
+  const btnConsoleTabOutput = document.getElementById('btn-console-tab-output');
+  const btnConsoleTabTests = document.getElementById('btn-console-tab-tests');
+  const consoleOutputPanel = document.getElementById('console-output-panel');
+  const consoleTestsPanel = document.getElementById('console-tests-panel');
+  const testsProgressWrap = document.getElementById('tests-progress-wrap');
+  const testsProgressLabel = document.getElementById('tests-progress-label');
+  const testsProgressBar = document.getElementById('tests-progress-bar');
+  const testsSummaryLine = document.getElementById('tests-summary-line');
+  const testsNoticeLine = document.getElementById('tests-notice-line');
+  const testsResultsList = document.getElementById('tests-results-list');
+  const btnProbHints = document.getElementById('btn-prob-tab-hints');
+  const panelProbHints = document.getElementById('prob-panel-hints');
+  const hintsCounter = document.getElementById('hints-counter');
+  const hintsList = document.getElementById('hints-list');
+  const btnNextHint = document.getElementById('btn-next-hint') as HTMLButtonElement | null;
+  const lessonTopicTag = document.getElementById('lesson-topic-tag');
+  const lessonDifficultyBadge = document.getElementById('lesson-difficulty-badge');
+  const solutionSection = document.getElementById('solution-section');
+  const btnShowSolution = document.getElementById('btn-show-solution') as HTMLButtonElement | null;
+  const solutionLockReason = document.getElementById('solution-lock-reason');
+  const solutionCodeBox = document.getElementById('solution-code-box');
+  const solutionCodePre = document.getElementById('solution-code-pre');
+  const solutionExplanationText = document.getElementById('solution-explanation-text');
+
+  let hintsUsedMap: Record<string, number> = (() => {
+    try { return JSON.parse(localStorage.getItem('scicalcx_hints_used') || '{}'); } catch { return {}; }
+  })();
+  let failedAttemptsMap: Record<string, number> = (() => {
+    try { return JSON.parse(localStorage.getItem('scicalcx_failed_attempts') || '{}'); } catch { return {}; }
+  })();
+  let solutionVisible = false;
+
+  function currentChallengeKey(): string {
+    return activePlaygroundProblem ? activePlaygroundProblem.id : `${activeLessonId}_${activeSubId}`;
+  }
+
+  // ---- Practice Playground State & Helpers ----
+  type PlayProgressEntry = { solved: boolean; attempts: number; firstSolvedAt: number; hintsUsed: number };
+  let playProgress: Record<string, PlayProgressEntry> = (() => {
+    try { return JSON.parse(localStorage.getItem('scicalcx_play_progress') || '{}'); } catch { return {}; }
+  })();
+  let activePlaygroundProblem: Problem | null = null;
+  let activePlaygroundTab: 'problems' | 'teasers' | 'scratchpad' = 'problems';
+  let pgFilterDiff = 'all';
+  let pgFilterTopic = 'all';
+  let pgFilterUnsolved = false;
+  let pgSortBy: 'difficulty' | 'alpha' = 'difficulty';
+  let pgSearchQuery = '';
+
+  const playgroundHome = document.getElementById('playground-home');
+  const pgPanelProblems = document.getElementById('pg-panel-problems');
+  const pgPanelTeasers = document.getElementById('pg-panel-teasers');
+  const pgProblemsGrid = document.getElementById('pg-problems-grid');
+  const pgTeasersGrid = document.getElementById('pg-teasers-grid');
+  const pgEmptyMsg = document.getElementById('pg-empty-msg');
+  const pgSearchInput = document.getElementById('pg-search') as HTMLInputElement | null;
+  const pgTopicSelect = document.getElementById('pg-topic-filter') as HTMLSelectElement | null;
+  const pgSortSelect = document.getElementById('pg-sort') as HTMLSelectElement | null;
+  const btnPgUnsolved = document.getElementById('btn-pg-unsolved');
+  const btnPgTabProblems = document.getElementById('btn-pg-tab-problems');
+  const btnPgTabTeasers = document.getElementById('btn-pg-tab-teasers');
+  const btnPgTabScratchpad = document.getElementById('btn-pg-tab-scratchpad');
+  const btnPgBack = document.getElementById('btn-pg-back');
+  const teaserStoryBox = document.getElementById('teaser-story-box');
+  const teaserThinkBox = document.getElementById('teaser-think-box');
+  const teaserThinkText = document.getElementById('teaser-think-text');
+  const btnTeaserThought = document.getElementById('btn-teaser-thought');
+  const teaserAhaBox = document.getElementById('teaser-aha-box');
+  const teaserAhaText = document.getElementById('teaser-aha-text');
+  const teaserAhaAttempts = document.getElementById('teaser-aha-attempts');
+  const pgSnippetSelect = document.getElementById('pg-snippet-select') as HTMLSelectElement | null;
+  const pgStdinDetails = document.getElementById('pg-stdin-details');
+  const pgStdinInput = document.getElementById('pg-stdin-input') as HTMLTextAreaElement | null;
+  const splitWorkspaceEl = document.getElementById('split-workspace');
+
+  const STARTER_SNIPPETS: Record<string, Record<string, string>> = {
+    python: {
+      'Read input': 'line = input().strip()\nprint(line)\n',
+      'Loop 1 to n': 'n = int(input().strip())\nfor i in range(1, n + 1):\n    print(i)\n',
+      'Function': 'def solve(x):\n    return x * 2\n\nprint(solve(21))\n',
+      'Class/struct': 'class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Point(3, 4)\nprint(p.x, p.y)\n',
+      'List/array basics': 'nums = [10, 20, 30, 40]\nprint(sum(nums), len(nums))\n',
+    },
+    c: {
+      'Read input': '#include <stdio.h>\nint main() {\n    int n;\n    if (scanf("%d", &n) == 1) printf("%d\\n", n);\n    return 0;\n}\n',
+      'Loop 1 to n': '#include <stdio.h>\nint main() {\n    int n = 5;\n    for (int i = 1; i <= n; i++) printf("%d\\n", i);\n    return 0;\n}\n',
+      'Function': '#include <stdio.h>\nint dbl(int x) { return x * 2; }\nint main() {\n    printf("%d\\n", dbl(21));\n    return 0;\n}\n',
+      'Class/struct': '#include <stdio.h>\ntypedef struct { int x, y; } Point;\nint main() {\n    Point p = {3, 4};\n    printf("%d %d\\n", p.x, p.y);\n    return 0;\n}\n',
+      'List/array basics': '#include <stdio.h>\nint main() {\n    int a[4] = {10, 20, 30, 40}, s = 0;\n    for (int i = 0; i < 4; i++) s += a[i];\n    printf("%d\\n", s);\n    return 0;\n}\n',
+    },
+    cpp: {
+      'Read input': '#include <iostream>\nint main() {\n    int n;\n    if (std::cin >> n) std::cout << n << "\\n";\n    return 0;\n}\n',
+      'Loop 1 to n': '#include <iostream>\nint main() {\n    int n = 5;\n    for (int i = 1; i <= n; i++) std::cout << i << "\\n";\n    return 0;\n}\n',
+      'Function': '#include <iostream>\nint dbl(int x) { return x * 2; }\nint main() {\n    std::cout << dbl(21) << "\\n";\n    return 0;\n}\n',
+      'Class/struct': '#include <iostream>\nstruct Point { int x, y; };\nint main() {\n    Point p{3, 4};\n    std::cout << p.x << " " << p.y << "\\n";\n    return 0;\n}\n',
+      'List/array basics': '#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> a = {10, 20, 30, 40};\n    int s = 0;\n    for (int x : a) s += x;\n    std::cout << s << "\\n";\n    return 0;\n}\n',
+    },
+  };
+
+  function populateSnippetOptions() {
+    if (!pgSnippetSelect) return;
+    const snippets = STARTER_SNIPPETS[activeLanguage] || STARTER_SNIPPETS.python;
+    pgSnippetSelect.textContent = '';
+    const defOpt = document.createElement('option');
+    defOpt.value = '';
+    defOpt.textContent = `${uiStrings.pgSnippetsLabel || 'Starter snippets'}…`;
+    pgSnippetSelect.appendChild(defOpt);
+    Object.keys(snippets).forEach((name) => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      pgSnippetSelect.appendChild(opt);
+    });
+  }
+
+  pgSnippetSelect?.addEventListener('change', () => {
+    const name = pgSnippetSelect.value;
+    if (!name) return;
+    const code = STARTER_SNIPPETS[activeLanguage]?.[name];
+    if (code) {
+      setCode(code);
+      saveDraftCode(activeLessonId, activeSubId, activeLanguage, code);
+    }
+    pgSnippetSelect.value = '';
+  });
+
+  function getDailyProblem(): Problem {
+    const daysSince = Math.floor((Date.now() - Date.UTC(2025, 0, 1)) / 86400000);
+    const idx = ((daysSince % PLAYGROUND_PROBLEMS.length) + PLAYGROUND_PROBLEMS.length) % PLAYGROUND_PROBLEMS.length;
+    return PLAYGROUND_PROBLEMS[idx];
+  }
+
+  function diffBadgeClasses(diff: string): string {
+    if (diff === 'hard') return 'bg-red-500/15 text-red-500 dark:text-red-400 border-red-500/30';
+    if (diff === 'medium') return 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+    return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
+  }
+
+  function diffLabel(diff: string): string {
+    if (diff === 'hard') return uiStrings.difficultyHard || 'Hard';
+    if (diff === 'medium') return uiStrings.difficultyMedium || 'Medium';
+    return uiStrings.difficultyEasy || 'Easy';
+  }
+
+  function renderPlaygroundDashboard() {
+    const allSolved = [...PLAYGROUND_PROBLEMS, ...BRAIN_TEASERS].filter((p) => playProgress[p.id]?.solved).length;
+    const greetEl = document.getElementById('pg-greeting');
+    if (greetEl) {
+      greetEl.textContent =
+        allSolved === 0
+          ? (uiStrings.pgPickFirst || 'Pick your first problem.')
+          : (uiStrings.pgSolvedCount || "You've solved {n} problems.").replace('{n}', String(allSolved));
+    }
+
+    const easyTotal = PLAYGROUND_PROBLEMS.filter((p) => p.difficulty === 'easy').length;
+    const medTotal = PLAYGROUND_PROBLEMS.filter((p) => p.difficulty === 'medium').length;
+    const hardTotal = PLAYGROUND_PROBLEMS.filter((p) => p.difficulty === 'hard').length;
+    const easyDone = PLAYGROUND_PROBLEMS.filter((p) => p.difficulty === 'easy' && playProgress[p.id]?.solved).length;
+    const medDone = PLAYGROUND_PROBLEMS.filter((p) => p.difficulty === 'medium' && playProgress[p.id]?.solved).length;
+    const hardDone = PLAYGROUND_PROBLEMS.filter((p) => p.difficulty === 'hard' && playProgress[p.id]?.solved).length;
+
+    const eEl = document.getElementById('pg-stat-easy');
+    const mEl = document.getElementById('pg-stat-medium');
+    const hEl = document.getElementById('pg-stat-hard');
+    if (eEl) eEl.textContent = `${easyDone}/${easyTotal}`;
+    if (mEl) mEl.textContent = `${medDone}/${medTotal}`;
+    if (hEl) hEl.textContent = `${hardDone}/${hardTotal}`;
+
+    const daily = getDailyProblem();
+    const dTitle = document.getElementById('pg-daily-title');
+    const dDiff = document.getElementById('pg-daily-diff');
+    const dTopic = document.getElementById('pg-daily-topic');
+    const dDone = document.getElementById('pg-daily-done-badge');
+    if (dTitle) dTitle.textContent = daily.title;
+    if (dDiff) {
+      dDiff.className = `text-xs font-mono px-2 py-0.5 rounded-full border ${diffBadgeClasses(daily.difficulty)}`;
+      dDiff.textContent = diffLabel(daily.difficulty);
+    }
+    if (dTopic) dTopic.textContent = daily.topic;
+    if (dDone) {
+      const entry = playProgress[daily.id];
+      const doneToday = Boolean(entry?.solved && entry.firstSolvedAt && new Date(entry.firstSolvedAt).toDateString() === new Date().toDateString());
+      dDone.classList.toggle('hidden', !doneToday);
+      dDone.classList.toggle('inline-flex', doneToday);
+    }
+  }
+
+  function populateTopicFilter() {
+    if (!pgTopicSelect) return;
+    const topics = Array.from(new Set(PLAYGROUND_PROBLEMS.map((p) => p.topic))).sort();
+    pgTopicSelect.textContent = '';
+    const allOpt = document.createElement('option');
+    allOpt.value = 'all';
+    allOpt.textContent = uiStrings.pgFilterAll || 'All';
+    pgTopicSelect.appendChild(allOpt);
+    topics.forEach((t) => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = t;
+      pgTopicSelect.appendChild(opt);
+    });
+  }
+
+  function renderProblemsGrid() {
+    if (!pgProblemsGrid || !pgEmptyMsg) return;
+    const rank: Record<string, number> = { easy: 0, medium: 1, hard: 2 };
+    const q = pgSearchQuery.trim().toLowerCase();
+
+    const filtered = PLAYGROUND_PROBLEMS.filter((p) => {
+      if (pgFilterDiff !== 'all' && p.difficulty !== pgFilterDiff) return false;
+      if (pgFilterTopic !== 'all' && p.topic !== pgFilterTopic) return false;
+      if (pgFilterUnsolved && playProgress[p.id]?.solved) return false;
+      if (q && !p.title.toLowerCase().includes(q) && !p.topic.toLowerCase().includes(q)) return false;
+      return true;
+    }).sort((a, b) => {
+      if (pgSortBy === 'alpha') return a.title.localeCompare(b.title);
+      return (rank[a.difficulty] - rank[b.difficulty]) || a.title.localeCompare(b.title);
+    });
+
+    pgProblemsGrid.textContent = '';
+    pgEmptyMsg.classList.toggle('hidden', filtered.length > 0);
+
+    filtered.forEach((p) => {
+      const prog = playProgress[p.id];
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'text-left p-3.5 rounded-xl border border-brand-border bg-brand-gray-dark/90 hover:border-brand-blue transition-all flex flex-col justify-between gap-2.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-blue';
+
+      const top = document.createElement('div');
+      top.className = 'flex items-start justify-between gap-2';
+      const titleEl = document.createElement('div');
+      titleEl.className = 'text-sm font-bold text-brand-text';
+      titleEl.textContent = p.title;
+      top.appendChild(titleEl);
+
+      if (prog?.solved) {
+        const solvedSpan = document.createElement('span');
+        solvedSpan.className = 'shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
+        solvedSpan.textContent = `✓ ${uiStrings.pgSolvedBadge || 'Solved'}`;
+        top.appendChild(solvedSpan);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'flex flex-wrap items-center justify-between gap-2';
+      const leftMeta = document.createElement('div');
+      leftMeta.className = 'flex items-center gap-1.5';
+      const diffEl = document.createElement('span');
+      diffEl.className = `text-xs font-mono px-2 py-0.5 rounded-full border ${diffBadgeClasses(p.difficulty)}`;
+      diffEl.textContent = diffLabel(p.difficulty);
+      const topicEl = document.createElement('span');
+      topicEl.className = 'text-xs font-mono text-brand-text-dim';
+      topicEl.textContent = p.topic;
+      leftMeta.appendChild(diffEl);
+      leftMeta.appendChild(topicEl);
+
+      const attEl = document.createElement('span');
+      attEl.className = 'text-xs font-mono text-brand-text-dim';
+      attEl.textContent = (uiStrings.pgAttemptsLabel || '{n} attempts').replace('{n}', String(prog?.attempts || 0));
+
+      meta.appendChild(leftMeta);
+      meta.appendChild(attEl);
+
+      card.appendChild(top);
+      card.appendChild(meta);
+      card.addEventListener('click', () => openPlaygroundProblem(p));
+      pgProblemsGrid.appendChild(card);
+    });
+  }
+
+  function renderTeasersGrid() {
+    if (!pgTeasersGrid) return;
+    pgTeasersGrid.textContent = '';
+    BRAIN_TEASERS.forEach((p) => {
+      const prog = playProgress[p.id];
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'text-left p-3.5 rounded-xl border border-brand-border bg-brand-gray-dark/90 hover:border-brand-blue transition-all flex flex-col justify-between gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-blue';
+
+      const top = document.createElement('div');
+      top.className = 'flex items-start justify-between gap-2';
+      const titleEl = document.createElement('div');
+      titleEl.className = 'text-sm font-bold text-brand-text';
+      titleEl.textContent = `🧩 ${p.title}`;
+      top.appendChild(titleEl);
+
+      const starsEl = document.createElement('span');
+      starsEl.className = 'shrink-0 text-xs font-mono text-amber-400';
+      starsEl.textContent = '★'.repeat(p.stars || 1);
+      top.appendChild(starsEl);
+
+      const storyLine = document.createElement('p');
+      storyLine.className = 'text-xs text-brand-text-muted line-clamp-2';
+      storyLine.textContent = p.story || p.statement;
+
+      const bottom = document.createElement('div');
+      bottom.className = 'flex items-center justify-between gap-2 pt-1';
+      const topicEl = document.createElement('span');
+      topicEl.className = 'text-xs font-mono text-brand-text-dim';
+      topicEl.textContent = p.topic;
+      bottom.appendChild(topicEl);
+
+      if (prog?.solved) {
+        const solvedSpan = document.createElement('span');
+        solvedSpan.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
+        solvedSpan.textContent = `✓ ${uiStrings.pgSolvedBadge || 'Solved'}`;
+        bottom.appendChild(solvedSpan);
+      }
+
+      card.appendChild(top);
+      card.appendChild(storyLine);
+      card.appendChild(bottom);
+      card.addEventListener('click', () => openPlaygroundProblem(p));
+      pgTeasersGrid.appendChild(card);
+    });
+  }
+
+  function updateTeaserBoxes(prob: Problem | null) {
+    const isTeaser = Boolean(prob && prob.kind === 'teaser');
+    teaserStoryBox?.classList.toggle('hidden', !isTeaser);
+    teaserThinkBox?.classList.toggle('hidden', !isTeaser);
+    if (isTeaser && prob) {
+      if (teaserStoryBox) teaserStoryBox.textContent = prob.story || '';
+      if (teaserThinkText) teaserThinkText.textContent = prob.thinkFirst || '';
+      const solved = Boolean(playProgress[prob.id]?.solved);
+      teaserAhaBox?.classList.toggle('hidden', !solved);
+      if (solved && teaserAhaText && teaserAhaAttempts) {
+        teaserAhaText.textContent = prob.aha || prob.explanation;
+        const att = playProgress[prob.id]?.attempts || 1;
+        teaserAhaAttempts.textContent = (uiStrings.pgAhaAttempts || 'Solved in {n} attempt(s).').replace('{n}', String(att));
+      }
+    } else {
+      teaserAhaBox?.classList.add('hidden');
+    }
+  }
+
+  function openPlaygroundProblem(prob: Problem) {
+    activePlaygroundProblem = prob;
+    pgPanelProblems?.classList.add('hidden');
+    pgPanelTeasers?.classList.add('hidden');
+    splitWorkspaceEl?.classList.remove('hidden');
+    btnPgBack?.classList.remove('hidden');
+    pgSnippetSelect?.classList.add('hidden');
+    pgStdinDetails?.classList.add('hidden');
+
+    const mapped = mapProblemToChallenge(prob, 0);
+    document.getElementById('lesson-title')!.textContent = mapped.title;
+    document.getElementById('lesson-instruction')!.textContent = mapped.instruction;
+    document.getElementById('lesson-criteria')!.textContent = mapped.successCriteria;
+    document.getElementById('sub-challenge-tabs')!.classList.add('hidden');
+
+    const savedDraft = localStorage.getItem(`scicalcx_draft_${prob.id}_${activeLanguage}`);
+    setCode(savedDraft !== null ? savedDraft : prob.starter[activeLanguage as 'python' | 'c' | 'cpp']);
+
+    document.getElementById('tutor-breakdown')!.textContent = mapped.breakdown[activeLanguage as 'python' | 'c' | 'cpp'];
+    document.getElementById('tutor-analogy')!.textContent = typeof mapped.analogy === 'string' ? mapped.analogy : '';
+    resetBugCard();
+    updateTeaserBoxes(prob);
+    updateChallengeControls(mapped);
+    printToTerminal(`<span class="text-brand-text-dim">// Opened: ${escapeHTML(prob.title)}. Ready.</span>`, true);
+  }
+
+  function setPlaygroundTab(tab: 'problems' | 'teasers' | 'scratchpad') {
+    activePlaygroundTab = tab;
+    activePlaygroundProblem = null;
+    updateTeaserBoxes(null);
+    btnPgBack?.classList.add('hidden');
+
+    const tabs = [
+      { id: 'problems', el: btnPgTabProblems },
+      { id: 'teasers', el: btnPgTabTeasers },
+      { id: 'scratchpad', el: btnPgTabScratchpad },
+    ];
+    tabs.forEach(({ id, el }) => {
+      const active = id === tab;
+      el?.setAttribute('aria-selected', String(active));
+      if (active) {
+        el?.classList.add('bg-brand-blue/15', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+        el?.classList.remove('text-brand-text-muted');
+      } else {
+        el?.classList.remove('bg-brand-blue/15', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+        el?.classList.add('text-brand-text-muted');
+      }
+    });
+
+    if (tab === 'problems') {
+      pgPanelProblems?.classList.remove('hidden');
+      pgPanelTeasers?.classList.add('hidden');
+      splitWorkspaceEl?.classList.add('hidden');
+      pgSnippetSelect?.classList.add('hidden');
+      pgStdinDetails?.classList.add('hidden');
+      renderProblemsGrid();
+    } else if (tab === 'teasers') {
+      pgPanelProblems?.classList.add('hidden');
+      pgPanelTeasers?.classList.remove('hidden');
+      splitWorkspaceEl?.classList.add('hidden');
+      pgSnippetSelect?.classList.add('hidden');
+      pgStdinDetails?.classList.add('hidden');
+      renderTeasersGrid();
+    } else {
+      pgPanelProblems?.classList.add('hidden');
+      pgPanelTeasers?.classList.add('hidden');
+      splitWorkspaceEl?.classList.remove('hidden');
+      pgSnippetSelect?.classList.remove('hidden');
+      pgStdinDetails?.classList.remove('hidden');
+      populateSnippetOptions();
+      document.getElementById('lesson-title')!.textContent = uiStrings.pgScratchpad || 'Scratchpad';
+      document.getElementById('lesson-instruction')!.textContent =
+        'Free editor with starter snippets and optional custom stdin. Write any Python, C, or C++ code and click Run.';
+      document.getElementById('lesson-criteria')!.textContent = 'scratchpad';
+      document.getElementById('sub-challenge-tabs')!.classList.add('hidden');
+      const savedCode =
+        localStorage.getItem(`scicalcx_scratch_${activeLanguage}`) ||
+        localStorage.getItem(`scicalcx_sandbox_draft_${activeLanguage}`) ||
+        getDefaultSandboxTemplate(activeLanguage);
+      setCode(savedCode);
+      resetBugCard();
+      updateChallengeControls(null);
+      printToTerminal('<span class="text-brand-text-dim">// Scratchpad ready.</span>', true);
+    }
+  }
+
+  function setConsoleTab(tab: 'output' | 'tests') {
+    const isTests = tab === 'tests';
+    btnConsoleTabOutput?.setAttribute('aria-selected', String(!isTests));
+    btnConsoleTabTests?.setAttribute('aria-selected', String(isTests));
+    if (isTests) {
+      btnConsoleTabTests?.classList.add('bg-slate-800', 'text-slate-100');
+      btnConsoleTabTests?.classList.remove('text-slate-400');
+      btnConsoleTabOutput?.classList.remove('bg-slate-800', 'text-slate-100');
+      btnConsoleTabOutput?.classList.add('text-slate-400');
+      consoleOutputPanel?.classList.add('hidden');
+      consoleTestsPanel?.classList.remove('hidden');
+    } else {
+      btnConsoleTabOutput?.classList.add('bg-slate-800', 'text-slate-100');
+      btnConsoleTabOutput?.classList.remove('text-slate-400');
+      btnConsoleTabTests?.classList.remove('bg-slate-800', 'text-slate-100');
+      btnConsoleTabTests?.classList.add('text-slate-400');
+      consoleTestsPanel?.classList.add('hidden');
+      consoleOutputPanel?.classList.remove('hidden');
+    }
+  }
+  btnConsoleTabOutput?.addEventListener('click', () => setConsoleTab('output'));
+  btnConsoleTabTests?.addEventListener('click', () => setConsoleTab('tests'));
+
+  function resetTestsPanel() {
+    testsProgressWrap?.classList.add('hidden');
+    testsSummaryLine?.classList.add('hidden');
+    testsNoticeLine?.classList.add('hidden');
+    if (testsResultsList) testsResultsList.textContent = '';
+  }
+
+  function renderHintsUI(hints: string[]) {
+    if (!hintsList || !hintsCounter || !btnNextHint) return;
+    const key = currentChallengeKey();
+    const revealed = Math.min(hints.length, Math.max(0, hintsUsedMap[key] || 0));
+    hintsList.textContent = '';
+    for (let i = 0; i < revealed; i++) {
+      const box = document.createElement('div');
+      box.className = 'border border-brand-border bg-brand-black/40 rounded-lg p-3 space-y-1';
+      const title = document.createElement('div');
+      title.className = 'text-xs font-mono font-semibold text-brand-blue-neon';
+      title.textContent = `Hint ${i + 1}`;
+      const body = document.createElement('p');
+      body.className = 'text-xs sm:text-sm text-brand-text-muted leading-relaxed';
+      body.textContent = hints[i];
+      box.appendChild(title);
+      box.appendChild(body);
+      hintsList.appendChild(box);
+    }
+    const counterTmpl = uiStrings.hintsUsedLabel || '{used}/{total} hints used';
+    hintsCounter.textContent = counterTmpl.replace('{used}', String(revealed)).replace('{total}', String(hints.length));
+    btnNextHint.classList.toggle('hidden', revealed >= hints.length);
+  }
+
+  btnNextHint?.addEventListener('click', () => {
+    const lesson = lessons.find(l => l.id === activeLessonId);
+    const challenge: any = lesson?.challenges.find(c => c.subId === activeSubId);
+    const hints: string[] = Array.isArray(challenge?.hints) ? challenge.hints : [];
+    const key = currentChallengeKey();
+    const cur = hintsUsedMap[key] || 0;
+    if (cur < hints.length) {
+      hintsUsedMap[key] = cur + 1;
+      try { localStorage.setItem('scicalcx_hints_used', JSON.stringify(hintsUsedMap)); } catch {}
+      renderHintsUI(hints);
+    }
+  });
+
+  function updateSolutionUI(challenge: any | null) {
+    if (!solutionSection || !btnShowSolution || !solutionLockReason || !solutionCodeBox || !solutionCodePre || !solutionExplanationText) return;
+    const hasSolution = Boolean(!isSandboxMode && challenge && challenge.solution);
+    solutionSection.classList.toggle('hidden', !hasSolution);
+    if (!hasSolution) return;
+
+    const key = currentChallengeKey();
+    const isSolved = activePlaygroundProblem
+      ? Boolean(playProgress[activePlaygroundProblem.id]?.solved)
+      : (completedSubChallenges[activeLessonId] || []).includes(activeSubId);
+    const attempts = activePlaygroundProblem
+      ? (playProgress[activePlaygroundProblem.id]?.attempts || 0)
+      : (failedAttemptsMap[key] || 0);
+    const unlocked = isSolved || attempts >= 3;
+
+    btnShowSolution.disabled = !unlocked;
+    if (unlocked) {
+      solutionLockReason.textContent = '';
+      btnShowSolution.textContent = solutionVisible ? (uiStrings.hideSolution || 'Hide solution') : (uiStrings.showSolution || 'Show solution');
+      solutionCodeBox.classList.toggle('hidden', !solutionVisible);
+      solutionCodePre.textContent = challenge.solution[activeLanguage] || '';
+      solutionExplanationText.textContent = challenge.explanation || '';
+    } else {
+      solutionVisible = false;
+      solutionCodeBox.classList.add('hidden');
+      btnShowSolution.textContent = uiStrings.showSolution || 'Show solution';
+      const lockTmpl = uiStrings.solutionLockedReason || 'Solve the problem or make 3 failed attempts to unlock ({attempts}/3).';
+      solutionLockReason.textContent = lockTmpl.replace('{attempts}', String(attempts));
+    }
+  }
+
+  btnShowSolution?.addEventListener('click', () => {
+    const lesson = lessons.find(l => l.id === activeLessonId);
+    const challenge: any = activePlaygroundProblem || lesson?.challenges.find(c => c.subId === activeSubId);
+    if (!challenge?.solution) return;
+    solutionVisible = !solutionVisible;
+    updateSolutionUI(challenge);
+  });
+
+  function updateChallengeControls(challenge: any | null) {
+    solutionVisible = false;
+    const hasTests = Boolean(!isSandboxMode && challenge && Array.isArray(challenge.tests) && challenge.tests.length > 0);
+    if (btnSubmitCode) {
+      btnSubmitCode.classList.toggle('lg:inline-flex', hasTests);
+      btnSubmitCode.classList.toggle('lg:hidden', !hasTests);
+    }
+    if (btnSubmitCodeMobile) {
+      btnSubmitCodeMobile.classList.toggle('hidden', !hasTests);
+      btnSubmitCodeMobile.classList.toggle('flex', hasTests);
+    }
+    btnConsoleTabTests?.classList.toggle('hidden', !hasTests);
+    if (!hasTests) setConsoleTab('output');
+    resetTestsPanel();
+
+    // Difficulty badge & Topic tag
+    if (lessonTopicTag) {
+      if (!isSandboxMode && challenge?.topic) {
+        lessonTopicTag.textContent = challenge.topic;
+        lessonTopicTag.classList.remove('hidden');
+        lessonTopicTag.classList.add('inline-flex');
+      } else {
+        lessonTopicTag.classList.add('hidden');
+        lessonTopicTag.classList.remove('inline-flex');
+      }
+    }
+    if (lessonDifficultyBadge) {
+      const diff = (!isSandboxMode && challenge?.difficulty) || 'easy';
+      lessonDifficultyBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono font-medium border ';
+      if (diff === 'hard') {
+        lessonDifficultyBadge.className += 'bg-red-500/15 text-red-500 dark:text-red-400 border-red-500/30';
+        lessonDifficultyBadge.textContent = uiStrings.difficultyHard || 'Hard';
+      } else if (diff === 'medium') {
+        lessonDifficultyBadge.className += 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+        lessonDifficultyBadge.textContent = uiStrings.difficultyMedium || 'Medium';
+      } else {
+        lessonDifficultyBadge.className += 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
+        lessonDifficultyBadge.textContent = uiStrings.difficultyEasy || 'Easy';
+      }
+    }
+
+    const hints: string[] = (!isSandboxMode && challenge && Array.isArray(challenge.hints)) ? challenge.hints : [];
+    btnProbHints?.classList.toggle('hidden', hints.length === 0);
+    if (hints.length > 0) {
+      renderHintsUI(hints);
+    } else if (btnProbHints?.getAttribute('aria-selected') === 'true') {
+      document.getElementById('btn-prob-tab-task')?.click();
+    }
+
+    updateSolutionUI(challenge);
+  }
 
   // Mode segments controls
   const btnModeLessons = document.getElementById('btn-mode-lessons')!;
@@ -1692,7 +3620,7 @@ const w = ui[lang] || ui.en;
       activeLessonId = 0;
       activeSubId = 0;
     } else {
-      const isUnlocked = activeIndex === 0 || isLessonCompleted(lessons[activeIndex - 1].id);
+      const isUnlocked = isLessonUnlocked(activeIndex);
       if (!isUnlocked) {
         activeLessonId = 0;
         activeSubId = 0;
@@ -1704,9 +3632,14 @@ const w = ui[lang] || ui.en;
       }
     }
 
-    selectLanguage.value = activeLanguage;
+    if (btnUnlockAll) {
+      btnUnlockAll.textContent = unlockAllLevels ? (uiStrings.relock || 'Re-lock') : (uiStrings.unlockAll || 'Unlock all levels');
+    }
+    codeEditor.style.fontSize = `${editorFontSize}px`;
+    updateLanguageUI(activeLanguage);
     updateModeUI();
     checkStreak();
+    setConsoleStatus('ready');
   }
 
   function isLessonCompleted(lessonId) {
@@ -1748,28 +3681,16 @@ const w = ui[lang] || ui.en;
       btnModeLessons.classList.remove('bg-brand-blue/20', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
       btnModeLessons.classList.add('text-brand-text-dim', 'hover:bg-brand-gray-hover');
       
-      // Hide roadmap
+      // Hide roadmap, show playground home
       progressMapContainer.classList.add('hidden');
-      
-      // Set text
-      document.getElementById('lesson-title')!.textContent = "Practice Playground";
-      document.getElementById('lesson-instruction')!.textContent = "Free practice sandbox active. Write and run any Python, C, or C++ code here without validation constraints. Use this space to test equations, print statements, or loops freely!";
-      document.getElementById('lesson-criteria')!.textContent = "free sandbox";
-      
-      // Hide sub challenge tabs
-      document.getElementById('sub-challenge-tabs')!.classList.add('hidden');
-      
-      // Load sandbox drafts
-      const savedCode = localStorage.getItem(`scicalcx_sandbox_draft_${activeLanguage}`) || getDefaultSandboxTemplate(activeLanguage);
-      codeEditor.value = savedCode;
-      
-      // Tutor instructions
-      document.getElementById('tutor-breakdown')!.textContent = "Practice sandbox lets you run any code. The AI tutor logic breakdown and analogies are generic guidelines to help your coding practice.";
-      document.getElementById('tutor-analogy')!.textContent = "Think of this sandbox as a scratchpad or gym where you can lift any weights (write any code) to practice and build muscle memory.";
-      
-      resetBugCard();
-      updateLineNumbers();
-      printToTerminal('<span class="text-brand-text-dim">// Switched to Practice Playground sandbox mode. Ready.</span>', true);
+      playgroundHome?.classList.remove('hidden');
+      populateTopicFilter();
+      renderPlaygroundDashboard();
+      if (activePlaygroundProblem) {
+        openPlaygroundProblem(activePlaygroundProblem);
+      } else {
+        setPlaygroundTab(activePlaygroundTab);
+      }
     } else {
       // Toggle button highlights
       btnModeLessons.classList.add('bg-brand-blue/20', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
@@ -1778,7 +3699,14 @@ const w = ui[lang] || ui.en;
       btnModeSandbox.classList.remove('bg-brand-blue/20', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
       btnModeSandbox.classList.add('text-brand-text-dim', 'hover:bg-brand-gray-hover');
       
-      // Show roadmap
+      // Show roadmap & split workspace, hide playground home
+      activePlaygroundProblem = null;
+      playgroundHome?.classList.add('hidden');
+      splitWorkspaceEl?.classList.remove('hidden');
+      btnPgBack?.classList.add('hidden');
+      pgSnippetSelect?.classList.add('hidden');
+      pgStdinDetails?.classList.add('hidden');
+      updateTeaserBoxes(null);
       progressMapContainer.classList.remove('hidden');
       document.getElementById('sub-challenge-tabs')!.classList.remove('hidden');
       
@@ -1809,10 +3737,12 @@ const w = ui[lang] || ui.en;
     updateLineNumbers();
   });
 
-  const btnRunCodeHeader = document.getElementById('btn-run-code-header')!;
-  btnRunCodeHeader.addEventListener('click', () => {
-    btnRunCode.click();
-  });
+  const btnRunCodeHeader = document.getElementById('btn-run-code-header');
+  if (btnRunCodeHeader) {
+    btnRunCodeHeader.addEventListener('click', () => {
+      btnRunCode.click();
+    });
+  }
 
   // Synchronized output printer helper
   function printToTerminal(html, replace = false) {
@@ -1872,15 +3802,16 @@ const w = ui[lang] || ui.en;
   }
 
   function updateStreakUI(count) {
+    const label = `${count} Day${count === 1 ? '' : 's'} 🔥`;
     const streakText = document.getElementById('streak-count-text');
-    if (streakText) {
-      streakText.textContent = `${count} Day${count === 1 ? '' : 's'} 🔥`;
-    }
+    if (streakText) streakText.textContent = label;
+    const streakMobile = document.getElementById('streak-count-text-mobile');
+    if (streakMobile) streakMobile.textContent = label;
   }
 
   // Update line numbering numbers
   function updateLineNumbers() {
-    const code = codeEditor.value;
+    const code = getCode();
     const lines = code.split('\n');
     const count = Math.max(lines.length, 1);
     
@@ -1902,7 +3833,11 @@ const w = ui[lang] || ui.en;
     clearTimeout(saveDebounceTimer);
     saveDebounceTimer = setTimeout(() => {
       if (isSandboxMode) {
-        localStorage.setItem(`scicalcx_sandbox_draft_${language}`, code);
+        if (activePlaygroundProblem) {
+          localStorage.setItem(`scicalcx_draft_${activePlaygroundProblem.id}_${language}`, code);
+        } else {
+          localStorage.setItem(`scicalcx_scratch_${language}`, code);
+        }
       } else {
         localStorage.setItem(`scicalcx_code_draft_${lessonId}_${subId}_${language}`, code);
       }
@@ -1977,7 +3912,7 @@ const w = ui[lang] || ui.en;
 
   // Switch Sub-Challenge Exercise
   function switchSubChallenge(subId) {
-    localStorage.setItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`, codeEditor.value);
+    localStorage.setItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`, getCode());
     activeSubId = subId;
     localStorage.setItem('scicalcx_active_sub', String(subId));
 
@@ -1991,16 +3926,18 @@ const w = ui[lang] || ui.en;
     // Load draft or template
     const savedDraft = localStorage.getItem(`scicalcx_code_draft_${activeLessonId}_${subId}_${activeLanguage}`);
     if (savedDraft !== null) {
-      codeEditor.value = savedDraft;
+      setCode(savedDraft);
     } else {
-      codeEditor.value = challenge.templates[activeLanguage];
+      setCode(challenge.templates[activeLanguage]);
     }
 
     // Refresh tutor panels
     document.getElementById('tutor-breakdown')!.innerHTML = challenge.breakdown[activeLanguage];
-    document.getElementById('tutor-analogy')!.textContent = challenge.analogy[activeLanguage];
+    document.getElementById('tutor-analogy')!.textContent =
+      typeof challenge.analogy === 'string' ? challenge.analogy : challenge.analogy[activeLanguage];
 
     resetBugCard();
+    updateChallengeControls(challenge);
     updateLineNumbers();
     renderSubChallengeTabs();
 
@@ -2082,17 +4019,19 @@ const w = ui[lang] || ui.en;
     // Populate code draft or load template
     const savedDraft = localStorage.getItem(`scicalcx_code_draft_${lessonId}_${targetSubId}_${activeLanguage}`);
     if (savedDraft !== null) {
-      codeEditor.value = savedDraft;
+      setCode(savedDraft);
     } else {
-      codeEditor.value = challenge.templates[activeLanguage];
+      setCode(challenge.templates[activeLanguage]);
     }
     
     // Update tutoring
     document.getElementById('tutor-breakdown')!.innerHTML = challenge.breakdown[activeLanguage];
-    document.getElementById('tutor-analogy')!.textContent = challenge.analogy[activeLanguage];
+    document.getElementById('tutor-analogy')!.textContent =
+      typeof challenge.analogy === 'string' ? challenge.analogy : challenge.analogy[activeLanguage];
     
     // Reset bug dashboard
     resetBugCard();
+    updateChallengeControls(challenge);
     
     updateLineNumbers();
     renderProgressMap();
@@ -2103,73 +4042,122 @@ const w = ui[lang] || ui.en;
     }
   }
 
-  // Render progress Node Tree
+  // Render grouped progress Node Tree
   function renderProgressMap() {
-    let html = '';
-    
-    lessons.forEach((lesson, index) => {
-      const isCompleted = isLessonCompleted(lesson.id);
-      const isActive = activeLessonId === lesson.id;
-      const isUnlocked = index === 0 || isLessonCompleted(lessons[index - 1].id);
-      
-      let nodeStateClass = '';
-      let nodeIcon = '';
-      let nodeTextClass = '';
-      let activeShadow = '';
-      
-      if (isActive) {
-        nodeStateClass = 'border-brand-blue dark:border-brand-blue-neon bg-white dark:bg-brand-black text-brand-blue dark:text-brand-blue-neon ring-2 ring-brand-blue/20 dark:ring-brand-blue/30 scale-105';
-        nodeIcon = `<span class="w-2.5 h-2.5 rounded-full bg-brand-blue dark:bg-brand-blue-neon animate-pulse"></span>`;
-        nodeTextClass = 'text-slate-800 dark:text-white font-semibold';
-        activeShadow = 'shadow-[0_0_12px_rgba(0,162,255,0.2)] dark:shadow-[0_0_12px_rgba(0,162,255,0.4)]';
-      } else if (isCompleted) {
-        nodeStateClass = 'border-emerald-500 bg-white dark:bg-brand-black text-emerald-600 dark:text-emerald-400';
-        nodeIcon = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
-        nodeTextClass = 'text-slate-500 dark:text-brand-text-muted';
-      } else if (isUnlocked) {
-        nodeStateClass = 'border-slate-200 dark:border-brand-border-strong bg-white dark:bg-brand-black text-slate-500 dark:text-brand-text-muted hover:border-slate-400 dark:hover:border-brand-text-dim';
-        nodeIcon = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>`;
-        nodeTextClass = 'text-slate-400 dark:text-brand-text-dim';
-      } else {
-        nodeStateClass = 'border-slate-100 dark:border-brand-border bg-slate-50 dark:bg-brand-black text-slate-300 dark:text-brand-text-dim opacity-50';
-        nodeIcon = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`;
-        nodeTextClass = 'text-slate-300 dark:text-brand-text-dim opacity-40';
-      }
-      
-      html += `
-        <div 
-          class="flex items-start space-x-4 relative group transition-all select-none ${isUnlocked ? 'cursor-pointer' : 'cursor-not-allowed'}" 
-          data-node-id="${lesson.id}"
-        >
-          <!-- Node circle -->
-          <div class="w-8 h-8 rounded-full border flex items-center justify-center shrink-0 z-10 transition-all duration-200 ${nodeStateClass} ${activeShadow}">
-            ${nodeIcon}
-          </div>
-          
-          <!-- Node Details -->
-          <div class="flex-1 min-w-0 pt-0.5">
-            <div class="text-xs uppercase tracking-wider font-mono ${nodeTextClass}">
-              ${lesson.shortTitle}
-            </div>
-            <div class="text-xs text-brand-text-dim truncate">
-              ${lesson.title}
-            </div>
-          </div>
-        </div>
-      `;
+    let totalChallenges = 0;
+    let totalCompleted = 0;
+    lessons.forEach((l) => {
+      totalChallenges += l.challenges.length;
+      totalCompleted += (completedSubChallenges[l.id] || []).length;
     });
-    
+
+    const groups = [
+      { title: uiStrings.groupBeginner || 'Beginner (Levels 1–6)', desc: uiStrings.groupBeginnerDesc || 'Core syntax, functions, and string basics.', minId: 0, maxId: 5 },
+      { title: uiStrings.groupIntermediate || 'Intermediate (Levels 7–8)', desc: uiStrings.groupIntermediateDesc || 'Lists, arrays, and classic number puzzles.', minId: 6, maxId: 7 },
+      { title: uiStrings.groupAdvanced || 'Advanced (Levels 9–10)', desc: uiStrings.groupAdvancedDesc || 'Recursion, sorting, dynamic programming, and backtracking.', minId: 8, maxId: 99 },
+    ];
+
+    let html = '';
+    const doneWord = uiStrings.doneWord || 'done';
+
+    for (const grp of groups) {
+      const grpLessons = lessons
+        .map((lesson, index) => ({ lesson, index }))
+        .filter(({ lesson }) => lesson.id >= grp.minId && lesson.id <= grp.maxId);
+      if (grpLessons.length === 0) continue;
+
+      html += `
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-brand-border/60 pb-1">
+            <h3 class="text-xs font-mono font-bold text-brand-text">${escapeHTML(grp.title)}</h3>
+            <span class="text-xs text-brand-text-dim">${escapeHTML(grp.desc)}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      `;
+
+      for (const { lesson, index } of grpLessons) {
+        const doneCount = (completedSubChallenges[lesson.id] || []).length;
+        const totalCount = lesson.challenges.length;
+        const isCompleted = isLessonCompleted(lesson.id);
+        const isActive = activeLessonId === lesson.id;
+        const isUnlocked = isLessonUnlocked(index);
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+        let cardBorder = 'border-brand-border bg-brand-black/40';
+        let iconHtml = '';
+        if (isActive) {
+          cardBorder = 'border-brand-blue bg-brand-blue/10 ring-1 ring-brand-blue/40';
+          iconHtml = `<span class="w-2.5 h-2.5 rounded-full bg-brand-blue-neon animate-pulse"></span>`;
+        } else if (isCompleted) {
+          cardBorder = 'border-emerald-500/40 bg-emerald-500/5';
+          iconHtml = `<svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+        } else if (isUnlocked) {
+          cardBorder = 'border-brand-border hover:border-brand-blue/60 bg-brand-black/50';
+          iconHtml = `<svg class="w-3.5 h-3.5 text-brand-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>`;
+        } else {
+          cardBorder = 'border-brand-border/50 bg-brand-black/20 opacity-55';
+          iconHtml = `<svg class="w-3.5 h-3.5 text-brand-text-dim" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`;
+        }
+
+        html += `
+          <button
+            type="button"
+            class="text-left p-2.5 rounded-lg border transition-all select-none flex flex-col gap-1.5 ${cardBorder} ${isUnlocked ? 'cursor-pointer' : 'cursor-not-allowed'}"
+            data-node-id="${lesson.id}"
+          >
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="text-xs font-mono font-semibold text-brand-text truncate">${index + 1}. ${escapeHTML(lesson.shortTitle)}</span>
+              <span class="shrink-0">${iconHtml}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-brand-border overflow-hidden">
+              <div class="h-full bg-brand-blue transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono text-brand-text-dim w-full">
+              <span class="truncate">${escapeHTML(lesson.title)}</span>
+              <span class="shrink-0">${doneCount}/${totalCount} ${escapeHTML(doneWord)}</span>
+            </div>
+          </button>
+        `;
+      }
+
+      html += `</div></div>`;
+    }
+
     progressMap.innerHTML = html;
-    
+
+    // Update Stepper & Progress Ring
+    const activeIdx = Math.max(0, lessons.findIndex(l => l.id === activeLessonId));
+    const activeLesson = lessons[activeIdx];
+    const activeDone = (completedSubChallenges[activeLesson.id] || []).length;
+    if (roadmapStepperText) {
+      const lvlTemplate = uiStrings.levelOf || 'Level {n} of {total}';
+      const lvlPrefix = lvlTemplate.replace('{n}', String(activeIdx + 1)).replace('{total}', String(lessons.length));
+      roadmapStepperText.textContent = `${lvlPrefix} · ${activeLesson.shortTitle} · ${activeDone}/${activeLesson.challenges.length}`;
+    }
+    const circumference = 87.96;
+    const offset = totalChallenges > 0 ? circumference * (1 - totalCompleted / totalChallenges) : circumference;
+    const ringDesktop = document.getElementById('progress-ring-circle');
+    const ringMobile = document.getElementById('progress-ring-circle-mobile');
+    if (ringDesktop) ringDesktop.setAttribute('stroke-dashoffset', String(offset));
+    if (ringMobile) ringMobile.setAttribute('stroke-dashoffset', String(offset));
+    const ringTextDesktop = document.getElementById('progress-ring-text');
+    const ringTextMobile = document.getElementById('progress-ring-text-mobile');
+    if (ringTextDesktop) ringTextDesktop.textContent = `${totalCompleted} / ${totalChallenges}`;
+    if (ringTextMobile) ringTextMobile.textContent = `${totalCompleted}/${totalChallenges}`;
+
     // Bind click listeners
     progressMap.querySelectorAll('[data-node-id]').forEach(nodeEl => {
       nodeEl.addEventListener('click', () => {
         const id = parseInt(nodeEl.getAttribute('data-node-id')!, 10);
         const idx = lessons.findIndex(l => l.id === id);
-        
-        const isUnlocked = idx === 0 || isLessonCompleted(lessons[idx - 1].id);
-        if (isUnlocked) {
+
+        if (isLessonUnlocked(idx)) {
           switchLesson(id);
+          if (progressMapDrawer && !progressMapDrawer.classList.contains('hidden')) {
+            progressMapDrawer.classList.add('hidden');
+            btnToggleRoadmap?.setAttribute('aria-expanded', 'false');
+            roadmapChevron?.classList.remove('rotate-180');
+          }
         }
       });
     });
@@ -2222,29 +4210,44 @@ const w = ui[lang] || ui.en;
   // Bind textarea text modification
   codeEditor.addEventListener('input', () => {
     updateLineNumbers();
-    saveDraftCode(activeLessonId, activeSubId, activeLanguage, codeEditor.value);
+    saveDraftCode(activeLessonId, activeSubId, activeLanguage, getCode());
+  });
+
+  codeEditor.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      btnRunCode.click();
+    }
   });
 
   // Language selection callback
   selectLanguage.addEventListener('change', (e) => {
     // Commit old draft
+    const prevCode = getCode();
     if (isSandboxMode) {
-      localStorage.setItem(`scicalcx_sandbox_draft_${activeLanguage}`, codeEditor.value);
+      if (activePlaygroundProblem) {
+        localStorage.setItem(`scicalcx_draft_${activePlaygroundProblem.id}_${activeLanguage}`, prevCode);
+      } else {
+        localStorage.setItem(`scicalcx_scratch_${activeLanguage}`, prevCode);
+      }
     } else {
-      localStorage.setItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`, codeEditor.value);
+      localStorage.setItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`, prevCode);
     }
     
     activeLanguage = (e.target as HTMLSelectElement).value;
     localStorage.setItem('scicalcx_active_language', activeLanguage);
+    updateLanguageUI(activeLanguage);
     
     if (isSandboxMode) {
-      const savedDraft = localStorage.getItem(`scicalcx_sandbox_draft_${activeLanguage}`);
-      if (savedDraft !== null) {
-        codeEditor.value = savedDraft;
+      if (activePlaygroundProblem) {
+        const saved = localStorage.getItem(`scicalcx_draft_${activePlaygroundProblem.id}_${activeLanguage}`);
+        setCode(saved !== null ? saved : activePlaygroundProblem.starter[activeLanguage as 'python' | 'c' | 'cpp']);
+        updateSolutionUI(activePlaygroundProblem);
       } else {
-        codeEditor.value = getDefaultSandboxTemplate(activeLanguage);
+        populateSnippetOptions();
+        const savedDraft = localStorage.getItem(`scicalcx_scratch_${activeLanguage}`) || localStorage.getItem(`scicalcx_sandbox_draft_${activeLanguage}`);
+        setCode(savedDraft !== null ? savedDraft : getDefaultSandboxTemplate(activeLanguage));
       }
-      updateLineNumbers();
       printToTerminal(`<span class="text-brand-text-dim">// Editor switched to ${activeLanguage.toUpperCase()} playground.</span>`, true);
     } else {
       const lesson = lessons.find(l => l.id === activeLessonId)!;
@@ -2252,15 +4255,16 @@ const w = ui[lang] || ui.en;
       
       const savedDraft = localStorage.getItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`);
       if (savedDraft !== null) {
-        codeEditor.value = savedDraft;
+        setCode(savedDraft);
       } else {
-        codeEditor.value = challenge.templates[activeLanguage];
+        setCode(challenge.templates[activeLanguage]);
       }
       
       document.getElementById('tutor-breakdown')!.innerHTML = challenge.breakdown[activeLanguage];
-      document.getElementById('tutor-analogy')!.textContent = challenge.analogy[activeLanguage];
+      document.getElementById('tutor-analogy')!.textContent =
+        typeof challenge.analogy === 'string' ? challenge.analogy : challenge.analogy[activeLanguage];
       resetBugCard();
-      updateLineNumbers();
+      updateSolutionUI(challenge);
       printToTerminal(`<span class="text-brand-text-dim">// Editor switched to ${activeLanguage.toUpperCase()}.</span>`, true);
     }
   });
@@ -2270,17 +4274,21 @@ const w = ui[lang] || ui.en;
     if (confirm('Are you sure you want to reset the code back to the default template? This will overwrite your current changes.')) {
       let defaultCode = "";
       if (isSandboxMode) {
-        defaultCode = getDefaultSandboxTemplate(activeLanguage);
-        localStorage.setItem(`scicalcx_sandbox_draft_${activeLanguage}`, defaultCode);
+        if (activePlaygroundProblem) {
+          defaultCode = activePlaygroundProblem.starter[activeLanguage as 'python' | 'c' | 'cpp'];
+          localStorage.setItem(`scicalcx_draft_${activePlaygroundProblem.id}_${activeLanguage}`, defaultCode);
+        } else {
+          defaultCode = getDefaultSandboxTemplate(activeLanguage);
+          localStorage.setItem(`scicalcx_scratch_${activeLanguage}`, defaultCode);
+        }
       } else {
         const lesson = lessons.find(l => l.id === activeLessonId)!;
         const challenge = lesson.challenges.find(c => c.subId === activeSubId)!;
         defaultCode = challenge.templates[activeLanguage];
         localStorage.setItem(`scicalcx_code_draft_${activeLessonId}_${activeSubId}_${activeLanguage}`, defaultCode);
       }
-      codeEditor.value = defaultCode;
+      setCode(defaultCode);
       resetBugCard();
-      updateLineNumbers();
       printToTerminal('<span class="text-brand-text-dim">// Code template reset to default.</span>', false);
     }
   });
@@ -2443,89 +4451,21 @@ const w = ui[lang] || ui.en;
   ) {
     isExecuting = true;
     try {
-      let stdout = "";
-      let stderr = "";
-      let executedSuccessfully = false;
-
       const formattedStdin = typeof stdinValue === 'string' ? stdinValue : (masterStdinTokens || []).join('\n');
 
-      // 1. Try Primary Compiler API (Judge0 CE Backend)
-      try {
-        let languageId = 100; // Python (3.12.5)
-        if (activeLanguage === 'c') {
-          languageId = 104; // C (GCC 14.1.0)
-        } else if (activeLanguage === 'cpp') {
-          languageId = 105; // C++ (GCC 14.1.0)
-        }
-
-        const response = await fetch("https://ce.judge0.com/submissions?wait=true", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            source_code: code,
-            language_id: languageId,
-            stdin: formattedStdin
-          })
-        });
-
-        if (response.ok) {
-          const res = await response.json();
-          stdout = res.stdout || "";
-          stderr = res.stderr || res.compile_output || res.message || "";
-          executedSuccessfully = true;
-        }
-      } catch (judgeErr) {
-        console.warn("[Compiler API] Judge0 CE unreachable, falling back to Wandbox...", judgeErr);
-      }
-
-      // 2. Fallback to Wandbox API backend if Judge0 was unreachable
-      if (!executedSuccessfully) {
-        try {
-          let compilerName = "cpython-3.13.8";
-          if (activeLanguage === 'c') {
-            compilerName = "gcc-13.2.0-c";
-          } else if (activeLanguage === 'cpp') {
-            compilerName = "gcc-13.2.0";
-          }
-
-          const response = await fetch("https://wandbox.org/api/compile.json", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              compiler: compilerName,
-              code: code,
-              stdin: formattedStdin
-            })
-          });
-
-          if (response.ok) {
-            const res = await response.json();
-            stdout = res.program_output || "";
-            if (res.compiler_error) {
-              stderr = res.compiler_error;
-            } else if (res.program_error) {
-              stderr = res.program_error;
-            } else if (!stdout && res.compiler_message) {
-              stderr = res.compiler_message;
-            }
-            executedSuccessfully = true;
-          }
-        } catch (wandboxErr) {
-          console.error("[Compiler API] Wandbox backend request failed:", wandboxErr);
-        }
-      }
+      const lang = (activeLanguage === 'c' || activeLanguage === 'cpp' ? activeLanguage : 'python') as RunnerLanguage;
+      const runResult = await runOnce(code, lang, formattedStdin);
 
       // Remove loading indicator elements safely from DOM before appending results
       const loaders = document.querySelectorAll('#terminal-loading');
       loaders.forEach(l => l.remove());
 
-      if (!executedSuccessfully) {
+      if (runResult.status === 'unavailable') {
         throw new Error("Unable to connect to backend compiler services. Please verify internet connection.");
       }
+
+      const stdout = runResult.stdout;
+      const stderr = runResult.stderr;
 
       // Reconstruct clean chronological execution log
       let reconstructedHTML = "";
@@ -2559,14 +4499,24 @@ const w = ui[lang] || ui.en;
         reconstructedHTML += `<div>${escapeHTML(remainingStdout)}</div>`;
       }
 
+      const elapsedSec = ((performance.now() - runStartTime) / 1000).toFixed(2);
       if (stderr) {
-        reconstructedHTML += `<div class="text-red-500">${escapeHTML(stderr)}</div>`;
+        reconstructedHTML += `<div class="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-red-300 mt-1">${escapeHTML(stderr)}</div>`;
         printToTerminal(reconstructedHTML, true);
+        setConsoleStatus('error');
         const errorDetail = translateError(stderr, activeLanguage);
         if (errorDetail) {
           showBugCard(errorDetail.explanation, errorDetail.solution);
+          if (consoleMeaningCallout && consoleMeaningText) {
+            consoleMeaningText.textContent = `${errorDetail.explanation}: ${errorDetail.solution}`;
+            consoleMeaningCallout.classList.remove('hidden');
+          }
         } else {
           showBugCard("Compilation / Runtime Error", "Your script encountered an error on the remote compiler sandbox.");
+          if (consoleMeaningCallout && consoleMeaningText) {
+            consoleMeaningText.textContent = "Your script encountered an error on the remote compiler sandbox.";
+            consoleMeaningCallout.classList.remove('hidden');
+          }
         }
       } else {
         if (reconstructedHTML) {
@@ -2575,6 +4525,8 @@ const w = ui[lang] || ui.en;
           printToTerminal(`<div class="text-brand-text-dim">// Script ran successfully on backend compiler (empty stdout).</div>`, true);
         }
         resetBugCard();
+        consoleMeaningCallout?.classList.add('hidden');
+        setConsoleStatus('finished', elapsedSec);
         
         if (isSandboxMode) {
           printToTerminal(`\n<div class="text-emerald-400 font-bold font-mono mt-2">🎉 PLAYGROUND RUN COMPLETED</div>`, false);
@@ -2594,6 +4546,24 @@ const w = ui[lang] || ui.en;
             printToTerminal(`\n<div class="text-emerald-400 font-bold font-mono mt-2">🎉 SUCCESS: Exercise requirements satisfied!</div>`, false);
             
             const lessonCompleted = isLessonCompleted(activeLessonId);
+            if (consoleSuccessCard) {
+              consoleSuccessCard.classList.remove('hidden');
+              consoleSuccessCard.classList.add('flex');
+              if (consoleUnlockMsg) {
+                if (lessonCompleted) {
+                  const nextIndex = lessons.findIndex(l => l.id === activeLessonId) + 1;
+                  if (nextIndex < lessons.length) {
+                    consoleUnlockMsg.textContent = `🔓 New Topic Unlocked: "${lessons[nextIndex].shortTitle}"`;
+                    consoleUnlockMsg.classList.remove('hidden');
+                  } else {
+                    consoleUnlockMsg.textContent = `🥇 All lessons in the Track completed!`;
+                    consoleUnlockMsg.classList.remove('hidden');
+                  }
+                } else {
+                  consoleUnlockMsg.classList.add('hidden');
+                }
+              }
+            }
             if (lessonCompleted) {
               printToTerminal(`\n<div class="text-emerald-400 font-bold font-mono mt-1">🏆 TOPIC COMPLETED: You passed all challenges for "${activeLesson.title}"!</div>`, false);
               const nextIndex = lessons.findIndex(l => l.id === activeLessonId) + 1;
@@ -2628,32 +4598,61 @@ const w = ui[lang] || ui.en;
         }
       }
     } catch (e: any) {
-      printToTerminal(`<div class="text-red-500">API Connection Failed: ${escapeHTML(e.message)}</div>`, false);
+      setConsoleStatus('error');
+      printToTerminal(`<div class="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-red-300">API Connection Failed: ${escapeHTML(e.message)}</div>`, false);
       showBugCard("API Connection Issue", "Unable to execute code. Verify internet connection status or retry later.");
+      if (consoleMeaningCallout && consoleMeaningText) {
+        consoleMeaningText.textContent = "Unable to execute code. Verify internet connection status or retry later.";
+        consoleMeaningCallout.classList.remove('hidden');
+      }
     } finally {
       isExecuting = false;
       btnRunCode.disabled = false;
       btnRunCode.classList.remove('opacity-75', 'cursor-wait');
-      btnRunText.textContent = "RUN CODE";
+      btnRunText.textContent = uiStrings.runCode || "Run Code";
       btnRunIcon.innerHTML = "▶";
+      if (btnRunCodeMobile) {
+        btnRunCodeMobile.disabled = false;
+        btnRunCodeMobile.classList.remove('opacity-75', 'cursor-wait');
+      }
     }
   }
 
   function setRunButtonLoading() {
+    runStartTime = performance.now();
+    setConsoleStatus('running');
+    consoleMeaningCallout?.classList.add('hidden');
+    if (consoleSuccessCard) {
+      consoleSuccessCard.classList.add('hidden');
+      consoleSuccessCard.classList.remove('flex');
+    }
     btnRunCode.disabled = true;
     btnRunCode.classList.add('opacity-75', 'cursor-wait');
-    btnRunText.textContent = "RUNNING...";
-    btnRunIcon.innerHTML = `<svg class="animate-spin h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    btnRunText.textContent = uiStrings.statusRunning || "Running…";
+    btnRunIcon.innerHTML = `<svg class="animate-spin h-3.5 w-3.5" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    if (btnRunCodeMobile) {
+      btnRunCodeMobile.disabled = true;
+      btnRunCodeMobile.classList.add('opacity-75', 'cursor-wait');
+    }
   }
 
   // API Execution fetch submission
   btnRunCode.addEventListener('click', async () => {
     if (isExecuting) return;
 
-    const code = codeEditor.value;
+    const code = getCode();
+    if (window.innerWidth < 1024) {
+      setMobileTab('output');
+    }
     
     setRunButtonLoading();
     printToTerminal("", true);
+
+    if (isSandboxMode && !activePlaygroundProblem) {
+      isExecuting = true;
+      executeCodeWithInputs(code, pgStdinInput?.value || "", [], [], []);
+      return;
+    }
 
     const statements = parseInputStatements(code, activeLanguage);
     const totalRequiredInputs = statements.reduce((sum, s) => sum + s.count, 0);
@@ -2822,7 +4821,7 @@ const w = ui[lang] || ui.en;
         timeStyle: 'short'
       });
 
-      const codeLines = codeEditor.value.split('\n');
+      const codeLines = getCode().split('\n');
       const formattedCodeLines = codeLines.map((line, idx) => {
         return `<div style="display: flex; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; margin-bottom: 2px;">
           <div style="width: 40px; text-align: right; padding-right: 12px; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; margin-right: 12px; font-weight: 500;">${idx + 1}</div>
@@ -3073,10 +5072,582 @@ const w = ui[lang] || ui.en;
     });
   }
 
-  // Initialize resizable terminals
-  makeVerticalResizable('normal-terminal-resizer', 'normal-terminal-container', true);
+  // Initialize resizable terminals with persistence
+  (function initConsoleResizer() {
+    const resizer = document.getElementById('normal-terminal-resizer');
+    const container = document.getElementById('normal-terminal-container');
+    if (!resizer || !container) return;
+
+    const savedH = parseInt(localStorage.getItem('scicalcx_console_h') || '220', 10);
+    if (!isNaN(savedH) && savedH >= 120 && savedH <= 480 && window.innerWidth >= 1024) {
+      container.style.height = `${savedH}px`;
+      resizer.setAttribute('aria-valuenow', String(savedH));
+    }
+
+    resizer.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      const startY = e.clientY;
+      const startHeight = container.getBoundingClientRect().height;
+
+      function onMouseMove(moveEvent: MouseEvent) {
+        const deltaY = moveEvent.clientY - startY;
+        const newHeight = Math.min(480, Math.max(120, startHeight - deltaY));
+        container!.style.height = `${newHeight}px`;
+        resizer!.setAttribute('aria-valuenow', String(Math.round(newHeight)));
+      }
+
+      function onMouseUp() {
+        document.removeEventListener('mousemove', onMouseMove);
+        document.removeEventListener('mouseup', onMouseUp);
+        const finalH = Math.round(container!.getBoundingClientRect().height);
+        localStorage.setItem('scicalcx_console_h', String(finalH));
+      }
+
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', onMouseUp);
+    });
+
+    resizer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const current = container.getBoundingClientRect().height;
+        const next = Math.min(480, Math.max(120, current + (e.key === 'ArrowUp' ? 20 : -20)));
+        container.style.height = `${next}px`;
+        resizer.setAttribute('aria-valuenow', String(Math.round(next)));
+        localStorage.setItem('scicalcx_console_h', String(Math.round(next)));
+      }
+    });
+  })();
   makeVerticalResizable('fullscreen-terminal-resizer', 'fullscreen-terminal-pane', true);
+
+  // Horizontal split divider (left/right 40%/60% default, persisted in scicalcx_split)
+  (function initSplitDivider() {
+    const workspace = document.getElementById('split-workspace');
+    const divider = document.getElementById('split-divider');
+    if (!workspace || !divider) return;
+
+    function applySplit(pct: number) {
+      const clamped = Math.min(65, Math.max(25, Math.round(pct)));
+      workspace!.style.setProperty('--split-left', `${clamped}%`);
+      divider!.setAttribute('aria-valuenow', String(clamped));
+      localStorage.setItem('scicalcx_split', String(clamped));
+    }
+
+    const savedSplit = parseInt(localStorage.getItem('scicalcx_split') || '40', 10);
+    if (!isNaN(savedSplit)) applySplit(savedSplit);
+
+    divider.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      function onMouseMove(moveEvent: MouseEvent) {
+        const rect = workspace!.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const pct = ((moveEvent.clientX - rect.left) / rect.width) * 100;
+        applySplit(pct);
+      }
+      function onMouseUp() {
+        document.removeEventListener('mousemove', onMouseMove);
+        document.removeEventListener('mouseup', onMouseUp);
+      }
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', onMouseUp);
+    });
+
+    divider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const current = parseInt(divider.getAttribute('aria-valuenow') || '40', 10);
+        applySplit(current + (e.key === 'ArrowLeft' ? -2 : 2));
+      }
+    });
+  })();
+
+  // Language segmented tabs
+  document.querySelectorAll<HTMLButtonElement>('[data-lang-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-lang-tab');
+      if (!lang || lang === activeLanguage) return;
+      selectLanguage.value = lang;
+      selectLanguage.dispatchEvent(new Event('change'));
+    });
+  });
+
+  // Problem Tabs: Task | Hints | Explain
+  const btnProbTask = document.getElementById('btn-prob-tab-task');
+  const btnProbExplain = document.getElementById('btn-prob-tab-explain');
+  const panelProbTask = document.getElementById('prob-panel-task');
+  const panelProbExplain = document.getElementById('prob-panel-explain');
+
+  function setProblemTab(tab: 'task' | 'hints' | 'explain') {
+    const map = [
+      { id: 'task', btn: btnProbTask, panel: panelProbTask },
+      { id: 'hints', btn: btnProbHints, panel: panelProbHints },
+      { id: 'explain', btn: btnProbExplain, panel: panelProbExplain },
+    ];
+    map.forEach(({ id, btn, panel }) => {
+      const active = id === tab;
+      btn?.setAttribute('aria-selected', String(active));
+      if (active) {
+        btn?.classList.add('border-brand-blue', 'text-brand-text');
+        btn?.classList.remove('border-transparent', 'text-brand-text-muted');
+        panel?.classList.remove('hidden');
+        panel?.classList.add('flex');
+      } else {
+        btn?.classList.remove('border-brand-blue', 'text-brand-text');
+        btn?.classList.add('border-transparent', 'text-brand-text-muted');
+        panel?.classList.add('hidden');
+        panel?.classList.remove('flex');
+      }
+    });
+  }
+  btnProbTask?.addEventListener('click', () => setProblemTab('task'));
+  btnProbHints?.addEventListener('click', () => setProblemTab('hints'));
+  btnProbExplain?.addEventListener('click', () => setProblemTab('explain'));
+
+  // Mobile 3-Tab Switcher: Task | Code | Output
+  const btnMobTask = document.getElementById('btn-mobile-tab-task');
+  const btnMobCode = document.getElementById('btn-mobile-tab-code');
+  const btnMobOutput = document.getElementById('btn-mobile-tab-output');
+  const leftPane = document.getElementById('left-problem-pane');
+  const rightPane = document.getElementById('right-workspace-pane');
+  const consoleBox = document.getElementById('normal-terminal-container');
+
+  function setMobileTab(tab: 'task' | 'code' | 'output') {
+    const btns = [
+      { id: 'task', el: btnMobTask },
+      { id: 'code', el: btnMobCode },
+      { id: 'output', el: btnMobOutput },
+    ];
+    btns.forEach(({ id, el }) => {
+      const active = id === tab;
+      el?.setAttribute('aria-selected', String(active));
+      if (active) {
+        el?.classList.add('bg-brand-blue/15', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+        el?.classList.remove('text-brand-text-muted');
+      } else {
+        el?.classList.remove('bg-brand-blue/15', 'text-brand-blue-neon', 'border', 'border-brand-blue/30');
+        el?.classList.add('text-brand-text-muted');
+      }
+    });
+
+    if (window.innerWidth >= 1024) {
+      leftPane?.classList.remove('hidden');
+      rightPane?.classList.remove('hidden');
+      editorCard?.classList.remove('hidden');
+      consoleBox?.classList.remove('hidden');
+      return;
+    }
+
+    if (tab === 'task') {
+      leftPane?.classList.remove('hidden');
+      rightPane?.classList.add('hidden');
+    } else if (tab === 'code') {
+      leftPane?.classList.add('hidden');
+      rightPane?.classList.remove('hidden');
+      editorCard?.classList.remove('hidden');
+      consoleBox?.classList.add('hidden');
+    } else {
+      leftPane?.classList.add('hidden');
+      rightPane?.classList.remove('hidden');
+      editorCard?.classList.add('hidden');
+      consoleBox?.classList.remove('hidden');
+    }
+  }
+  btnMobTask?.addEventListener('click', () => setMobileTab('task'));
+  btnMobCode?.addEventListener('click', () => setMobileTab('code'));
+  btnMobOutput?.addEventListener('click', () => setMobileTab('output'));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) {
+      leftPane?.classList.remove('hidden');
+      rightPane?.classList.remove('hidden');
+      editorCard?.classList.remove('hidden');
+      consoleBox?.classList.remove('hidden');
+    }
+  });
+  setMobileTab('task');
+
+  // Mobile Run Button & Submit Handlers
+  btnRunCodeMobile?.addEventListener('click', () => btnRunCode.click());
+
+  function renderGradeResults(res: GradeResult) {
+    if (!testsSummaryLine || !testsResultsList) return;
+    testsSummaryLine.classList.remove('hidden', 'text-emerald-400', 'text-red-400');
+    testsSummaryLine.classList.add(res.status === 'passed' ? 'text-emerald-400' : 'text-red-400');
+    const summaryTmpl = uiStrings.testsPassedSummary || '{passed} / {total} passed';
+    testsSummaryLine.textContent = summaryTmpl
+      .replace('{passed}', String(res.passed))
+      .replace('{total}', String(res.total));
+
+    testsResultsList.textContent = '';
+    res.results.forEach((r, idx) => {
+      const row = document.createElement('div');
+      row.className = `rounded-lg border p-2.5 space-y-2 ${
+        r.pass
+          ? 'border-emerald-500/30 bg-emerald-500/5'
+          : 'border-red-500/30 bg-red-500/5'
+      }`;
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center justify-between gap-2 font-semibold';
+      const left = document.createElement('span');
+      left.className = r.pass ? 'text-emerald-400' : 'text-red-400';
+      if (r.hidden) {
+        const hiddenTmpl = uiStrings.hiddenTestLabel || 'Hidden test {i}';
+        const statusWord = r.pass ? (uiStrings.passedWord || 'passed') : (uiStrings.failedWord || 'failed');
+        left.textContent = `${r.pass ? '✓' : '✗'} ${hiddenTmpl.replace('{i}', String(idx + 1))} — ${statusWord}`;
+      } else {
+        left.textContent = `${r.pass ? '✓' : '✗'} Test ${idx + 1}`;
+      }
+      const timeEl = document.createElement('span');
+      timeEl.className = 'text-slate-400 font-normal';
+      timeEl.textContent = `${r.ms} ms`;
+      header.appendChild(left);
+      header.appendChild(timeEl);
+      row.appendChild(header);
+
+      if (!r.hidden) {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+        const makeBlock = (label: string, val: string) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'space-y-0.5';
+          const lbl = document.createElement('div');
+          lbl.className = 'text-[11px] text-slate-400';
+          lbl.textContent = label;
+          const pre = document.createElement('pre');
+          pre.className = 'bg-black/50 border border-slate-800 rounded p-1.5 text-slate-200 overflow-x-auto whitespace-pre-wrap break-all';
+          pre.textContent = val.trimEnd() || '(empty)';
+          wrap.appendChild(lbl);
+          wrap.appendChild(pre);
+          return wrap;
+        };
+        grid.appendChild(makeBlock(uiStrings.inputLabel || 'Input', r.stdin));
+        grid.appendChild(makeBlock(uiStrings.expectedLabel || 'Expected', r.expected));
+        grid.appendChild(makeBlock(uiStrings.actualLabel || 'Actual', r.actual));
+        row.appendChild(grid);
+      }
+
+      testsResultsList.appendChild(row);
+    });
+  }
+
+  async function submitCode() {
+    if (isExecuting) return;
+    if (isSandboxMode && !activePlaygroundProblem) return;
+    const activeLesson = isSandboxMode ? null : lessons.find(l => l.id === activeLessonId);
+    const activeChallenge: any = activePlaygroundProblem
+      ? mapProblemToChallenge(activePlaygroundProblem, 0)
+      : activeLesson?.challenges.find(c => c.subId === activeSubId);
+    const tests: TestCase[] | undefined = activeChallenge?.tests;
+    if (!activeChallenge || !tests || tests.length === 0) return;
+
+    const code = getCode();
+    const lang = (activeLanguage === 'c' || activeLanguage === 'cpp' ? activeLanguage : 'python') as RunnerLanguage;
+
+    if (window.innerWidth < 1024) setMobileTab('output');
+    setConsoleTab('tests');
+    resetTestsPanel();
+    isExecuting = true;
+    setRunButtonLoading();
+    if (btnSubmitCode) btnSubmitCode.disabled = true;
+    if (btnSubmitCodeMobile) btnSubmitCodeMobile.disabled = true;
+
+    const totalCapped = Math.min(8, tests.length);
+    if (testsProgressWrap && testsProgressLabel && testsProgressBar) {
+      testsProgressWrap.classList.remove('hidden');
+      const tmpl = uiStrings.runningTestProgress || 'Running test {i} of {n}';
+      testsProgressLabel.textContent = tmpl.replace('{i}', '1').replace('{n}', String(totalCapped));
+      testsProgressBar.style.width = '5%';
+    }
+
+    try {
+      const gradeRes = await grade(
+        tests,
+        (stdin) => runOnce(code, lang, stdin),
+        {
+          concurrency: 2,
+          onProgress: (completed, total) => {
+            if (testsProgressLabel && testsProgressBar) {
+              const nextIdx = Math.min(total, completed + 1);
+              const tmpl = uiStrings.runningTestProgress || 'Running test {i} of {n}';
+              testsProgressLabel.textContent = tmpl.replace('{i}', String(nextIdx)).replace('{n}', String(total));
+              testsProgressBar.style.width = `${Math.round((completed / total) * 100)}%`;
+            }
+          },
+        }
+      );
+
+      testsProgressWrap?.classList.add('hidden');
+      const elapsedSec = ((performance.now() - runStartTime) / 1000).toFixed(2);
+
+      if (gradeRes.status === 'compile_error') {
+        setConsoleStatus('error');
+        const errText = gradeRes.stderr || 'Compilation failed.';
+        printToTerminal(`<div class="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-red-300 mt-1">${escapeHTML(errText)}</div>`, true);
+        const errorDetail = translateError(errText, activeLanguage);
+        if (errorDetail) {
+          showBugCard(errorDetail.explanation, errorDetail.solution);
+          if (consoleMeaningCallout && consoleMeaningText) {
+            consoleMeaningText.textContent = `${errorDetail.explanation}: ${errorDetail.solution}`;
+            consoleMeaningCallout.classList.remove('hidden');
+          }
+        }
+        if (testsNoticeLine) {
+          testsNoticeLine.textContent = uiStrings.compileErrorTestsNote || 'Compilation failed — check the Output tab for the compiler error message.';
+          testsNoticeLine.classList.remove('hidden');
+        }
+        setConsoleTab('output');
+        return;
+      }
+
+      if (gradeRes.status === 'unavailable') {
+        setConsoleStatus('error');
+        if (testsNoticeLine) {
+          testsNoticeLine.textContent = uiStrings.runnerBusyMsg || 'The code runner is busy. Wait a few seconds and try again.';
+          testsNoticeLine.classList.remove('hidden');
+        }
+        return;
+      }
+
+      renderGradeResults(gradeRes);
+
+      if (gradeRes.status === 'passed') {
+        setConsoleStatus('finished', elapsedSec);
+        if (activePlaygroundProblem) {
+          const prev = playProgress[activePlaygroundProblem.id] || { solved: false, attempts: 0, firstSolvedAt: 0, hintsUsed: 0 };
+          playProgress[activePlaygroundProblem.id] = {
+            solved: true,
+            attempts: prev.attempts + 1,
+            firstSolvedAt: prev.firstSolvedAt || Date.now(),
+            hintsUsed: hintsUsedMap[activePlaygroundProblem.id] || prev.hintsUsed || 0,
+          };
+          try { localStorage.setItem('scicalcx_play_progress', JSON.stringify(playProgress)); } catch {}
+          renderPlaygroundDashboard();
+          renderProblemsGrid();
+          renderTeasersGrid();
+          updateTeaserBoxes(activePlaygroundProblem);
+        } else if (activeLesson) {
+          if (!completedSubChallenges[activeLessonId]) {
+            completedSubChallenges[activeLessonId] = [];
+          }
+          if (!completedSubChallenges[activeLessonId].includes(activeSubId)) {
+            completedSubChallenges[activeLessonId].push(activeSubId);
+            localStorage.setItem('scicalcx_completed_subs', JSON.stringify(completedSubChallenges));
+          }
+          renderProgressMap();
+          renderSubChallengeTabs();
+        }
+        if (consoleSuccessCard) {
+          consoleSuccessCard.classList.remove('hidden');
+          consoleSuccessCard.classList.add('flex');
+          if (consoleUnlockMsg) consoleUnlockMsg.classList.add('hidden');
+        }
+        window.dispatchEvent(
+          new CustomEvent('add-history', {
+            detail: {
+              expr: activePlaygroundProblem
+                ? `Playground: ${activePlaygroundProblem.title} (${activeLanguage.toUpperCase()})`
+                : `Learn Path: ${activeLesson?.shortTitle} - ${activeChallenge.title} (${activeLanguage.toUpperCase()})`,
+              result: `PASSED (${gradeRes.passed}/${gradeRes.total})`,
+              mode: 'compiler'
+            }
+          })
+        );
+        incrementStreak();
+        updateSolutionUI(activeChallenge);
+      } else {
+        setConsoleStatus('error');
+        if (activePlaygroundProblem) {
+          const prev = playProgress[activePlaygroundProblem.id] || { solved: false, attempts: 0, firstSolvedAt: 0, hintsUsed: 0 };
+          playProgress[activePlaygroundProblem.id] = { ...prev, attempts: prev.attempts + 1 };
+          try { localStorage.setItem('scicalcx_play_progress', JSON.stringify(playProgress)); } catch {}
+          renderProblemsGrid();
+        } else {
+          const key = currentChallengeKey();
+          failedAttemptsMap[key] = (failedAttemptsMap[key] || 0) + 1;
+          try { localStorage.setItem('scicalcx_failed_attempts', JSON.stringify(failedAttemptsMap)); } catch {}
+        }
+        updateSolutionUI(activeChallenge);
+      }
+    } catch {
+      setConsoleStatus('error');
+      if (testsNoticeLine) {
+        testsNoticeLine.textContent = uiStrings.runnerBusyMsg || 'The code runner is busy. Wait a few seconds and try again.';
+        testsNoticeLine.classList.remove('hidden');
+      }
+    } finally {
+      isExecuting = false;
+      btnRunCode.disabled = false;
+      btnRunCode.classList.remove('opacity-75', 'cursor-wait');
+      btnRunText.textContent = uiStrings.runCode || 'Run Code';
+      btnRunIcon.innerHTML = '▶';
+      if (btnRunCodeMobile) {
+        btnRunCodeMobile.disabled = false;
+        btnRunCodeMobile.classList.remove('opacity-75', 'cursor-wait');
+      }
+      if (btnSubmitCode) btnSubmitCode.disabled = false;
+      if (btnSubmitCodeMobile) btnSubmitCodeMobile.disabled = false;
+    }
+  }
+
+  btnSubmitCode?.addEventListener('click', submitCode);
+  btnSubmitCodeMobile?.addEventListener('click', submitCode);
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'Enter') {
+      const target = e.target as Node | null;
+      if (target && workspaceRoot.contains(target)) {
+        e.preventDefault();
+        submitCode();
+      }
+    }
+  });
+
+  // Playground event listeners
+  btnPgTabProblems?.addEventListener('click', () => setPlaygroundTab('problems'));
+  btnPgTabTeasers?.addEventListener('click', () => setPlaygroundTab('teasers'));
+  btnPgTabScratchpad?.addEventListener('click', () => setPlaygroundTab('scratchpad'));
+  btnPgBack?.addEventListener('click', () => setPlaygroundTab(activePlaygroundProblem?.kind === 'teaser' ? 'teasers' : 'problems'));
+  document.getElementById('btn-pg-daily-solve')?.addEventListener('click', () => openPlaygroundProblem(getDailyProblem()));
+  document.getElementById('btn-pg-scratchpad-jump')?.addEventListener('click', () => setPlaygroundTab('scratchpad'));
+  document.getElementById('btn-pg-surprise')?.addEventListener('click', () => {
+    const unsolved = PLAYGROUND_PROBLEMS.filter((p) => !playProgress[p.id]?.solved);
+    const pool = unsolved.length > 0 ? unsolved : PLAYGROUND_PROBLEMS;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    openPlaygroundProblem(pick);
+  });
+  btnTeaserThought?.addEventListener('click', () => teaserThinkBox?.classList.add('hidden'));
+
+  pgSearchInput?.addEventListener('input', () => {
+    pgSearchQuery = pgSearchInput.value;
+    renderProblemsGrid();
+  });
+  document.querySelectorAll<HTMLButtonElement>('.pg-diff-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      pgFilterDiff = chip.getAttribute('data-pg-diff') || 'all';
+      document.querySelectorAll<HTMLButtonElement>('.pg-diff-chip').forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle('border-brand-blue', active);
+        c.classList.toggle('bg-brand-blue/15', active);
+        c.classList.toggle('text-brand-blue-neon', active);
+        c.classList.toggle('border-brand-border', !active);
+        c.classList.toggle('text-brand-text-muted', !active);
+      });
+      renderProblemsGrid();
+    });
+  });
+  pgTopicSelect?.addEventListener('change', () => {
+    pgFilterTopic = pgTopicSelect.value;
+    renderProblemsGrid();
+  });
+  btnPgUnsolved?.addEventListener('click', () => {
+    pgFilterUnsolved = !pgFilterUnsolved;
+    btnPgUnsolved.setAttribute('aria-pressed', String(pgFilterUnsolved));
+    btnPgUnsolved.classList.toggle('border-brand-blue', pgFilterUnsolved);
+    btnPgUnsolved.classList.toggle('bg-brand-blue/15', pgFilterUnsolved);
+    btnPgUnsolved.classList.toggle('text-brand-blue-neon', pgFilterUnsolved);
+    renderProblemsGrid();
+  });
+  pgSortSelect?.addEventListener('change', () => {
+    pgSortBy = pgSortSelect.value === 'alpha' ? 'alpha' : 'difficulty';
+    renderProblemsGrid();
+  });
+
+  // Collapsible Roadmap Drawer & Unlock All
+  btnToggleRoadmap?.addEventListener('click', () => {
+    if (!progressMapDrawer) return;
+    const isHidden = progressMapDrawer.classList.toggle('hidden');
+    btnToggleRoadmap.setAttribute('aria-expanded', String(!isHidden));
+    roadmapChevron?.classList.toggle('rotate-180', !isHidden);
+  });
+  btnCloseRoadmap?.addEventListener('click', () => {
+    progressMapDrawer?.classList.add('hidden');
+    btnToggleRoadmap?.setAttribute('aria-expanded', 'false');
+    roadmapChevron?.classList.remove('rotate-180');
+  });
+  btnUnlockAll?.addEventListener('click', () => {
+    unlockAllLevels = !unlockAllLevels;
+    if (unlockAllLevels) {
+      localStorage.setItem('scicalcx_unlock_all', '1');
+      btnUnlockAll.textContent = uiStrings.relock || 'Re-lock';
+    } else {
+      localStorage.removeItem('scicalcx_unlock_all');
+      btnUnlockAll.textContent = uiStrings.unlockAll || 'Unlock all levels';
+    }
+    renderProgressMap();
+  });
+
+  // Next Challenge button on inline success card
+  btnNextChallenge?.addEventListener('click', () => {
+    const activeLesson = lessons.find(l => l.id === activeLessonId)!;
+    const nextIncomplete = activeLesson.challenges.find(c => !(completedSubChallenges[activeLessonId] || []).includes(c.subId));
+    if (nextIncomplete) {
+      switchSubChallenge(nextIncomplete.subId);
+      consoleSuccessCard?.classList.add('hidden');
+      consoleSuccessCard?.classList.remove('flex');
+      return;
+    }
+    const nextIdx = lessons.findIndex(l => l.id === activeLessonId) + 1;
+    if (nextIdx < lessons.length && isLessonUnlocked(nextIdx)) {
+      switchLesson(lessons[nextIdx].id);
+      consoleSuccessCard?.classList.add('hidden');
+      consoleSuccessCard?.classList.remove('flex');
+    }
+  });
+
+  // Copy console output
+  btnCopyOutput?.addEventListener('click', async () => {
+    const text = terminalContent.textContent || '';
+    try {
+      await navigator.clipboard.writeText(text);
+      const orig = btnCopyOutput.textContent;
+      btnCopyOutput.textContent = uiStrings.copiedOutput || 'Copied!';
+      setTimeout(() => {
+        btnCopyOutput.textContent = orig;
+      }, 1500);
+    } catch {
+      // Clipboard blocked
+    }
+  });
+
+  // Editor Font Size A- / A+
+  function updateFontSize(next: number) {
+    editorFontSize = Math.min(20, Math.max(12, next));
+    localStorage.setItem('scicalcx_editor_font', String(editorFontSize));
+    codeEditor.style.fontSize = `${editorFontSize}px`;
+    cmEditor?.setFontSize(editorFontSize);
+  }
+  document.getElementById('btn-font-dec')?.addEventListener('click', () => updateFontSize(editorFontSize - 1));
+  document.getElementById('btn-font-inc')?.addEventListener('click', () => updateFontSize(editorFontSize + 1));
 
   // Run Startup
   initWorkspace();
+
+  // Lazy-load CodeMirror 6 after first paint
+  requestAnimationFrame(() => {
+    import('../lib/editor')
+      .then(({ createCodeMirrorEditor }) => {
+        cmEditor = createCodeMirrorEditor({
+          container: cmHost,
+          initialValue: codeEditor.value,
+          language: (activeLanguage === 'c' || activeLanguage === 'cpp' ? activeLanguage : 'python'),
+          fontSize: editorFontSize,
+          onChange: (val) => {
+            codeEditor.value = val;
+            saveDraftCode(activeLessonId, activeSubId, activeLanguage, val);
+          },
+          onRun: () => btnRunCode.click(),
+        });
+        cmHost.classList.remove('hidden');
+        codeEditor.classList.add('hidden');
+        editorGutter.classList.add('hidden');
+
+        const themeObserver = new MutationObserver(() => {
+          cmEditor?.applyTheme();
+        });
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      })
+      .catch((err) => {
+        console.warn('CodeMirror fallback to textarea:', err);
+      });
+  });
 </script>

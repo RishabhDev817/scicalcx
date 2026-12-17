@@ -120,7 +120,8 @@ export const esInfo: InfoPageContent = {
         title: '2. Privacidad Matemática en el Lado del Cliente', 
         paragraphs: [
           'Las herramientas matemáticas principales de SciCalcX—incluyendo la Calculadora Científica, la Calculadora de Matrices, la Calculadora de Cálculo, el Graficador, la Calculadora Estadística y el Registro de Programador—realizan sus cálculos localmente en el navegador web donde es compatible.',
-          'Al ingresar fórmulas como "sin(45)", definir matrices 3x3 o calcular la desviación estándar de un conjunto de datos, la evaluación matemática la ejecuta localmente el motor JavaScript de tu navegador. Tus expresiones matemáticas, variables y valores numéricos nunca se envían a nuestros servidores, nunca se guardan en bases de datos remotas y jamás son inspeccionados por terceros.'
+          'Al ingresar fórmulas como "sin(45)", definir matrices 3x3 o calcular la desviación estándar de un conjunto de datos, la evaluación matemática la ejecuta localmente el motor JavaScript de tu navegador. Tus expresiones matemáticas, variables y valores numéricos nunca se envían a nuestros servidores, nunca se guardan en bases de datos remotas y jamás son inspeccionados por terceros.',
+          'El conversor de divisas carga los tipos de cambio desde un servicio externo (ExchangeRate-API, con un proveedor de respaldo). Tu importe y selecciones no se envían; el proveedor puede ver tu dirección IP como en cualquier solicitud web.'
         ]
       },
       { 

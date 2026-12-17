@@ -120,7 +120,8 @@ export const deInfo: InfoPageContent = {
         title: '2. Lokale mathematische Datenverarbeitung (Client-Side)', 
         paragraphs: [
           'Die mathematischen Kernrechner von SciCalcX – namentlich Wissenschaftlicher Rechner, Matrizen-Rechner, Analysis-Rechner, Funktionsplotter, Statistik-Rechner und Programmierer-Board – führen ihre Berechnungen lokal in Ihrem Webbrowser aus, soweit unterstützt.',
-          'Wenn Sie Rechenterme wie „sin(45)“ eingeben, Matrizen definieren oder Standardabweichungen analysieren, erfolgt die Auswertung im JavaScript-Kern Ihres Endgeräts. Ihre Gleichungen, Variablen und Zahlenreihen werden zu keinem Zeitpunkt an unsere Server gesendet oder in externen Datenbanken gespeichert.'
+          'Wenn Sie Rechenterme wie „sin(45)“ eingeben, Matrizen definieren oder Standardabweichungen analysieren, erfolgt die Auswertung im JavaScript-Kern Ihres Endgeräts. Ihre Gleichungen, Variablen und Zahlenreihen werden zu keinem Zeitpunkt an unsere Server gesendet oder in externen Datenbanken gespeichert.',
+          'Der Währungsrechner lädt Wechselkurse über einen Drittanbieter-Dienst (ExchangeRate-API sowie einen Ersatzanbieter). Ihr Betrag und Ihre Auswahl werden nicht übermittelt; der Anbieter sieht wie bei jeder Webanfrage Ihre IP-Adresse.'
         ]
       },
       { 

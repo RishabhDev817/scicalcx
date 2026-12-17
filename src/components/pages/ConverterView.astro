@@ -12,14 +12,15 @@ const { lang = 'en' } = Astro.props;
 const t = useTranslations(lang);
 
 const categories = [
-  { id: 'length', label: t('converter.cat.length') },
-  { id: 'mass', label: t('converter.cat.mass') },
-  { id: 'temperature', label: t('converter.cat.temperature') },
-  { id: 'speed', label: t('converter.cat.speed') },
-  { id: 'area', label: t('converter.cat.area') },
-  { id: 'volume', label: t('converter.cat.volume') },
-  { id: 'time', label: t('converter.cat.time') },
-  { id: 'data', label: t('converter.cat.data') },
+  { id: 'length', label: t('converter.cat.length'), icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v5M15 8v3M19 8v3"/></svg>' },
+  { id: 'currency', label: t('converter.cat.currency'), icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M14.5 9.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1 1.7 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"/></svg>' },
+  { id: 'mass', label: t('converter.cat.mass'), icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8a3 3 0 1 1 6 0M6 9h12l2 11H4L6 9z"/></svg>' },
+  { id: 'temperature', label: t('converter.cat.temperature'), icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4a2 2 0 1 1 4 0v10.5a4 4 0 1 1-4 0V4z"/></svg>' },
+  { id: 'speed', label: t('converter.cat.speed'), icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-5"/></svg>' },
+  { id: 'area', label: t('converter.cat.area'), icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg>' },
+  { id: 'volume', label: t('converter.cat.volume'), icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 3s-6 7.2-6 11a6 6 0 0 0 12 0c0-3.8-6-11-6-11z"/></svg>' },
+  { id: 'time', label: t('converter.cat.time'), icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' },
+  { id: 'data', label: t('converter.cat.data'), icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="4" width="8" height="8" rx="1"/><rect x="13" y="12" width="8" height="8" rx="1"/></svg>' },
 ];
 
 const unitNames: Record<string, string> = {
@@ -47,13 +48,41 @@ const unitNames: Record<string, string> = {
   gal: t('converter.unit.gal(US)'),
 };
 
+const curI18n = {
+  search: t('converter.cur.search'),
+  popular: t('converter.cur.popular'),
+  all: t('converter.cur.all'),
+  noMatch: t('converter.cur.noMatch'),
+  updated: t('converter.cur.updated'),
+  stale: t('converter.cur.stale'),
+  loading: t('converter.cur.loading'),
+  error: t('converter.cur.error'),
+  retry: t('converter.cur.retry'),
+  refresh: t('converter.cur.refresh'),
+  attribution: t('converter.cur.attribution'),
+  disclaimer: t('converter.cur.disclaimer'),
+};
+
 const speedMsLabel = t('converter.unit.m/s');
 const copyLabel = t('converter.copy');
 const copiedLabel = t('converter.copied');
+const hintText = t('converter.hint').replace('{example}', formatNumber(12.5, lang));
 const hasNativeDigits = Boolean(LOCALES[lang]?.nativeNu);
 const defaultInputValue = formatNumber(1, lang);
 const inputPlaceholder = formatNumber(12.5, lang);
 const defaultOutputValue = formatNumber(0.6213711922, lang);
+const quickValues = [1, 10, 100, 1000];
+const patternDefsHtml = `<defs>
+  <pattern id="pat-length" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M4 16h56M8 16v4M12 16v4M16 16v4M20 16v4M24 16v8M28 16v4M32 16v4M36 16v4M40 16v4M44 16v8M48 16v4M52 16v4M56 16v4M52 36v24M52 40h-4M52 44h-4M52 48h-7M52 52h-4M52 56h-4" stroke="currentColor" stroke-width="1.25" fill="none" stroke-linecap="round"/></pattern>
+  <pattern id="pat-currency" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="10" stroke="currentColor" stroke-width="1.25" fill="none"/><path d="M18 12v12M20.5 15.5c0-.8-1-1.5-2.5-1.5s-2.5.7-2.5 1.5 1 1.3 2.5 1.5 2.5.7 2.5 1.5-1 1.5-2.5 1.5-2.5-.7-2.5-1.5M34 38h22v14H34z" stroke="currentColor" stroke-width="1.25" fill="none" stroke-linecap="round"/><circle cx="45" cy="45" r="3" stroke="currentColor" stroke-width="1.25" fill="none"/></pattern>
+  <pattern id="pat-mass" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M14 20a4 4 0 1 1 8 0M11 22h14l2 12H9l2-12zM38 42h20M48 36v18M42 42l-4 8h8l-4-8zm12 0l-4 8h8l-4-8z" stroke="currentColor" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/></pattern>
+  <pattern id="pat-temperature" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M16 10a3 3 0 0 1 6 0v22a6 6 0 1 1-6 0V10zm6 6h4m-4 6h3m-3 6h4M42 18a3 3 0 0 1 6 0v18a5 5 0 1 1-6 0V18zm6 5h3m-3 6h3" stroke="currentColor" stroke-width="1.25" fill="none" stroke-linecap="round"/></pattern>
+  <pattern id="pat-speed" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M8 22l18-10M18 34l26-14M6 48l16-8M36 46a10 10 0 1 1 18 0m-9 0l5-6" stroke="currentColor" stroke-width="1.25" fill="none" stroke-linecap="round"/></pattern>
+  <pattern id="pat-area" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M8 8h48v48H8zM24 8v48M40 8v48M8 24h48M8 40h48" stroke="currentColor" stroke-width="1" fill="none"/><rect x="24" y="24" width="16" height="16" stroke="currentColor" stroke-width="1.75" fill="none"/></pattern>
+  <pattern id="pat-volume" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M18 12c0 0-7 10-7 15a7 7 0 0 0 14 0c0-5-7-15-7-15zM38 28h16l-2 22H40l-2-22zm2 10c3-2 5 2 8 0s4 1 6 0" stroke="currentColor" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/></pattern>
+  <pattern id="pat-time" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.25" fill="none"/><path d="M20 12v8l5 3M20 9v2M20 29v2M9 20h2M29 20h2M42 36h14l-7 10 7 10H42l7-10-7-10z" stroke="currentColor" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/></pattern>
+  <pattern id="pat-data" width="64" height="64" patternUnits="userSpaceOnUse"><rect x="8" y="8" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.25" fill="none"/><rect x="38" y="38" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.25" fill="none"/><text x="13" y="20" fill="currentColor" font-family="monospace" font-size="10">0</text><text x="43" y="50" fill="currentColor" font-family="monospace" font-size="10">1</text><text x="34" y="20" fill="currentColor" font-family="monospace" font-size="10">101</text><text x="10" y="50" fill="currentColor" font-family="monospace" font-size="10">010</text></pattern>
+</defs>`;
 ---
 
 <Layout
@@ -63,6 +92,9 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
   description={t('meta.converter.desc')}
   keywords={t('meta.converter.keywords')}
 >
+  <!-- Hidden SVG Pattern Library (one per category) -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" set:html={patternDefsHtml} />
+
   <div class="w-full max-w-4xl mx-auto space-y-6">
     <!-- Page Header -->
     <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
@@ -78,145 +110,377 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
     </div>
 
     <!-- Category Selector -->
-    <div id="category-tabs" class="flex flex-wrap gap-2" aria-label={t('converter.heading')}>
+    <div
+      id="category-tabs"
+      class="cat-bar flex md:flex-wrap gap-2 overflow-x-auto md:overflow-visible snap-x scrollbar-none pb-1"
+      aria-label={t('converter.heading')}
+    >
       {categories.map((cat, idx) => (
         <button
           type="button"
           data-category={cat.id}
           aria-pressed={idx === 0 ? 'true' : 'false'}
-          class={`cat-btn px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
+          class={`cat-btn shrink-0 snap-start min-h-[40px] inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
             idx === 0
-              ? 'bg-brand-blue text-white border-brand-blue font-semibold shadow-sm'
-              : 'bg-brand-gray-dark/60 text-brand-text-muted border-brand-border hover:text-brand-text hover:border-brand-blue/60'
+              ? 'font-medium shadow-sm'
+              : 'bg-brand-gray-dark/60 text-brand-text-muted border-brand-border hover:text-brand-text'
           }`}
         >
-          {cat.label}
+          <Fragment set:html={cat.icon} />
+          <span>{cat.label}</span>
         </button>
       ))}
     </div>
 
-    <!-- Main Converter Card -->
-    <div class="border border-brand-border bg-brand-gray-dark/60 rounded-xl p-5 sm:p-6 space-y-5 shadow-lg">
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-end">
-        <!-- Value & From -->
-        <div class="space-y-3">
-          <div class="flex flex-col gap-1.5">
-            <label for="conv-input" class="text-xs font-mono uppercase tracking-wider text-brand-text-dim">
-              {t('converter.value')}
-            </label>
-            <input
-              id="conv-input"
-              type="text"
-              inputmode="decimal"
-              autocomplete="off"
-              aria-label={t('converter.value')}
-              value={defaultInputValue}
-              placeholder={inputPlaceholder}
-              class="w-full bg-brand-black border border-brand-border rounded-lg px-3.5 py-2.5 font-mono text-base text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/30"
-            />
-          </div>
-          <div class="flex flex-col gap-1.5">
-            <label for="conv-from" class="text-xs font-mono uppercase tracking-wider text-brand-text-dim">
-              {t('converter.from')}
-            </label>
-            <select
-              id="conv-from"
-              class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2.5 font-mono text-base sm:text-sm text-brand-text focus:outline-none focus:border-brand-blue cursor-pointer"
-            ></select>
-          </div>
-        </div>
+    <!-- Main Converter Card with Themed Pattern Backdrop -->
+    <div
+      id="converter-card"
+      data-cat="length"
+      class="conv-card relative overflow-hidden rounded-2xl border border-brand-border bg-brand-gray-dark/[0.92] p-5 sm:p-6 shadow-lg"
+    >
+      <div class="conv-pattern pointer-events-none absolute inset-0" aria-hidden="true">
+        <svg class="w-full h-full">
+          <rect id="conv-pattern-rect" width="100%" height="100%" fill="url(#pat-length)" />
+        </svg>
+      </div>
 
-        <!-- Swap Button -->
-        <div class="flex justify-center md:pb-1">
-          <button
-            id="btn-swap"
-            type="button"
-            aria-label={t('converter.swap')}
-            title={t('converter.swap')}
-            class="px-3 py-2.5 rounded-lg border border-brand-border bg-brand-gray-light/60 text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors font-mono text-sm cursor-pointer"
-          >
-            ⇄
-          </button>
-        </div>
+      <svg
+        id="conv-bg-glyph"
+        class="pointer-events-none absolute -top-4 -right-4 w-40 h-40 opacity-[0.06]"
+        style="color: var(--cat-accent);"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 8h18v8H3zM7 8v3M11 8v5M15 8v3M19 8v3" />
+      </svg>
 
-        <!-- Result & To -->
-        <div class="space-y-3">
-          <div class="flex flex-col gap-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono uppercase tracking-wider text-brand-text-dim">
-                {t('converter.result')}
-              </span>
-              <div class="flex items-center gap-1.5">
-                {hasNativeDigits && (
-                  <button
-                    id="btn-native-digits"
-                    type="button"
-                    aria-pressed="false"
-                    class="text-xs font-mono px-2 py-0.5 rounded border border-brand-border bg-brand-gray-light/60 text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors cursor-pointer"
-                  >
-                    {t('converter.nativeDigits')}
-                  </button>
-                )}
-                <button
-                  id="btn-copy-result"
-                  type="button"
-                  class="text-xs font-mono px-2 py-0.5 rounded border border-brand-border bg-brand-gray-light/60 text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors cursor-pointer"
-                >
-                  {copyLabel}
-                </button>
-              </div>
+      <!-- Card Content -->
+      <div class="relative z-10 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-stretch gap-4">
+          <!-- FROM Panel -->
+          <div class="flex flex-col gap-2 min-w-0">
+            <div class="h-6 flex items-center">
+              <label id="label-from" for="conv-input" class="text-xs font-mono text-brand-text-muted">
+                {t('converter.from')}
+              </label>
             </div>
             <div
-              class="w-full bg-brand-black/80 border border-brand-border rounded-lg px-3.5 py-2.5 font-mono text-base font-bold text-brand-blue-neon flex items-baseline justify-between gap-2 min-h-[46px]"
-              aria-live="polite"
+              id="conv-input-box"
+              class="h-16 rounded-xl border border-brand-border bg-brand-black px-4 flex items-center gap-2 focus-within:border-[color:var(--cat-accent)]"
             >
-              <span id="conv-output" class="truncate">{defaultOutputValue}</span>
-              <span id="conv-output-unit" class="text-xs font-normal text-brand-text-muted shrink-0">mi</span>
+              <input
+                id="conv-input"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-label={t('converter.value')}
+                value={defaultInputValue}
+                placeholder={inputPlaceholder}
+                class="w-full min-w-0 bg-transparent font-mono text-2xl sm:text-3xl leading-none text-brand-text placeholder-brand-text-dim focus:outline-none"
+              />
+              <button
+                id="btn-clear-input"
+                type="button"
+                aria-label={t('converter.clear')}
+                title={t('converter.clear')}
+                class="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-brand-text-dim hover:text-brand-text hover:bg-brand-gray-light transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+              </button>
             </div>
-            <div id="conv-readable" class="text-[11px] font-mono text-brand-text-muted min-h-[16px]"></div>
+            <select
+              id="conv-from"
+              aria-label={t('converter.from')}
+              class="h-12 w-full rounded-lg border border-brand-border bg-brand-black px-3 font-mono text-base sm:text-sm text-brand-text cursor-pointer"
+            ></select>
+            <button
+              id="cur-from-btn"
+              type="button"
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="cur-picker-listbox"
+              aria-label={t('converter.from')}
+              class="hidden h-12 w-full rounded-lg border border-brand-border bg-brand-black px-3 font-mono text-base sm:text-sm text-brand-text cursor-pointer items-center justify-between gap-2 text-left"
+            >
+              <span id="cur-from-label" class="truncate">USD</span>
+              <svg class="w-4 h-4 shrink-0 text-brand-text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+            </button>
           </div>
-          <div class="flex flex-col gap-1.5">
-            <label for="conv-to" class="text-xs font-mono uppercase tracking-wider text-brand-text-dim">
-              {t('converter.to')}
-            </label>
+
+          <!-- Swap Button -->
+          <div class="flex items-center justify-center md:pt-8 md:pb-1">
+            <button
+              id="btn-swap"
+              type="button"
+              aria-label={t('converter.swap')}
+              title={t('converter.swap')}
+              class="w-11 h-11 rounded-full border border-brand-border bg-brand-black text-brand-text-muted hover:text-brand-text hover:border-[color:var(--cat-accent)] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <svg id="swap-icon" class="w-5 h-5 rotate-90 md:rotate-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16l-4-4 4-4M3 12h18M17 8l4 4-4 4" /></svg>
+            </button>
+          </div>
+
+          <!-- TO Panel -->
+          <div class="flex flex-col gap-2 min-w-0">
+            <div class="h-6 flex items-center">
+              <span id="label-to" class="text-xs font-mono text-brand-text-muted">
+                {t('converter.to')}
+              </span>
+            </div>
+            <div
+              id="conv-output-box"
+              class="h-16 rounded-xl border border-brand-border bg-brand-black px-4 flex items-center gap-2 transition-colors"
+            >
+              <div
+                id="conv-output"
+                aria-live="polite"
+                title={defaultOutputValue}
+                class="w-full min-w-0 truncate font-mono text-2xl sm:text-3xl leading-none font-bold text-[color:var(--cat-accent)]"
+              >
+                {defaultOutputValue}
+              </div>
+              <span id="conv-output-unit" class="text-xs font-mono text-brand-text-muted shrink-0">mi</span>
+              <button
+                id="btn-copy-result"
+                type="button"
+                aria-label={copyLabel}
+                title={copyLabel}
+                class="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-light transition-colors cursor-pointer"
+              >
+                <svg id="copy-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                <svg id="copied-icon" class="w-4 h-4 hidden text-[color:var(--cat-accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+              </button>
+            </div>
             <select
               id="conv-to"
-              class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2.5 font-mono text-base sm:text-sm text-brand-text focus:outline-none focus:border-brand-blue cursor-pointer"
+              aria-label={t('converter.to')}
+              class="h-12 w-full rounded-lg border border-brand-border bg-brand-black px-3 font-mono text-base sm:text-sm text-brand-text cursor-pointer"
             ></select>
+            <button
+              id="cur-to-btn"
+              type="button"
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="cur-picker-listbox"
+              aria-label={t('converter.to')}
+              class="hidden h-12 w-full rounded-lg border border-brand-border bg-brand-black px-3 font-mono text-base sm:text-sm text-brand-text cursor-pointer items-center justify-between gap-2 text-left"
+            >
+              <span id="cur-to-label" class="truncate">EUR</span>
+              <svg class="w-4 h-4 shrink-0 text-brand-text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Invalid Input Hint -->
+        <p id="conv-hint" class="hidden text-xs font-mono text-brand-red text-center">{hintText}</p>
+
+        <!-- Formula Line, Readable Line, Native Toggle & Quick Value Chips -->
+        <div class="pt-3 border-t border-brand-border/40 flex flex-col items-center gap-2.5 text-center">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span id="conv-formula" class="text-xs font-mono text-brand-text-muted"></span>
+            {hasNativeDigits && (
+              <button
+                id="btn-native-digits"
+                type="button"
+                aria-pressed="false"
+                class="text-xs font-mono px-2.5 py-1 rounded-md border border-brand-border bg-brand-black text-brand-text-muted hover:text-brand-text transition-colors cursor-pointer"
+              >
+                {t('converter.nativeDigits')}
+              </button>
+            )}
+          </div>
+          <div id="conv-readable" class="text-xs font-mono text-brand-text-dim min-h-[16px]"></div>
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            {quickValues.map((qv) => (
+              <button
+                type="button"
+                data-quick-val={qv}
+                class="quick-val-btn min-h-[36px] px-3 py-1 rounded-full border border-brand-border bg-brand-black/80 text-xs font-mono text-brand-text-muted hover:text-brand-text hover:border-[color:var(--cat-accent)] transition-colors cursor-pointer"
+              >
+                {formatNumber(qv, lang)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Currency Status, Freshness, Refresh, Attribution & Disclaimer -->
+        <div id="cur-meta-bar" class="hidden pt-3 border-t border-brand-border/40 space-y-2 text-center">
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-brand-text-muted" aria-live="polite">
+            <span id="cur-freshness-text"></span>
+            <button
+              id="btn-cur-refresh"
+              type="button"
+              aria-label={t('converter.cur.refresh')}
+              title={t('converter.cur.refresh')}
+              class="w-7 h-7 rounded-md border border-brand-border bg-brand-black text-brand-text-muted hover:text-brand-text disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6" /><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>
+            </button>
+          </div>
+          <div id="cur-stale-banner" class="hidden rounded-lg border border-brand-orange/40 bg-brand-orange/10 px-3 py-2 text-xs font-mono text-brand-orange flex flex-wrap items-center justify-center gap-2">
+            <span id="cur-stale-text"></span>
+            <button id="btn-cur-retry" type="button" class="underline font-semibold cursor-pointer">
+              {t('converter.cur.retry')}
+            </button>
+          </div>
+          <div class="text-xs text-brand-text-dim space-y-1">
+            <div id="cur-attribution"></div>
+            <p>{t('converter.cur.disclaimer')}</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Common Conversions Table -->
-    <div class="border border-brand-border bg-brand-gray-dark/40 rounded-xl p-5 space-y-3">
+    <!-- Common Conversions Cards Grid -->
+    <div class="space-y-3">
       <h2 class="text-xs font-mono uppercase tracking-wider text-brand-text-muted font-semibold">
         {t('converter.common')}
       </h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left font-mono text-xs">
-          <tbody id="common-conversions-body" class="divide-y divide-brand-border/40">
-          </tbody>
-        </table>
-      </div>
+      <div id="common-conversions-grid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5"></div>
     </div>
   </div>
 
-  <script define:vars={{ unitNames, speedMsLabel, copyLabel, copiedLabel }} is:inline>
-    window.__CONVERTER_I18N__ = { unitNames, speedMsLabel, copyLabel, copiedLabel };
+  <!-- Searchable Currency Picker (Desktop popover / Mobile bottom sheet) -->
+  <div id="cur-picker-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 md:bg-black/30">
+    <div
+      id="cur-picker-panel"
+      class="fixed inset-x-0 bottom-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-full md:max-w-md max-h-[70vh] md:max-h-[26rem] bg-brand-gray-dark border-t md:border border-brand-border rounded-t-2xl md:rounded-xl shadow-2xl flex flex-col overflow-hidden"
+    >
+      <div class="p-3 border-b border-brand-border flex items-center gap-2">
+        <input
+          id="cur-search-input"
+          type="text"
+          autocomplete="off"
+          placeholder={t('converter.cur.search')}
+          aria-label={t('converter.cur.search')}
+          class="w-full h-10 rounded-lg border border-brand-border bg-brand-black px-3 font-mono text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-green"
+        />
+        <button
+          id="cur-picker-close"
+          type="button"
+          aria-label="Close"
+          class="w-9 h-9 shrink-0 rounded-lg border border-brand-border text-brand-text-muted hover:text-brand-text flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="cur-picker-listbox" role="listbox" tabindex="-1" class="flex-1 overflow-y-auto p-2 space-y-1 max-h-72 font-mono text-xs"></div>
+    </div>
+  </div>
+
+  <style>
+    .conv-card {
+      --cat-accent: var(--color-brand-blue);
+    }
+    .conv-card[data-cat="length"],
+    .conv-card[data-cat="volume"] {
+      --cat-accent: var(--color-brand-blue);
+    }
+    .conv-card[data-cat="currency"],
+    .conv-card[data-cat="area"] {
+      --cat-accent: var(--color-brand-green);
+    }
+    .conv-card[data-cat="mass"],
+    .conv-card[data-cat="time"] {
+      --cat-accent: var(--color-brand-orange);
+    }
+    .conv-card[data-cat="temperature"] {
+      --cat-accent: var(--color-brand-red);
+    }
+    .conv-card[data-cat="speed"],
+    .conv-card[data-cat="data"] {
+      --cat-accent: var(--color-brand-teal);
+    }
+
+    .conv-pattern {
+      color: var(--cat-accent);
+      opacity: 0.07;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+      transition: opacity 250ms ease;
+    }
+    :global(html.light) .conv-pattern {
+      opacity: 0.1;
+    }
+    .conv-pattern.is-fading {
+      opacity: 0 !important;
+    }
+
+    .cat-bar {
+      -webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%);
+      mask-image: linear-gradient(to right, black 88%, transparent 100%);
+    }
+    @media (min-width: 768px) {
+      .cat-bar {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+
+    .conv-card :is(input, select, button):focus-visible {
+      outline: 2px solid var(--cat-accent);
+      outline-offset: 2px;
+    }
+
+    @keyframes conv-pulse {
+      0% {
+        background-color: color-mix(in srgb, var(--cat-accent) 12%, var(--color-brand-black));
+      }
+      100% {
+        background-color: var(--color-brand-black);
+      }
+    }
+    .result-flash {
+      animation: conv-pulse 300ms ease-out;
+    }
+
+    @keyframes cur-shimmer {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    .cur-loading-box {
+      animation: cur-shimmer 1.1s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .conv-pattern,
+      #swap-icon {
+        transition: none !important;
+      }
+      .result-flash,
+      .cur-loading-box {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <script define:vars={{ unitNames, speedMsLabel, copyLabel, copiedLabel, curI18n }} is:inline>
+    window.__CONVERTER_I18N__ = { unitNames, speedMsLabel, copyLabel, copiedLabel, curI18n };
   </script>
 
   <script>
     import { CATEGORIES, convert, type UnitCategory } from '../../lib/units';
     import { LOCALES, formatNumber, formatReadable, parseLocalizedNumber } from '../../lib/numfmt';
+    import type { RateTable } from '../../lib/rates';
+
+    type AllCategory = UnitCategory | 'currency';
 
     interface CategoryDefaults {
       defaultFrom: string;
       defaultTo: string;
       common: [number, string, string][];
+      glyphPath: string;
+      accentVar: string;
     }
 
-    const CATEGORY_DEFAULTS: Record<UnitCategory, CategoryDefaults> = {
+    const CATEGORY_DEFAULTS: Record<AllCategory, CategoryDefaults> = {
       length: {
         defaultFrom: 'km',
         defaultTo: 'mi',
@@ -227,6 +491,15 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
           [1, 'm', 'ft'],
           [1, 'in', 'cm'],
         ],
+        glyphPath: 'M3 8h18v8H3zM7 8v3M11 8v5M15 8v3M19 8v3',
+        accentVar: 'var(--color-brand-blue)',
+      },
+      currency: {
+        defaultFrom: 'USD',
+        defaultTo: 'EUR',
+        common: [],
+        glyphPath: 'M12 6v12M14.5 9.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1 1.7 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+        accentVar: 'var(--color-brand-green)',
       },
       mass: {
         defaultFrom: 'kg',
@@ -238,6 +511,8 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
           [1, 't', 'kg'],
           [100, 'g', 'oz'],
         ],
+        glyphPath: 'M9 8a3 3 0 1 1 6 0M6 9h12l2 11H4L6 9z',
+        accentVar: 'var(--color-brand-orange)',
       },
       temperature: {
         defaultFrom: 'C',
@@ -249,6 +524,8 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
           [0, 'K', 'C'],
           [25, 'C', 'K'],
         ],
+        glyphPath: 'M10 4a2 2 0 1 1 4 0v10.5a4 4 0 1 1-4 0V4z',
+        accentVar: 'var(--color-brand-red)',
       },
       speed: {
         defaultFrom: 'kmh',
@@ -260,6 +537,8 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
           [1, 'kn', 'kmh'],
           [10, 'ms', 'mph'],
         ],
+        glyphPath: 'M4 16a8 8 0 1 1 16 0M12 16l4-5',
+        accentVar: 'var(--color-brand-teal)',
       },
       area: {
         defaultFrom: 'm2',
@@ -271,6 +550,8 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
           [1, 'km2', 'ha'],
           [1, 'ft2', 'cm2'],
         ],
+        glyphPath: 'M4 4h16v16H4zM12 4v16M4 12h16',
+        accentVar: 'var(--color-brand-green)',
       },
       volume: {
         defaultFrom: 'l',
@@ -282,6 +563,8 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
           [1, 'm3', 'l'],
           [1, 'tbsp', 'ml'],
         ],
+        glyphPath: 'M12 3s-6 7.2-6 11a6 6 0 0 0 12 0c0-3.8-6-11-6-11z',
+        accentVar: 'var(--color-brand-blue)',
       },
       time: {
         defaultFrom: 'h',
@@ -293,6 +576,8 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
           [1, 'week', 'day'],
           [1000, 'ms', 's'],
         ],
+        glyphPath: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+        accentVar: 'var(--color-brand-orange)',
       },
       data: {
         defaultFrom: 'GB',
@@ -304,6 +589,8 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
           [1, 'MiB', 'KB'],
           [1, 'KB', 'B'],
         ],
+        glyphPath: 'M3 4h8v8H3zM13 12h8v8h-8z',
+        accentVar: 'var(--color-brand-teal)',
       },
     };
 
@@ -313,29 +600,83 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
         speedMsLabel: string;
         copyLabel: string;
         copiedLabel: string;
+        curI18n: Record<string, string>;
       };
     }).__CONVERTER_I18N__;
 
     const pageLang = document.documentElement.lang || 'en';
-    const hasNativeSupport = Boolean(LOCALES[pageLang]?.nativeNu);
+    const localeCfg = LOCALES[pageLang] ?? LOCALES.en;
+    const hasNativeSupport = Boolean(localeCfg.nativeNu);
     const NATIVE_STORAGE_KEY = 'scicalcx_native_digits';
     const CAT_STORAGE_KEY = 'scicalcx_conv_cat';
+    const CUR_PAIR_STORAGE_KEY = 'scicalcx_cur_pair';
     let useNativeDigits = hasNativeSupport && localStorage.getItem(NATIVE_STORAGE_KEY) === '1';
 
+    const cardEl = document.getElementById('converter-card') as HTMLElement;
+    const patternLayer = cardEl.querySelector('.conv-pattern') as HTMLElement;
+    const patternRect = document.getElementById('conv-pattern-rect') as unknown as SVGRectElement;
+    const bgGlyph = document.getElementById('conv-bg-glyph') as unknown as SVGSVGElement;
+
+    const inputBox = document.getElementById('conv-input-box') as HTMLElement;
     const inputEl = document.getElementById('conv-input') as HTMLInputElement;
+    const clearBtn = document.getElementById('btn-clear-input') as HTMLButtonElement;
     const fromEl = document.getElementById('conv-from') as HTMLSelectElement;
     const toEl = document.getElementById('conv-to') as HTMLSelectElement;
+    const curFromBtn = document.getElementById('cur-from-btn') as HTMLButtonElement;
+    const curToBtn = document.getElementById('cur-to-btn') as HTMLButtonElement;
+    const curFromLabel = document.getElementById('cur-from-label') as HTMLElement;
+    const curToLabel = document.getElementById('cur-to-label') as HTMLElement;
+
+    const outputBox = document.getElementById('conv-output-box') as HTMLElement;
     const outputEl = document.getElementById('conv-output') as HTMLElement;
     const outputUnitEl = document.getElementById('conv-output-unit') as HTMLElement;
+    const hintEl = document.getElementById('conv-hint') as HTMLElement;
+    const formulaEl = document.getElementById('conv-formula') as HTMLElement;
     const readableEl = document.getElementById('conv-readable') as HTMLElement;
     const nativeBtn = document.getElementById('btn-native-digits') as HTMLButtonElement | null;
     const swapBtn = document.getElementById('btn-swap') as HTMLButtonElement;
+    const swapIcon = document.getElementById('swap-icon') as unknown as SVGSVGElement;
     const copyBtn = document.getElementById('btn-copy-result') as HTMLButtonElement;
-    const commonBody = document.getElementById('common-conversions-body') as HTMLElement;
+    const copyIcon = document.getElementById('copy-icon') as unknown as SVGSVGElement;
+    const copiedIcon = document.getElementById('copied-icon') as unknown as SVGSVGElement;
+    const commonGrid = document.getElementById('common-conversions-grid') as HTMLElement;
     const catButtons = document.querySelectorAll<HTMLButtonElement>('.cat-btn');
+    const quickBtns = document.querySelectorAll<HTMLButtonElement>('.quick-val-btn');
 
-    let currentCategory: UnitCategory = 'length';
+    const curMetaBar = document.getElementById('cur-meta-bar') as HTMLElement;
+    const curFreshnessText = document.getElementById('cur-freshness-text') as HTMLElement;
+    const curRefreshBtn = document.getElementById('btn-cur-refresh') as HTMLButtonElement;
+    const curStaleBanner = document.getElementById('cur-stale-banner') as HTMLElement;
+    const curStaleText = document.getElementById('cur-stale-text') as HTMLElement;
+    const curRetryBtn = document.getElementById('btn-cur-retry') as HTMLButtonElement;
+    const curAttribution = document.getElementById('cur-attribution') as HTMLElement;
+
+    const pickerBackdrop = document.getElementById('cur-picker-backdrop') as HTMLElement;
+    const pickerSearch = document.getElementById('cur-search-input') as HTMLInputElement;
+    const pickerListbox = document.getElementById('cur-picker-listbox') as HTMLElement;
+    const pickerClose = document.getElementById('cur-picker-close') as HTMLButtonElement;
+
+    let currentCategory: AllCategory = 'length';
     let lastPlainResult = '';
+    let lastDisplayedText = '';
+    let swapRotated = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Currency state (loaded dynamically when Currency is selected)
+    let curFromCode = 'USD';
+    let curToCode = 'EUR';
+    let rateTable: RateTable | null = null;
+    let curLoading = false;
+    let lastFetchTime = 0;
+    let pickerTargetSide: 'from' | 'to' | null = null;
+    let activeOptionIdx = -1;
+    let pickerOptionEls: HTMLButtonElement[] = [];
+    let currenciesMod: typeof import('../../lib/currencies') | null = null;
+    let ratesMod: typeof import('../../lib/rates') | null = null;
+
+    function activeLocaleTag(): string {
+      return useNativeDigits && localeCfg.nativeNu ? `${localeCfg.locale}-u-nu-${localeCfg.nativeNu}` : localeCfg.locale;
+    }
 
     function unitSymbol(id: string, category: UnitCategory): string {
       if (category === 'speed' && id === 'ms') return 'm/s';
@@ -352,11 +693,507 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
     function syncNativeToggleUI() {
       if (!nativeBtn) return;
       nativeBtn.setAttribute('aria-pressed', useNativeDigits ? 'true' : 'false');
-      nativeBtn.className = `text-xs font-mono px-2 py-0.5 rounded border transition-colors cursor-pointer ${
+      nativeBtn.className = `text-xs font-mono px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
         useNativeDigits
-          ? 'border-brand-blue bg-brand-blue text-white font-semibold'
-          : 'border-brand-border bg-brand-gray-light/60 text-brand-text-muted hover:text-brand-text hover:border-brand-blue'
+          ? 'border-[color:var(--cat-accent)] bg-[color:var(--cat-accent)] text-brand-black light:text-white font-medium'
+          : 'border-brand-border bg-brand-black text-brand-text-muted hover:text-brand-text'
       }`;
+    }
+
+    function syncQuickButtons() {
+      quickBtns.forEach((btn) => {
+        const raw = Number(btn.dataset.quickVal);
+        if (Number.isFinite(raw)) {
+          btn.textContent = formatNumber(raw, pageLang, { native: useNativeDigits });
+        }
+      });
+    }
+
+    function formatCurrencyValue(val: number, code: string): string {
+      if (!currenciesMod) return String(val);
+      const baseDigits = currenciesMod.currencyDigits(code);
+      const maxDigits = Math.abs(val) > 0 && Math.abs(val) < 1 && baseDigits === 2 ? 4 : baseDigits;
+      try {
+        return new Intl.NumberFormat(activeLocaleTag(), {
+          style: 'currency',
+          currency: code,
+          maximumFractionDigits: maxDigits,
+        }).format(val);
+      } catch {
+        return `${formatNumber(val, pageLang, { native: useNativeDigits })} ${code}`;
+      }
+    }
+
+    function formatRelativeUpdated(updatedAt: number): string {
+      const diffSec = Math.round((updatedAt - Date.now()) / 1000);
+      const absSec = Math.abs(diffSec);
+      try {
+        const rtf = new Intl.RelativeTimeFormat(localeCfg.locale, { numeric: 'auto' });
+        if (absSec < 60) return rtf.format(diffSec, 'second');
+        const diffMin = Math.round(diffSec / 60);
+        if (Math.abs(diffMin) < 60) return rtf.format(diffMin, 'minute');
+        const diffHr = Math.round(diffMin / 60);
+        if (Math.abs(diffHr) < 24) return rtf.format(diffHr, 'hour');
+        return rtf.format(Math.round(diffHr / 24), 'day');
+      } catch {
+        return new Date(updatedAt).toLocaleDateString(localeCfg.locale);
+      }
+    }
+
+    function syncCurrencyButtons() {
+      if (!currenciesMod) return;
+      const fFlag = currenciesMod.flag(curFromCode);
+      const tFlag = currenciesMod.flag(curToCode);
+      const fName = currenciesMod.currencyName(curFromCode, pageLang);
+      const tName = currenciesMod.currencyName(curToCode, pageLang);
+      curFromLabel.textContent = `${fFlag ? fFlag + ' ' : ''}${curFromCode}  ${fName}`;
+      curToLabel.textContent = `${tFlag ? tFlag + ' ' : ''}${curToCode}  ${tName}`;
+    }
+
+    function saveCurrencyPair() {
+      try {
+        localStorage.setItem(CUR_PAIR_STORAGE_KEY, JSON.stringify([curFromCode, curToCode]));
+      } catch {
+        // Storage blocked
+      }
+    }
+
+    function renderCurrencyMeta() {
+      if (currentCategory !== 'currency') {
+        curMetaBar.classList.add('hidden');
+        return;
+      }
+      curMetaBar.classList.remove('hidden');
+
+      if (curLoading) {
+        curFreshnessText.textContent = i18n.curI18n.loading;
+        curFreshnessText.removeAttribute('title');
+        curStaleBanner.classList.add('hidden');
+        curAttribution.textContent = '';
+        outputBox.classList.add('cur-loading-box');
+        return;
+      }
+
+      outputBox.classList.remove('cur-loading-box');
+
+      if (!rateTable) {
+        curFreshnessText.textContent = i18n.curI18n.error;
+        curStaleBanner.classList.remove('hidden');
+        curStaleText.textContent = i18n.curI18n.error;
+        return;
+      }
+
+      const fullDate = new Date(rateTable.updatedAt).toLocaleString(localeCfg.locale);
+      const rel = formatRelativeUpdated(rateTable.updatedAt);
+      curFreshnessText.textContent = i18n.curI18n.updated.replace('{time}', rel);
+      curFreshnessText.setAttribute('title', fullDate);
+
+      const isOldCache = rateTable.source === 'cache' && Date.now() - rateTable.updatedAt > 24 * 60 * 60 * 1000;
+      if (rateTable.source === 'builtin' || isOldCache) {
+        const shortDate = new Date(rateTable.updatedAt).toLocaleDateString(localeCfg.locale);
+        curStaleText.textContent = i18n.curI18n.stale.replace('{date}', shortDate);
+        curStaleBanner.classList.remove('hidden');
+      } else {
+        curStaleBanner.classList.add('hidden');
+      }
+
+      curAttribution.textContent = '';
+      if (rateTable.source === 'er-api') {
+        curAttribution.appendChild(document.createTextNode(`${i18n.curI18n.attribution} `));
+        const a = document.createElement('a');
+        a.href = 'https://www.exchangerate-api.com';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'underline hover:text-brand-text';
+        a.textContent = 'ExchangeRate-API';
+        curAttribution.appendChild(a);
+      } else if (rateTable.source === 'currency-api') {
+        curAttribution.textContent = `${i18n.curI18n.attribution} fawazahmed0/currency-api`;
+      }
+    }
+
+    function renderCommonCards(category: AllCategory) {
+      commonGrid.textContent = '';
+
+      if (category === 'currency') {
+        if (!rateTable || !currenciesMod || !ratesMod) return;
+        const targets = currenciesMod.POPULAR.filter((c) => c !== curFromCode && rateTable!.rates[c] > 0).slice(0, 6);
+        for (const toCode of targets) {
+          const res = ratesMod.convertCurrency(100, curFromCode, toCode, rateTable);
+          if (!Number.isFinite(res)) continue;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className =
+            'rounded-xl border border-brand-border bg-brand-gray-dark/60 hover:border-[color:var(--cat-accent)] px-3.5 py-2.5 text-left font-mono transition-colors cursor-pointer flex flex-col gap-0.5 min-w-0';
+
+          const top = document.createElement('span');
+          top.className = 'text-xs text-brand-text-muted truncate';
+          top.textContent = `${formatNumber(100, pageLang, { native: useNativeDigits })} ${curFromCode}`;
+
+          const bottom = document.createElement('span');
+          bottom.className = 'text-sm font-semibold text-brand-text truncate';
+          bottom.textContent = formatCurrencyValue(res, toCode);
+
+          card.appendChild(top);
+          card.appendChild(bottom);
+          card.addEventListener('click', () => {
+            curToCode = toCode;
+            saveCurrencyPair();
+            syncCurrencyButtons();
+            inputEl.value = formatNumber(100, pageLang, { native: useNativeDigits });
+            updateResult();
+          });
+          commonGrid.appendChild(card);
+        }
+        return;
+      }
+
+      const rows = CATEGORY_DEFAULTS[category].common;
+      for (const [val, from, to] of rows) {
+        const res = convert(val, from, to, category);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className =
+          'rounded-xl border border-brand-border bg-brand-gray-dark/60 hover:border-[color:var(--cat-accent)] px-3.5 py-2.5 text-left font-mono transition-colors cursor-pointer flex flex-col gap-0.5 min-w-0';
+
+        const top = document.createElement('span');
+        top.className = 'text-xs text-brand-text-muted truncate';
+        top.textContent = `${formatNumber(val, pageLang, { native: useNativeDigits })} ${unitSymbol(from, category)}`;
+
+        const bottom = document.createElement('span');
+        bottom.className = 'text-sm font-semibold text-brand-text truncate';
+        bottom.textContent = `${formatNumber(res, pageLang, { native: useNativeDigits })} ${unitSymbol(to, category)}`;
+
+        card.appendChild(top);
+        card.appendChild(bottom);
+
+        card.addEventListener('click', () => {
+          fromEl.value = from;
+          toEl.value = to;
+          inputEl.value = formatNumber(val, pageLang, { native: useNativeDigits });
+          updateResult();
+        });
+
+        commonGrid.appendChild(card);
+      }
+    }
+
+    function updateFormulaLine() {
+      if (currentCategory === 'currency') {
+        if (!rateTable || !ratesMod) {
+          formulaEl.textContent = '';
+          return;
+        }
+        const fwd = ratesMod.convertCurrency(1, curFromCode, curToCode, rateTable);
+        const inv = ratesMod.convertCurrency(1, curToCode, curFromCode, rateTable);
+        const nf = new Intl.NumberFormat(activeLocaleTag(), { maximumSignificantDigits: 5 });
+        formulaEl.textContent = `1 ${curFromCode} = ${nf.format(fwd)} ${curToCode} · 1 ${curToCode} = ${nf.format(inv)} ${curFromCode}`;
+        return;
+      }
+
+      const fromUnit = fromEl.value;
+      const toUnit = toEl.value;
+      const unitConv = convert(1, fromUnit, toUnit, currentCategory);
+      const lhs = `${formatNumber(1, pageLang, { native: useNativeDigits })} ${unitSymbol(fromUnit, currentCategory)}`;
+      const rhs = `${formatNumber(unitConv, pageLang, { native: useNativeDigits })} ${unitSymbol(toUnit, currentCategory)}`;
+      formulaEl.textContent = `${lhs} = ${rhs}`;
+    }
+
+    function flashResult() {
+      if (reducedMotion) return;
+      outputBox.classList.remove('result-flash');
+      void outputBox.offsetWidth;
+      outputBox.classList.add('result-flash');
+    }
+
+    function updateResult() {
+      if (currentCategory === 'currency') {
+        outputUnitEl.textContent = curToCode;
+        updateFormulaLine();
+
+        const num = parseLocalizedNumber(inputEl.value, pageLang);
+        if (Number.isNaN(num)) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          inputBox.classList.add('border-brand-red');
+          hintEl.classList.remove('hidden');
+          outputEl.textContent = '—';
+          outputEl.title = '—';
+          outputEl.classList.remove('text-[color:var(--cat-accent)]');
+          outputEl.classList.add('text-brand-text-muted');
+          readableEl.textContent = '';
+          lastPlainResult = '';
+          lastDisplayedText = '—';
+          return;
+        }
+
+        inputEl.removeAttribute('aria-invalid');
+        inputBox.classList.remove('border-brand-red');
+        hintEl.classList.add('hidden');
+
+        if (!rateTable || !ratesMod || !currenciesMod) {
+          outputEl.textContent = '—';
+          outputEl.title = '—';
+          readableEl.textContent = '';
+          lastPlainResult = '';
+          return;
+        }
+
+        const converted = ratesMod.convertCurrency(num, curFromCode, curToCode, rateTable);
+        if (!Number.isFinite(converted)) {
+          outputEl.textContent = '—';
+          outputEl.title = '—';
+          readableEl.textContent = '';
+          lastPlainResult = '';
+          return;
+        }
+
+        const formatted = formatCurrencyValue(converted, curToCode);
+        const digits = Math.abs(converted) > 0 && Math.abs(converted) < 1 && currenciesMod.currencyDigits(curToCode) === 2
+          ? 4
+          : currenciesMod.currencyDigits(curToCode);
+        const plainNum = Number(converted.toFixed(digits));
+
+        outputEl.classList.add('text-[color:var(--cat-accent)]');
+        outputEl.classList.remove('text-brand-text-muted');
+        outputEl.textContent = formatted;
+        outputEl.title = formatted;
+        readableEl.textContent = formatReadable(converted, pageLang);
+        lastPlainResult = `${plainNum} ${curToCode}`;
+
+        if (formatted !== lastDisplayedText) {
+          lastDisplayedText = formatted;
+          flashResult();
+        }
+        return;
+      }
+
+      const toUnit = toEl.value;
+      const toSym = unitSymbol(toUnit, currentCategory);
+      outputUnitEl.textContent = toSym;
+      updateFormulaLine();
+
+      const num = parseLocalizedNumber(inputEl.value, pageLang);
+      if (Number.isNaN(num)) {
+        inputEl.setAttribute('aria-invalid', 'true');
+        inputBox.classList.add('border-brand-red');
+        hintEl.classList.remove('hidden');
+        outputEl.textContent = '—';
+        outputEl.title = '—';
+        outputEl.classList.remove('text-[color:var(--cat-accent)]');
+        outputEl.classList.add('text-brand-text-muted');
+        readableEl.textContent = '';
+        lastPlainResult = '';
+        lastDisplayedText = '—';
+        return;
+      }
+
+      inputEl.removeAttribute('aria-invalid');
+      inputBox.classList.remove('border-brand-red');
+      hintEl.classList.add('hidden');
+
+      const converted = convert(num, fromEl.value, toUnit, currentCategory);
+      if (!Number.isFinite(converted)) {
+        outputEl.textContent = '—';
+        outputEl.title = '—';
+        readableEl.textContent = '';
+        lastPlainResult = '';
+        return;
+      }
+
+      const formatted = formatNumber(converted, pageLang, { native: useNativeDigits });
+      outputEl.classList.add('text-[color:var(--cat-accent)]');
+      outputEl.classList.remove('text-brand-text-muted');
+      outputEl.textContent = formatted;
+      outputEl.title = formatted;
+      readableEl.textContent = formatReadable(converted, pageLang);
+      lastPlainResult = `${converted} ${toSym}`;
+
+      if (formatted !== lastDisplayedText) {
+        lastDisplayedText = formatted;
+        flashResult();
+      }
+    }
+
+    async function ensureCurrencyLoaded(force = false) {
+      if (force) {
+        const elapsed = Date.now() - lastFetchTime;
+        if (elapsed < 30000) return;
+      }
+      curLoading = true;
+      renderCurrencyMeta();
+
+      try {
+        if (!currenciesMod) currenciesMod = await import('../../lib/currencies');
+        if (!ratesMod) ratesMod = await import('../../lib/rates');
+
+        if (force) {
+          lastFetchTime = Date.now();
+          curRefreshBtn.disabled = true;
+          curRefreshBtn.title = 'Wait 30s before refreshing again';
+          setTimeout(() => {
+            curRefreshBtn.disabled = false;
+            curRefreshBtn.title = i18n.curI18n.refresh;
+          }, 30000);
+        }
+
+        rateTable = await ratesMod.getRates({ force });
+
+        // Restore or pick default pair validated against rateTable
+        const [defFrom, defTo] = currenciesMod.defaultCurrencyPair(pageLang, navigator.language);
+        let nextFrom = defFrom;
+        let nextTo = defTo;
+        try {
+          const savedRaw = localStorage.getItem(CUR_PAIR_STORAGE_KEY);
+          if (savedRaw) {
+            const parsed = JSON.parse(savedRaw);
+            if (Array.isArray(parsed) && parsed.length === 2) {
+              if (rateTable.rates[parsed[0]] > 0 && rateTable.rates[parsed[1]] > 0) {
+                nextFrom = parsed[0];
+                nextTo = parsed[1];
+              }
+            }
+          }
+        } catch {
+          // Storage blocked
+        }
+        curFromCode = rateTable.rates[nextFrom] > 0 ? nextFrom : 'USD';
+        curToCode = rateTable.rates[nextTo] > 0 ? nextTo : 'EUR';
+        syncCurrencyButtons();
+      } finally {
+        curLoading = false;
+        renderCurrencyMeta();
+        renderCommonCards('currency');
+        updateResult();
+      }
+    }
+
+    function normalizeSearch(str: string): string {
+      return str
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function renderPickerOptions(query: string) {
+      if (!rateTable || !currenciesMod) return;
+      const q = normalizeSearch(query);
+      const available = currenciesMod.FIAT.filter((c) => rateTable!.rates[c] > 0);
+      const popularSet = new Set(currenciesMod.POPULAR);
+
+      const matches = (code: string) => {
+        if (!q) return true;
+        const name = normalizeSearch(currenciesMod!.currencyName(code, pageLang));
+        return code.toLowerCase().includes(q) || name.includes(q);
+      };
+
+      const popList = currenciesMod.POPULAR.filter((c) => rateTable!.rates[c] > 0 && matches(c));
+      const allList = available.filter((c) => !popularSet.has(c) && matches(c)).sort();
+
+      pickerListbox.textContent = '';
+      pickerOptionEls = [];
+      activeOptionIdx = -1;
+
+      const addGroup = (title: string, codes: string[]) => {
+        if (codes.length === 0) return;
+        const hdr = document.createElement('div');
+        hdr.className = 'px-2 py-1 text-[11px] uppercase tracking-wider text-brand-text-dim font-semibold';
+        hdr.textContent = title;
+        pickerListbox.appendChild(hdr);
+
+        for (const code of codes) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = `cur-opt-${code}`;
+          btn.setAttribute('role', 'option');
+          const selected = (pickerTargetSide === 'from' ? curFromCode : curToCode) === code;
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+          btn.dataset.code = code;
+          btn.className = `w-full text-left px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+            selected ? 'bg-brand-green/15 text-brand-text font-semibold' : 'text-brand-text-muted hover:bg-brand-gray-light hover:text-brand-text'
+          }`;
+
+          const left = document.createElement('span');
+          left.className = 'flex items-center gap-2 min-w-0 truncate';
+          const fl = currenciesMod!.flag(code);
+          if (fl) {
+            const flagSpan = document.createElement('span');
+            flagSpan.setAttribute('aria-hidden', 'true');
+            flagSpan.textContent = fl;
+            left.appendChild(flagSpan);
+          }
+          const codeSpan = document.createElement('span');
+          codeSpan.className = 'font-bold text-brand-text';
+          codeSpan.textContent = code;
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'truncate';
+          nameSpan.textContent = currenciesMod!.currencyName(code, pageLang);
+          left.appendChild(codeSpan);
+          left.appendChild(nameSpan);
+          btn.appendChild(left);
+
+          btn.addEventListener('click', () => chooseCurrency(code));
+          pickerListbox.appendChild(btn);
+          pickerOptionEls.push(btn);
+        }
+      };
+
+      addGroup(i18n.curI18n.popular, popList);
+      addGroup(i18n.curI18n.all, allList);
+
+      if (pickerOptionEls.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'px-3 py-6 text-center text-brand-text-dim';
+        empty.textContent = i18n.curI18n.noMatch;
+        pickerListbox.appendChild(empty);
+      } else {
+        setActiveOption(0);
+      }
+    }
+
+    function setActiveOption(idx: number) {
+      if (pickerOptionEls.length === 0) return;
+      const clamped = Math.max(0, Math.min(idx, pickerOptionEls.length - 1));
+      pickerOptionEls.forEach((el, i) => {
+        if (i === clamped) {
+          el.classList.add('bg-brand-gray-light', 'text-brand-text');
+          pickerListbox.setAttribute('aria-activedescendant', el.id);
+          el.scrollIntoView({ block: 'nearest' });
+        } else {
+          el.classList.remove('bg-brand-gray-light');
+        }
+      });
+      activeOptionIdx = clamped;
+    }
+
+    function openPicker(side: 'from' | 'to') {
+      if (!rateTable || !currenciesMod) return;
+      pickerTargetSide = side;
+      (side === 'from' ? curFromBtn : curToBtn).setAttribute('aria-expanded', 'true');
+      pickerSearch.value = '';
+      renderPickerOptions('');
+      pickerBackdrop.classList.remove('hidden');
+      pickerSearch.focus();
+    }
+
+    function closePicker() {
+      const side = pickerTargetSide;
+      pickerTargetSide = null;
+      curFromBtn.setAttribute('aria-expanded', 'false');
+      curToBtn.setAttribute('aria-expanded', 'false');
+      pickerBackdrop.classList.add('hidden');
+      if (side === 'from') curFromBtn.focus();
+      else if (side === 'to') curToBtn.focus();
+    }
+
+    function chooseCurrency(code: string) {
+      if (pickerTargetSide === 'from') curFromCode = code;
+      else if (pickerTargetSide === 'to') curToCode = code;
+      saveCurrencyPair();
+      syncCurrencyButtons();
+      closePicker();
+      renderCommonCards('currency');
+      updateResult();
     }
 
     function populateSelects(category: UnitCategory) {
@@ -382,99 +1219,167 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
       toEl.value = defaults.defaultTo;
     }
 
-    function renderCommonTable(category: UnitCategory) {
-      const rows = CATEGORY_DEFAULTS[category].common;
-      commonBody.textContent = '';
+    function updateThemePattern(category: AllCategory, animate: boolean) {
+      const cfg = CATEGORY_DEFAULTS[category];
+      cardEl.setAttribute('data-cat', category);
+      cardEl.style.setProperty('--cat-accent', cfg.accentVar);
 
-      for (const [val, from, to] of rows) {
-        const res = convert(val, from, to, category);
-        const tr = document.createElement('tr');
+      const path = bgGlyph.querySelector('path');
+      if (path) path.setAttribute('d', cfg.glyphPath);
 
-        const tdLeft = document.createElement('td');
-        tdLeft.className = 'py-2 pr-4 text-brand-text-muted';
-        tdLeft.textContent = `${formatNumber(val, pageLang, { native: useNativeDigits })} ${unitSymbol(from, category)}`;
-
-        const tdEq = document.createElement('td');
-        tdEq.className = 'py-2 px-2 text-brand-text-dim';
-        tdEq.textContent = '=';
-
-        const tdRight = document.createElement('td');
-        tdRight.className = 'py-2 pl-4 text-brand-text font-semibold text-right';
-        tdRight.textContent = `${formatNumber(res, pageLang, { native: useNativeDigits })} ${unitSymbol(to, category)}`;
-
-        tr.appendChild(tdLeft);
-        tr.appendChild(tdEq);
-        tr.appendChild(tdRight);
-        commonBody.appendChild(tr);
-      }
-    }
-
-    function updateResult() {
-      const toUnit = toEl.value;
-      const toSym = unitSymbol(toUnit, currentCategory);
-      outputUnitEl.textContent = toSym;
-
-      const num = parseLocalizedNumber(inputEl.value, pageLang);
-      if (Number.isNaN(num)) {
-        inputEl.setAttribute('aria-invalid', 'true');
-        outputEl.textContent = '—';
-        readableEl.textContent = '';
-        lastPlainResult = '';
+      if (!animate || reducedMotion) {
+        patternRect.setAttribute('fill', `url(#pat-${category})`);
         return;
       }
 
-      inputEl.removeAttribute('aria-invalid');
-      const converted = convert(num, fromEl.value, toUnit, currentCategory);
-      if (!Number.isFinite(converted)) {
-        outputEl.textContent = '—';
-        readableEl.textContent = '';
-        lastPlainResult = '';
-        return;
-      }
-
-      outputEl.textContent = formatNumber(converted, pageLang, { native: useNativeDigits });
-      readableEl.textContent = formatReadable(converted, pageLang);
-      lastPlainResult = `${converted} ${toSym}`;
+      patternLayer.classList.add('is-fading');
+      setTimeout(() => {
+        patternRect.setAttribute('fill', `url(#pat-${category})`);
+        patternLayer.classList.remove('is-fading');
+      }, 125);
     }
 
-    function selectCategory(category: UnitCategory) {
+    function toggleSelectsForCategory(isCurrency: boolean) {
+      if (isCurrency) {
+        fromEl.classList.add('hidden');
+        toEl.classList.add('hidden');
+        curFromBtn.classList.remove('hidden');
+        curFromBtn.classList.add('flex');
+        curToBtn.classList.remove('hidden');
+        curToBtn.classList.add('flex');
+      } else {
+        fromEl.classList.remove('hidden');
+        toEl.classList.remove('hidden');
+        curFromBtn.classList.add('hidden');
+        curFromBtn.classList.remove('flex');
+        curToBtn.classList.add('hidden');
+        curToBtn.classList.remove('flex');
+      }
+    }
+
+    function selectCategory(category: AllCategory, animate = true) {
+      const prevCat = currentCategory;
       currentCategory = category;
       try {
         localStorage.setItem(CAT_STORAGE_KEY, category);
       } catch {
         // Storage unavailable
       }
+      const accent = CATEGORY_DEFAULTS[category].accentVar;
       catButtons.forEach((btn) => {
         const active = btn.dataset.category === category;
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        btn.className = `cat-btn px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
-          active
-            ? 'bg-brand-blue text-white border-brand-blue font-semibold shadow-sm'
-            : 'bg-brand-gray-dark/60 text-brand-text-muted border-brand-border hover:text-brand-text hover:border-brand-blue/60'
-        }`;
+        if (active) {
+          btn.style.backgroundColor = accent;
+          btn.style.borderColor = accent;
+          btn.className =
+            'cat-btn shrink-0 snap-start min-h-[40px] inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer border font-medium text-brand-black light:text-white shadow-sm';
+        } else {
+          btn.style.backgroundColor = '';
+          btn.style.borderColor = '';
+          btn.className =
+            'cat-btn shrink-0 snap-start min-h-[40px] inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer border bg-brand-gray-dark/60 text-brand-text-muted border-brand-border hover:text-brand-text';
+        }
       });
+
+      updateThemePattern(category, animate);
+
+      if (category === 'currency') {
+        toggleSelectsForCategory(true);
+        if (prevCat !== 'currency' && inputEl.value.trim() === formatNumber(1, pageLang, { native: useNativeDigits })) {
+          inputEl.value = formatNumber(100, pageLang, { native: useNativeDigits });
+        }
+        ensureCurrencyLoaded(false);
+        return;
+      }
+
+      toggleSelectsForCategory(false);
+      curMetaBar.classList.add('hidden');
+      outputBox.classList.remove('cur-loading-box');
       populateSelects(category);
-      renderCommonTable(category);
+      renderCommonCards(category);
       updateResult();
     }
 
     catButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cat = btn.dataset.category as UnitCategory | undefined;
-        if (cat && CATEGORIES[cat]) {
-          selectCategory(cat);
+        const cat = btn.dataset.category as AllCategory | undefined;
+        if (cat && CATEGORY_DEFAULTS[cat]) {
+          selectCategory(cat, true);
         }
       });
+    });
+
+    quickBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.quickVal);
+        if (Number.isFinite(val)) {
+          inputEl.value = formatNumber(val, pageLang, { native: useNativeDigits });
+          updateResult();
+        }
+      });
+    });
+
+    clearBtn.addEventListener('click', () => {
+      inputEl.value = '';
+      inputEl.focus();
+      updateResult();
     });
 
     inputEl.addEventListener('input', updateResult);
     fromEl.addEventListener('change', updateResult);
     toEl.addEventListener('change', updateResult);
 
+    curFromBtn.addEventListener('click', () => openPicker('from'));
+    curToBtn.addEventListener('click', () => openPicker('to'));
+    curRefreshBtn.addEventListener('click', () => ensureCurrencyLoaded(true));
+    curRetryBtn.addEventListener('click', () => ensureCurrencyLoaded(true));
+
+    pickerClose.addEventListener('click', closePicker);
+    pickerBackdrop.addEventListener('click', (e) => {
+      if (e.target === pickerBackdrop) closePicker();
+    });
+    pickerSearch.addEventListener('input', () => renderPickerOptions(pickerSearch.value));
+    pickerSearch.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActiveOption(activeOptionIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActiveOption(activeOptionIdx - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        setActiveOption(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        setActiveOption(pickerOptionEls.length - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const code = pickerOptionEls[activeOptionIdx]?.dataset.code;
+        if (code) chooseCurrency(code);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closePicker();
+      }
+    });
+
     swapBtn.addEventListener('click', () => {
-      const prevFrom = fromEl.value;
-      fromEl.value = toEl.value;
-      toEl.value = prevFrom;
+      if (currentCategory === 'currency') {
+        const prev = curFromCode;
+        curFromCode = curToCode;
+        curToCode = prev;
+        saveCurrencyPair();
+        syncCurrencyButtons();
+        renderCommonCards('currency');
+      } else {
+        const prevFrom = fromEl.value;
+        fromEl.value = toEl.value;
+        toEl.value = prevFrom;
+      }
+      if (!reducedMotion) {
+        swapRotated = !swapRotated;
+        swapIcon.style.transform = swapRotated ? 'rotate(180deg)' : '';
+      }
       updateResult();
     });
 
@@ -487,7 +1392,8 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
           // Storage unavailable
         }
         syncNativeToggleUI();
-        renderCommonTable(currentCategory);
+        syncQuickButtons();
+        renderCommonCards(currentCategory);
         updateResult();
       });
     }
@@ -496,19 +1402,23 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
       if (!lastPlainResult) return;
       try {
         await navigator.clipboard.writeText(lastPlainResult);
-        copyBtn.textContent = i18n.copiedLabel;
+        copyBtn.setAttribute('aria-label', i18n.copiedLabel);
+        copyIcon.classList.add('hidden');
+        copiedIcon.classList.remove('hidden');
         setTimeout(() => {
-          copyBtn.textContent = i18n.copyLabel;
+          copyBtn.setAttribute('aria-label', i18n.copyLabel);
+          copiedIcon.classList.add('hidden');
+          copyIcon.classList.remove('hidden');
         }, 1500);
       } catch {
         // Clipboard unavailable in insecure context
       }
     });
 
-    let initialCat: UnitCategory = 'length';
+    let initialCat: AllCategory = 'length';
     try {
-      const saved = localStorage.getItem(CAT_STORAGE_KEY) as UnitCategory | null;
-      if (saved && CATEGORIES[saved]) {
+      const saved = localStorage.getItem(CAT_STORAGE_KEY) as AllCategory | null;
+      if (saved && CATEGORY_DEFAULTS[saved]) {
         initialCat = saved;
       }
     } catch {
@@ -516,6 +1426,7 @@ const defaultOutputValue = formatNumber(0.6213711922, lang);
     }
 
     syncNativeToggleUI();
-    selectCategory(initialCat);
+    syncQuickButtons();
+    selectCategory(initialCat, false);
   </script>
 </Layout>

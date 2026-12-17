@@ -120,7 +120,8 @@ export const frInfo: InfoPageContent = {
         title: '2. Traitement Mathématique Côté Client', 
         paragraphs: [
           'Les outils mathématiques fondamentaux de SciCalcX—notamment la Calculatrice Scientifique, le Résolveur de Matrices, le Calculateur d\'Analyse, le Traceur de Courbes, le Calculateur Statistique et le Module Développeur—effectuent leurs calculs localement dans votre navigateur web lorsque cela est pris en charge.',
-          'Lorsque vous saisissez une formule telle que « sin(45) », définissez une matrice 3x3 ou évaluez la variance d\'une série, le traitement est opéré en local par le moteur JavaScript de votre équipement. Vos expressions mathématiques, valeurs de variables et séries statistiques ne sont jamais transmises à nos serveurs ni enregistrées dans une base distante.'
+          'Lorsque vous saisissez une formule telle que « sin(45) », définissez une matrice 3x3 ou évaluez la variance d\'une série, le traitement est opéré en local par le moteur JavaScript de votre équipement. Vos expressions mathématiques, valeurs de variables et séries statistiques ne sont jamais transmises à nos serveurs ni enregistrées dans une base distante.',
+          'Le convertisseur de devises charge les taux de change depuis un service tiers (ExchangeRate-API, avec un fournisseur de secours). Votre montant et vos sélections ne sont pas envoyés ; le fournisseur peut voir votre adresse IP comme pour toute requête web.'
         ]
       },
       { 

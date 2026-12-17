@@ -120,7 +120,8 @@ export const nlInfo: InfoPageContent = {
         title: '2. Wiskundige Berekeningen aan de Clientzijde', 
         paragraphs: [
           'De wiskundige kerntools van SciCalcX—waaronder de Wetenschappelijke Rekenmachine, Matrix Rekenmachine, Calculus Solver, Grafische Plotter, Statistiek Rekenmachine en Programmeur Bitboard—voeren hun berekeningen lokaal in uw webbrowser uit waar ondersteund.',
-          'Wanneer u berekeningen invoert zoals "sin(45)", een matrix definieert of een standaarddeviatie berekent, wordt de formule lokaal geëvalueerd door de JavaScript-engine van uw browser. Uw formules, variabelen en datasets worden nooit naar onze servers verzonden en nooit opgeslagen in externe databases.'
+          'Wanneer u berekeningen invoert zoals "sin(45)", een matrix definieert of een standaarddeviatie berekent, wordt de formule lokaal geëvalueerd door de JavaScript-engine van uw browser. Uw formules, variabelen en datasets worden nooit naar onze servers verzonden en nooit opgeslagen in externe databases.',
+          'De valutaomrekenaar haalt wisselkoersen op bij een externe dienst (ExchangeRate-API, met een back-upprovider). Uw bedrag en keuzes worden niet verzonden; de aanbieder kan wel uw IP-adres zien zoals bij elk webverzoek.'
         ]
       },
       { 

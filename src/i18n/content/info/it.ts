@@ -120,7 +120,8 @@ export const itInfo: InfoPageContent = {
         title: '2. Elaborazione Matematica Lato Client', 
         paragraphs: [
           'Gli strumenti matematici fondamentali di SciCalcX—inclusi la Calcolatrice Scientifica, la Calcolatrice di Matrici, lo Strumento di Analisi, il Graficatore, la Calcolatrice Statistica e il Registro del Programmatore—eseguono i calcoli localmente nel browser ove supportato.',
-          'Quando si digitano formule come "sin(45)", si imposta una matrice 3x3 o si valuta la deviazione standard di una serie numerica, l\'elaborazione viene eseguita dal motore JavaScript del dispositivo. Le espressioni matematiche, le variabili e i valori immessi non vengono mai trasmessi ai nostri server né salvati in archivi remoti.'
+          'Quando si digitano formule come "sin(45)", si imposta una matrice 3x3 o si valuta la deviazione standard di una serie numerica, l\'elaborazione viene eseguita dal motore JavaScript del dispositivo. Le espressioni matematiche, le variabili e i valori immessi non vengono mai trasmessi ai nostri server né salvati in archivi remoti.',
+          'Il convertitore di valute carica i tassi di cambio da un servizio di terze parti (ExchangeRate-API, con un fornitore di backup). L\'importo e le scelte non vengono inviati; il fornitore può vedere il tuo indirizzo IP come in qualsiasi richiesta web.'
         ]
       },
       { 

@@ -120,7 +120,8 @@ export const enInfo: InfoPageContent = {
         title: '2. Client-Side Mathematical Privacy', 
         paragraphs: [
           'The core mathematical tools on SciCalcX—including the Scientific Calculator, Matrix Calculator, Calculus Calculator, Graphing Calculator, Statistics Calculator, and Programmer Bitboard—perform their calculations locally in the browser where supported.',
-          'When you enter expressions like "sin(45)", define a 3x3 matrix, or compute standard deviation on a dataset, the mathematical evaluation is executed locally by your browser\'s JavaScript engine. Your mathematical formulas, variable values, and dataset entries are never sent to our servers, never stored in remote databases, and never inspected by third parties.'
+          'When you enter expressions like "sin(45)", define a 3x3 matrix, or compute standard deviation on a dataset, the mathematical evaluation is executed locally by your browser\'s JavaScript engine. Your mathematical formulas, variable values, and dataset entries are never sent to our servers, never stored in remote databases, and never inspected by third parties.',
+          'The currency converter loads exchange rates from a third-party service (ExchangeRate-API, with a backup provider). Your amount and selections are not sent; the provider can see your IP address as with any web request.'
         ]
       },
       { 

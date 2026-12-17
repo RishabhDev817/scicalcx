@@ -120,7 +120,8 @@ export const ptInfo: InfoPageContent = {
         title: '2. Processamento Matemático no Lado do Cliente', 
         paragraphs: [
           'As calculadoras matemáticas fundamentais do SciCalcX—Científica, Matrizes, Cálculo, Gráficos, Estatística e Programador—realizam seus cálculos localmente no seu navegador onde suportado.',
-          'Ao digitar expressões como "sin(45)", configurar uma matriz ou calcular o desvio-padrão de uma amostra, o processamento ocorre localmente no motor JavaScript do seu aparelho. Suas fórmulas e números nunca são enviados aos nossos servidores nem salvos em bancos de dados remotos.'
+          'Ao digitar expressões como "sin(45)", configurar uma matriz ou calcular o desvio-padrão de uma amostra, o processamento ocorre localmente no motor JavaScript do seu aparelho. Suas fórmulas e números nunca são enviados aos nossos servidores nem salvos em bancos de dados remotos.',
+          'O conversor de moedas carrega taxas de câmbio de um serviço de terceiros (ExchangeRate-API, com provedor alternativo). Seu valor e suas escolhas não são enviados; o provedor pode ver seu endereço IP como em qualquer solicitação na web.'
         ]
       },
       { 
