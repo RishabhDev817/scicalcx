@@ -301,8 +301,8 @@ export const ui = {
     'scientific.eyebrow': 'Herramienta Matemática Interactiva',
     'scientific.heading': 'Calculadora Científica Online',
     // Meta & SEO - Matrix
-    'meta.matrix.title': 'Calculadora de Matrices | Determinantes e Inversas | SciCalcX',
-    'meta.matrix.desc': 'Calculadora de matrices online gratis. Calcula determinantes, inversas, rango, multiplicación, transposición y sistemas lineales con claridad paso a paso.',
+    'meta.matrix.title': 'Calculadora de Matrices Online Gratis | Inversa y Rango | SciCalcX',
+    'meta.matrix.desc': 'Calculadora de matrices online, gratis y sin registro. Calcula el determinante, la matriz inversa, el rango, la multiplicación y la transpuesta, y resuelve sistemas lineales paso a paso.',
     'meta.matrix.keywords': 'calculadora de matrices científica, calculadora matrices, determinante, inversa de matriz, multiplicación de matrices',
     'matrix.eyebrow': 'Modo del Sistema: Álgebra Lineal',
     'matrix.heading': 'Calculadora de Matrices Online',
@@ -315,8 +315,8 @@ export const ui = {
     'calculus.heading': 'Calculadora de Derivadas e Integrales',
     'calculus.subheading': 'Calcula integrales definidas, derivadas numéricas y analiza límites con visualización interactiva de curvas.',
     // Meta & SEO - Graphing
-    'meta.graphing.title': 'Calculadora Gráfica Online | Graficadora de Funciones | SciCalcX',
-    'meta.graphing.desc': 'Calculadora gráfica online y graficadora de funciones 2D interactiva. Traza expresiones, inspecciona raíces, puntos de corte, extremos y derivadas.',
+    'meta.graphing.title': 'Graficadora 2D Online | Graficador de Funciones Gratis | SciCalcX',
+    'meta.graphing.desc': 'Graficadora 2D online, gratis y sin registro. Grafica funciones al instante y analiza raíces, puntos de corte, máximos, mínimos y derivadas en el mismo gráfico.',
     'meta.graphing.keywords': 'calculadora de derivadas gráficas online, graficador de funciones, graficador 2d, curvas matemáticas, trazador funciones',
     'graphing.eyebrow': 'Modo del Sistema: Geometría Cartesiana',
     'graphing.heading': 'Calculadora Gráfica Online',
@@ -960,8 +960,8 @@ export const ui = {
     'calculus.heading': '微分・積分計算機',
     'calculus.subheading': '定積分、数値微分、極限の挙動をインタラクティブな曲線プロットと共に評価。',
     // Meta & SEO - Graphing
-    'meta.graphing.title': 'グラフ描画ツール | 関数グラフをオンライン作成 | SciCalcX',
-    'meta.graphing.desc': 'インタラクティブな2D関数グラフ描画ツール。複数関数のプロット、交点・極値・接線の傾き・漸近線を動的に可視化。',
+    'meta.graphing.title': '関数グラフ作成サイト | 二次関数・一次関数を無料で描画 | SciCalcX',
+    'meta.graphing.desc': '無料の関数グラフ作成サイト。一次関数・二次関数・三角関数などを入力するだけでグラフを描画し、交点・極値・接線の傾き・漸近線を確認できます。登録不要。',
     'meta.graphing.keywords': 'グラフ電卓, 関数プロッター, 2Dグラフ, 導関数グラフ, 数学グラフ',
     'graphing.eyebrow': 'システムモード: デカルト座標幾何',
     'graphing.heading': '関数グラフ描画ツール',
@@ -1370,8 +1370,8 @@ export const ui = {
     'blog.interactiveToolTitle': 'Aplique o que Você Aprendeu',
     'blog.openTool': 'Abrir Calculadora Interativa',
     // Meta & SEO - Scientific
-    'meta.scientific.title': 'Calculadora Científica Online | Múltiplas Linhas & Frações | SciCalcX',
-    'meta.scientific.desc': 'Calculadora científica online de alta precisão. Suporte a expressões de várias linhas, frações naturais, trigonometria (DEG/RAD), logaritmos e histórico de operações.',
+    'meta.scientific.title': 'Calculadora Científica Online Grátis | Frações | SciCalcX',
+    'meta.scientific.desc': 'Calculadora científica online grátis e sem cadastro: frações, trigonometria em graus ou radianos, logaritmos, potências e cálculos em várias linhas com histórico.',
     'meta.scientific.keywords': 'calculadora científica, calculadora online, frações, trigonometria, ferramentas matemáticas',
     'scientific.eyebrow': 'Ferramenta Matemática Interativa',
     'scientific.heading': 'Calculadora Científica Online',
