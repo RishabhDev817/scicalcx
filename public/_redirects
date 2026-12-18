@@ -1,3 +1,6 @@
 # Redirects for SciCalcX
 /about/editorial-integrity /editorial-integrity/ 301
 /about/editorial-integrity/ /editorial-integrity/ 301
+
+# Naver Search Advisor ownership file (Workers would strip .html with a 307)
+/naver752e2849953802fbe78b2fe48438cefd.html /naver-site-verification.txt 200
