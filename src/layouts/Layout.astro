@@ -75,11 +75,39 @@ const articleSchema = isArticle ? {
   ...(category ? { 'articleSection': category } : {}),
 } : null;
 
-const pageEntity = isArticle ? articleSchema : {
+// Path without locale prefix, e.g. '/matrix/' or '/blog/foo/'.
+const basePath = canonicalPath.replace(new RegExp(`^/${currentLang}(?=/)`), '') || '/';
+const TOOL_PATHS = ['/', '/matrix/', '/calculus/', '/graphing/', '/statistics/', '/programming/', '/compiler/'];
+const isToolPage = TOOL_PATHS.includes(basePath);
+const pageName = title.split(' | ')[0];
+const homeURL = new URL(currentLang === 'en' ? '/' : `/${currentLang}/`, 'https://scicalcx.com').href;
+
+const webPageEntity = {
+  '@type': basePath === '/blog/' ? 'CollectionPage' : basePath === '/about/' ? 'AboutPage' : basePath === '/contact/' ? 'ContactPage' : 'WebPage',
+  '@id': `${canonicalURL.href}#webpage`,
+  'url': canonicalURL.href,
+  'name': pageName,
+  'description': description,
+  'isPartOf': { '@id': 'https://scicalcx.com/#website' },
+  'inLanguage': currentLang,
+};
+
+const breadcrumbItems = basePath === '/' ? [] : [
+  { name: 'SciCalcX', url: homeURL },
+  ...(isArticle ? [{ name: 'Blog', url: new URL('blog/', homeURL).href }] : []),
+  { name: pageName, url: canonicalURL.href },
+];
+const breadcrumbSchema = breadcrumbItems.length ? {
+  '@type': 'BreadcrumbList',
+  '@id': `${canonicalURL.href}#breadcrumb`,
+  'itemListElement': breadcrumbItems.map((c, i) => ({ '@type': 'ListItem', 'position': i + 1, 'name': c.name, 'item': c.url })),
+} : null;
+
+const pageEntity = isArticle ? articleSchema : !isToolPage ? webPageEntity : {
   '@type': 'WebApplication',
   '@id': `${canonicalURL.href}#webapp`,
   'url': canonicalURL.href,
-  'name': title,
+  'name': pageName,
   'description': description,
   'applicationCategory': 'EducationalApplication',
   'operatingSystem': 'Any modern web browser',
@@ -113,6 +141,7 @@ const siteSchema = {
       'inLanguage': currentLang,
     },
     pageEntity,
+    breadcrumbSchema,
     ...extraSchema,
   ].filter(Boolean),
 };

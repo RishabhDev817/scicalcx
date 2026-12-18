@@ -99,7 +99,8 @@ export const esPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Calculadora de Matrices', desc: 'Resuelva sistemas de ecuaciones lineales, determinantes e inversas matriciales.', href: '/matrix', badge: 'Álgebra Lineal' },
       { title: 'Calculadora de Cálculo', desc: 'Calcule integrales definidas por la regla de Simpson y derivadas numéricas.', href: '/calculus', badge: 'Análisis' },
-      { title: 'Calculadora Gráfica', desc: 'Grafique curvas cartesianas 2D e inspeccione raíces y asíntotas dinámicamente.', href: '/graphing', badge: 'Geometría' }
+      { title: 'Calculadora Gráfica', desc: 'Grafique curvas cartesianas 2D e inspeccione raíces y asíntotas dinámicamente.', href: '/graphing', badge: 'Geometría' },
+      { title: 'Guía: Calculadora Científica en C++', desc: 'Cómo analizar expresiones con Shunting-yard y controlar la precisión IEEE 754 en C++.', href: '/blog/calculator-cpp', badge: 'Guía', cta: 'Leer guía' }
     ]
   },
 
@@ -605,7 +606,9 @@ export const esPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Tutor de Código y Compilador', desc: 'Escriba, compile y ejecute algoritmos a nivel de bits en C++ y Python.', href: '/compiler', badge: 'Sandbox' },
       { title: 'Calculadora Científica', desc: 'Realice cálculos científicos multilínea y potencias.', href: '/', badge: 'Aritmética' },
-      { title: 'Calculadora de Matrices', desc: 'Calcule determinantes de álgebra lineal y operaciones matriciales.', href: '/matrix', badge: 'Álgebra Lineal' }
+      { title: 'Calculadora de Matrices', desc: 'Calcule determinantes de álgebra lineal y operaciones matriciales.', href: '/matrix', badge: 'Álgebra Lineal' },
+      { title: 'Guía: Punteros en C++', desc: 'Direcciones de memoria, aritmética de punteros y punteros inteligentes con ejemplos.', href: '/blog/pointers-cpp', badge: 'Guía', cta: 'Leer guía' },
+      { title: 'Guía: Complejidad Temporal y Big O', desc: 'O(1), O(n) y O(n²) explicados con ejemplos de código en C++.', href: '/blog/time-complexity', badge: 'Guía', cta: 'Leer guía' }
     ]
   }
 };

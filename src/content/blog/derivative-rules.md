@@ -1,5 +1,6 @@
 ---
 title: "Essential Derivative Rules in Calculus: Formulas, Proofs, and Step-by-Step Examples"
+seoTitle: "Derivative Rules: Formulas, Proofs & Examples"
 description: "Master differential calculus rules. Learn the power rule, product rule, quotient rule, and chain rule with step-by-step worked examples, proofs, and common pitfalls."
 pubDate: 2026-07-27
 updatedDate: 2026-09-21

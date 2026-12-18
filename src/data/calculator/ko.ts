@@ -99,7 +99,8 @@ export const koPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: '행렬 계산기', desc: '연립일차방정식 풀이, 행렬식 및 역행렬 계산.', href: '/matrix', badge: '선형대수학' },
       { title: '미적분 계산기', desc: '심슨 1/3 공식을 이용한 정적분 및 수치 미분 계산.', href: '/calculus', badge: '해석학' },
-      { title: '그래프 계산기', desc: '2D 데카르트 곡선 시각화, 근 및 점근선 동적 분석.', href: '/graphing', badge: '기하학' }
+      { title: '그래프 계산기', desc: '2D 데카르트 곡선 시각화, 근 및 점근선 동적 분석.', href: '/graphing', badge: '기하학' },
+      { title: '가이드: C++ 공학용 계산기 개발', desc: 'Shunting-yard 수식 파싱과 IEEE 754 부동소수점 정밀도를 C++로 설명합니다.', href: '/blog/calculator-cpp', badge: '가이드', cta: '가이드 읽기' }
     ]
   },
 
@@ -200,7 +201,8 @@ export const koPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: '공학용 계산기', desc: '다중 수식 연산 및 삼각함수 변환.', href: '/', badge: '산술' },
       { title: '미적분 계산기', desc: '정적분 및 수치 미분 계산.', href: '/calculus', badge: '해석학' },
-      { title: '통계 분석 도구', desc: '데이터 분포, 표본 분산 및 선형 회귀 분석.', href: '/statistics', badge: '데이터 과학' }
+      { title: '통계 분석 도구', desc: '데이터 분포, 표본 분산 및 선형 회귀 분석.', href: '/statistics', badge: '데이터 과학' },
+      { title: '가이드: 행렬의 곱셈 규칙', desc: '크기 조건, 행 × 열 계산 순서, AB≠BA인 이유를 예제로 설명합니다.', href: '/blog/matrix-multiplication', badge: '가이드', cta: '가이드 읽기' }
     ]
   },
 
@@ -504,7 +506,8 @@ export const koPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: '공학용 계산기', desc: '복합 수식 계산 및 거듭제곱 평가.', href: '/', badge: '산술' },
       { title: '미적분 계산기', desc: '연속 확률 밀도 함수의 수치 적분.', href: '/calculus', badge: '해석학' },
-      { title: '그래프 계산기', desc: '확률 분포 및 함수 곡선 시각화.', href: '/graphing', badge: '기하학' }
+      { title: '그래프 계산기', desc: '확률 분포 및 함수 곡선 시각화.', href: '/graphing', badge: '기하학' },
+      { title: '가이드: 표준편차 구하는 법', desc: '모집단과 표본 공식의 차이와 계산 순서를 예제로 설명합니다.', href: '/blog/standard-deviation', badge: '가이드', cta: '가이드 읽기' }
     ]
   },
 
@@ -605,7 +608,9 @@ export const koPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: '코드 튜터 & 컴파일러', desc: 'C++ 및 Python으로 비트 조작 알고리즘 작성 및 실행.', href: '/compiler', badge: '개발 환경' },
       { title: '공학용 계산기', desc: '다중 수식 계산 및 거듭제곱.', href: '/', badge: '산술' },
-      { title: '행렬 계산기', desc: '선형대수 행렬식 및 행렬 연산.', href: '/matrix', badge: '선형대수학' }
+      { title: '행렬 계산기', desc: '선형대수 행렬식 및 행렬 연산.', href: '/matrix', badge: '선형대수학' },
+      { title: '가이드: C++ 포인터 완벽 가이드', desc: '메모리 주소, 포인터 연산, 스마트 포인터를 예제와 함께 설명합니다.', href: '/blog/pointers-cpp', badge: '가이드', cta: '가이드 읽기' },
+      { title: '가이드: 시간 복잡도와 빅오 표기법', desc: 'O(1), O(n), O(n²)의 차이를 C++ 코드 예제로 설명합니다.', href: '/blog/time-complexity', badge: '가이드', cta: '가이드 읽기' }
     ]
   }
 };

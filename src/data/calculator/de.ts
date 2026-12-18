@@ -99,7 +99,8 @@ export const dePedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Matrix-Rechner', desc: 'Lineare Gleichungssysteme, Determinanten und inverse Matrizen berechnen.', href: '/matrix', badge: 'Lineare Algebra' },
       { title: 'Analysis-Rechner', desc: 'Bestimmte Integrale nach Simpson und numerische Ableitungen berechnen.', href: '/calculus', badge: 'Analysis' },
-      { title: 'Grafikrechner', desc: '2D-Funktionen plotten, Nullstellen und Asymptoten dynamisch analysieren.', href: '/graphing', badge: 'Geometrie' }
+      { title: 'Grafikrechner', desc: '2D-Funktionen plotten, Nullstellen und Asymptoten dynamisch analysieren.', href: '/graphing', badge: 'Geometrie' },
+      { title: 'Leitfaden: Taschenrechner in C++', desc: 'Ausdrücke mit Shunting-yard parsen und IEEE-754-Genauigkeit in C++ beherrschen.', href: '/blog/calculator-cpp', badge: 'Leitfaden', cta: 'Anleitung lesen' }
     ]
   },
 
@@ -605,7 +606,9 @@ export const dePedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Code Tutor & Compiler', desc: 'Bitweise Algorithmen in C++ und Python schreiben, kompilieren und testen.', href: '/compiler', badge: 'Sandbox' },
       { title: 'Wissenschaftlicher Rechner', desc: 'Mehrzeilige Rechenoperationen und Potenzen auswerten.', href: '/', badge: 'Arithmetik' },
-      { title: 'Matrix-Rechner', desc: 'Determinanten der linearen Algebra und Matrizenoperationen berechnen.', href: '/matrix', badge: 'Lineare Algebra' }
+      { title: 'Matrix-Rechner', desc: 'Determinanten der linearen Algebra und Matrizenoperationen berechnen.', href: '/matrix', badge: 'Lineare Algebra' },
+      { title: 'Leitfaden: Zeiger in C++', desc: 'Speicheradressen, Zeigerarithmetik und Smart Pointer mit Beispielen.', href: '/blog/pointers-cpp', badge: 'Leitfaden', cta: 'Anleitung lesen' },
+      { title: 'Leitfaden: Zeitkomplexität und O-Notation', desc: 'O(1), O(n) und O(n²) verständlich erklärt, mit C++-Codebeispielen.', href: '/blog/time-complexity', badge: 'Leitfaden', cta: 'Anleitung lesen' }
     ]
   }
 };

@@ -99,7 +99,8 @@ export const ptPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Calculadora de Matrizes', desc: 'Resolva sistemas lineares, determinantes e inversão de matrizes.', href: '/matrix', badge: 'Álgebra Linear' },
       { title: 'Calculadora de Cálculo', desc: 'Calcule integrais definidas pela regra de Simpson e derivadas numéricas.', href: '/calculus', badge: 'Análise' },
-      { title: 'Calculadora Gráfica', desc: 'Plote funções 2D e inspecione raízes e assíntotas dinamicamente.', href: '/graphing', badge: 'Geometria' }
+      { title: 'Calculadora Gráfica', desc: 'Plote funções 2D e inspecione raízes e assíntotas dinamicamente.', href: '/graphing', badge: 'Geometria' },
+      { title: 'Guia: Calculadora Científica em C++', desc: 'Análise de expressões com Shunting-yard e precisão IEEE 754 em C++.', href: '/blog/calculator-cpp', badge: 'Guia', cta: 'Ler guia' }
     ]
   },
 
@@ -200,7 +201,8 @@ export const ptPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Calculadora Científica', desc: 'Realize cálculos científicos e conversões trigonométricas.', href: '/', badge: 'Aritmética' },
       { title: 'Calculadora de Cálculo', desc: 'Calcule integrais definidas e derivadas numéricas.', href: '/calculus', badge: 'Análise' },
-      { title: 'Suite de Estatística', desc: 'Analise distribuições, variância amostral e regressões lineares.', href: '/statistics', badge: 'Ciência de Dados' }
+      { title: 'Suite de Estatística', desc: 'Analise distribuições, variância amostral e regressões lineares.', href: '/statistics', badge: 'Ciência de Dados' },
+      { title: 'Guia: Multiplicação de Matrizes', desc: 'Condição das dimensões, cálculo linha por coluna e por que AB ≠ BA, com exemplos.', href: '/blog/matrix-multiplication', badge: 'Guia', cta: 'Ler guia' }
     ]
   },
 
@@ -504,7 +506,8 @@ export const ptPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Calculadora Científica', desc: 'Realize cálculos científicos e exponenciais.', href: '/', badge: 'Aritmética' },
       { title: 'Calculadora de Cálculo', desc: 'Integre funções de densidade de probabilidade contínuas.', href: '/calculus', badge: 'Análise' },
-      { title: 'Calculadora Gráfica', desc: 'Plote distribuições e curvas de funções no plano cartesiano.', href: '/graphing', badge: 'Cartesiano' }
+      { title: 'Calculadora Gráfica', desc: 'Plote distribuições e curvas de funções no plano cartesiano.', href: '/graphing', badge: 'Cartesiano' },
+      { title: 'Guia: Como Calcular o Desvio Padrão', desc: 'Fórmulas da população e da amostra, correção de Bessel e um exemplo completo.', href: '/blog/standard-deviation', badge: 'Guia', cta: 'Ler guia' }
     ]
   },
 
@@ -605,7 +608,9 @@ export const ptPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Tutor de Código & Compilador', desc: 'Escreva, compile e teste algoritmos de manipulação de bits em C++ e Python.', href: '/compiler', badge: 'Sandbox' },
       { title: 'Calculadora Científica', desc: 'Realize cálculos científicos e potências.', href: '/', badge: 'Aritmética' },
-      { title: 'Calculadora de Matrizes', desc: 'Calcule determinantes e operações matriciais.', href: '/matrix', badge: 'Álgebra Linear' }
+      { title: 'Calculadora de Matrizes', desc: 'Calcule determinantes e operações matriciais.', href: '/matrix', badge: 'Álgebra Linear' },
+      { title: 'Guia: Ponteiros em C++', desc: 'Endereços de memória, aritmética de ponteiros e smart pointers com exemplos.', href: '/blog/pointers-cpp', badge: 'Guia', cta: 'Ler guia' },
+      { title: 'Guia: Complexidade de Tempo e Big O', desc: 'O(1), O(n) e O(n²) explicados com exemplos de código em C++.', href: '/blog/time-complexity', badge: 'Guia', cta: 'Ler guia' }
     ]
   }
 };

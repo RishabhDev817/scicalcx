@@ -75,7 +75,7 @@ relatedPosts = relatedPosts.slice(0, 3);
 
 <Layout
   activeTab="blog"
-  title={`${post.data.title} | SciCalcX`}
+  title={`${post.data.seoTitle ?? post.data.title} | SciCalcX`}
   description={post.data.description}
   lang={lang}
   ogType="article"

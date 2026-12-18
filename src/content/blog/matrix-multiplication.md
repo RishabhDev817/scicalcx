@@ -1,5 +1,6 @@
 ---
 title: "Matrix Multiplication Explained: Rules, Step-by-Step Worked Examples, and Properties"
+seoTitle: "Matrix Multiplication Rules: Dimensions, Steps & Examples"
 description: "Learn how to multiply matrices step-by-step. Understand dimension compatibility, row-by-column dot products, 2x2 and 3x3 worked examples, and non-commutative matrix algebra."
 pubDate: 2026-07-26
 updatedDate: 2026-09-21
@@ -8,7 +9,7 @@ category: "Linear Algebra"
 readTime: "10 min read"
 calculatorUrl: "/matrix"
 calculatorLabel: "SciCalcX Scientific Matrix Engine"
-related: ["standard-deviation", "time-complexity", "calculator-cpp"]
+related: ["standard-deviation", "time-complexity", "quadratic-formula"]
 tags: ["Matrix", "Linear Algebra", "Matrix Multiplication", "Mathematics", "Vectors"]
 ---
 

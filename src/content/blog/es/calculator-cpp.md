@@ -1,5 +1,6 @@
 ---
 title: "Construyendo una Calculadora Científica en C++: Precisión IEEE 754 y Análisis de Expresiones"
+seoTitle: "Calculadora Científica en C++: Parsing e IEEE 754"
 description: "Aprende a programar una calculadora científica en C++. Domina la validación de dominios matemáticos, la precisión en punto flotante IEEE 754 y el algoritmo Shunting-yard."
 pubDate: "2026-07-22"
 updatedDate: "2026-09-21"

@@ -1,5 +1,6 @@
 ---
 title: "Programmare una Calcolatrice Scientifica in C++: Precisione IEEE 754 e Parsing"
+seoTitle: "Calcolatrice Scientifica in C++: Parsing e IEEE 754"
 description: "Scopri come sviluppare una calcolatrice scientifica in C++. Gestione degli errori matematici, precisione a virgola mobile IEEE 754 e algoritmo Shunting-yard."
 pubDate: "2026-07-22"
 updatedDate: "2026-09-21"

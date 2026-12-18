@@ -1,5 +1,6 @@
 ---
 title: "How to Compile C++ Code: Complete Toolchain Guide, Compiler Flags, and Linking"
+seoTitle: "How to Compile C++ Code: Toolchain, Flags & Linking"
 description: "Master C++ compilation. Learn the four stages of the build pipeline, configure GCC and Clang, understand compiler optimization flags, and resolve linker errors."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
@@ -8,7 +9,7 @@ category: "Computer Science & Systems"
 readTime: "10 min read"
 calculatorUrl: "/compiler"
 calculatorLabel: "SciCalcX Interactive C/C++ Code Tutor"
-related: ["debug-cpp", "pointers-cpp", "calculator-cpp"]
+related: ["debug-cpp", "pointers-cpp", "sorting-cpp"]
 tags: ["C++", "Compilers", "GCC", "Clang", "Build Systems", "Systems Programming"]
 ---
 

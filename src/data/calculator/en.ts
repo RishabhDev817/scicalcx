@@ -99,7 +99,8 @@ export const enPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Matrix Calculator', desc: 'Solve systems of linear equations, determinants, and matrix inverses.', href: '/matrix', badge: 'Linear Algebra' },
       { title: 'Calculus Calculator', desc: 'Compute definite integrals via Simpson\'s rule and numerical derivatives.', href: '/calculus', badge: 'Analysis' },
-      { title: 'Graphing Calculator', desc: 'Plot 2D Cartesian curves and inspect roots and asymptotes dynamically.', href: '/graphing', badge: 'Geometry' }
+      { title: 'Graphing Calculator', desc: 'Plot 2D Cartesian curves and inspect roots and asymptotes dynamically.', href: '/graphing', badge: 'Geometry' },
+      { title: 'Guide: Quadratic Formula & Discriminant', desc: 'Derive the formula, read the discriminant, and solve real and complex roots step by step.', href: '/blog/quadratic-formula', badge: 'Guide', cta: 'Read Guide' }
     ]
   },
 
@@ -200,7 +201,8 @@ export const enPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Scientific Calculator', desc: 'Perform multi-line scientific calculations and trigonometric conversions.', href: '/', badge: 'Arithmetic' },
       { title: 'Calculus Calculator', desc: 'Compute definite integrals and numerical derivatives.', href: '/calculus', badge: 'Analysis' },
-      { title: 'Statistics Suite', desc: 'Analyze data distributions, variance, and linear regression models.', href: '/statistics', badge: 'Data Science' }
+      { title: 'Statistics Suite', desc: 'Analyze data distributions, variance, and linear regression models.', href: '/statistics', badge: 'Data Science' },
+      { title: 'Guide: Matrix Multiplication', desc: 'Row-by-column products, dimension rules, and why AB is not BA, with worked examples.', href: '/blog/matrix-multiplication', badge: 'Guide', cta: 'Read Guide' }
     ]
   },
 
@@ -301,7 +303,8 @@ export const enPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Graphing Calculator', desc: 'Visualize curves, local extrema, and tangent slopes dynamically.', href: '/graphing', badge: 'Cartesian Studio' },
       { title: 'Scientific Calculator', desc: 'Evaluate high-precision trigonometric and exponential expressions.', href: '/', badge: 'Arithmetic' },
-      { title: 'Code Tutor & Compiler', desc: 'Write and test numerical simulation scripts in Python and C++.', href: '/compiler', badge: 'Sandbox' }
+      { title: 'Code Tutor & Compiler', desc: 'Write and test numerical simulation scripts in Python and C++.', href: '/compiler', badge: 'Sandbox' },
+      { title: 'Guide: Derivative Rules', desc: 'Power, product, quotient, and chain rules with worked examples and common mistakes.', href: '/blog/derivative-rules', badge: 'Guide', cta: 'Read Guide' }
     ]
   },
 
@@ -402,7 +405,8 @@ export const enPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Calculus Calculator', desc: 'Compute high-precision numerical derivatives and Simpson definite integrals.', href: '/calculus', badge: 'Analysis' },
       { title: 'Scientific Calculator', desc: 'Evaluate trigonometric ratios and logarithms in degrees or radians.', href: '/', badge: 'Arithmetic' },
-      { title: 'Statistics Suite', desc: 'Calculate sample variance, standard deviation, and data regression.', href: '/statistics', badge: 'Data Science' }
+      { title: 'Statistics Suite', desc: 'Calculate sample variance, standard deviation, and data regression.', href: '/statistics', badge: 'Data Science' },
+      { title: 'Guide: Graphical Roots of Quadratics', desc: 'See how the discriminant decides where a parabola crosses the x-axis.', href: '/blog/quadratic-formula', badge: 'Guide', cta: 'Read Guide' }
     ]
   },
 
@@ -504,7 +508,8 @@ export const enPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Scientific Calculator', desc: 'Perform multi-line scientific calculations and exponential powers.', href: '/', badge: 'Arithmetic' },
       { title: 'Calculus Calculator', desc: 'Integrate continuous probability density functions.', href: '/calculus', badge: 'Analysis' },
-      { title: 'Graphing Calculator', desc: 'Plot distributions and visual function curves on Cartesian grids.', href: '/graphing', badge: 'Cartesian' }
+      { title: 'Graphing Calculator', desc: 'Plot distributions and visual function curves on Cartesian grids.', href: '/graphing', badge: 'Cartesian' },
+      { title: 'Guide: Standard Deviation', desc: 'Population vs sample formulas, Bessel\'s correction, and a full worked example.', href: '/blog/standard-deviation', badge: 'Guide', cta: 'Read Guide' }
     ]
   },
 

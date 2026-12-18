@@ -99,7 +99,8 @@ export const jaPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: '行列計算機', desc: '連立方程式の求解、行列式、逆行列の計算。', href: '/matrix', badge: '線形代数' },
       { title: '微分積分計算機', desc: 'シンプソン則による定積分と数値微分の算出。', href: '/calculus', badge: '解析学' },
-      { title: 'グラフ計算機', desc: '2次元関数の描画、交点・変曲点の動的プロット。', href: '/graphing', badge: '幾何学' }
+      { title: 'グラフ計算機', desc: '2次元関数の描画、交点・変曲点の動的プロット。', href: '/graphing', badge: '幾何学' },
+      { title: 'ガイド：C++で関数電卓を作る', desc: 'Shunting-yardによる数式解析とIEEE 754浮動小数点の精度をC++で解説。', href: '/blog/calculator-cpp', badge: 'ガイド', cta: 'ガイドを読む' }
     ]
   },
 
@@ -200,7 +201,8 @@ export const jaPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: '関数電卓', desc: '高度な多行数式計算と三角関数変換。', href: '/', badge: '算術' },
       { title: '微分積分計算機', desc: '定積分と数値微分の高精度計算。', href: '/calculus', badge: '解析学' },
-      { title: '統計解析スイート', desc: 'データ分布、標本分散、線形回帰モデルの分析。', href: '/statistics', badge: 'データ科学' }
+      { title: '統計解析スイート', desc: 'データ分布、標本分散、線形回帰モデルの分析。', href: '/statistics', badge: 'データ科学' },
+      { title: 'ガイド：行列の積の計算ルール', desc: '型の条件、行×列の計算手順、AB≠BAになる理由を例題で解説。', href: '/blog/matrix-multiplication', badge: 'ガイド', cta: 'ガイドを読む' }
     ]
   },
 
@@ -504,7 +506,8 @@ export const jaPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: '関数電卓', desc: '科学計算や指数・べき乗の評価。', href: '/', badge: '算術' },
       { title: '微分積分計算機', desc: '連続確率密度関数の数値積分。', href: '/calculus', badge: '解析学' },
-      { title: 'グラフ計算機', desc: '確率分布曲線や回帰直線の描画。', href: '/graphing', badge: '幾何学' }
+      { title: 'グラフ計算機', desc: '確率分布曲線や回帰直線の描画。', href: '/graphing', badge: '幾何学' },
+      { title: 'ガイド：標準偏差の求め方', desc: '母集団と標本の公式の違いと、計算手順を例題付きで解説。', href: '/blog/standard-deviation', badge: 'ガイド', cta: 'ガイドを読む' }
     ]
   },
 
@@ -605,7 +608,9 @@ export const jaPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'コードチューター & コンパイラ', desc: 'C++やPythonでビット演算アルゴリズムを記述・実行。', href: '/compiler', badge: '開発環境' },
       { title: '関数電卓', desc: '多行数式計算や指数計算。', href: '/', badge: '算術' },
-      { title: '行列計算機', desc: '線形代数の行列式や行列演算。', href: '/matrix', badge: '線形代数' }
+      { title: '行列計算機', desc: '線形代数の行列式や行列演算。', href: '/matrix', badge: '線形代数' },
+      { title: 'ガイド：C++ポインタ完全解説', desc: 'メモリアドレス、ポインタ演算、スマートポインタを例題付きで解説。', href: '/blog/pointers-cpp', badge: 'ガイド', cta: 'ガイドを読む' },
+      { title: 'ガイド：時間計算量とBig O記法', desc: 'O(1)、O(n)、O(n²)の違いをC++のコード例でわかりやすく解説。', href: '/blog/time-complexity', badge: 'ガイド', cta: 'ガイドを読む' }
     ]
   }
 };

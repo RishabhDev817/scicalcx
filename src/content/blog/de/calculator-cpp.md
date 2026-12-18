@@ -1,5 +1,6 @@
 ---
 title: "Einen wissenschaftlichen Taschenrechner in C++ programmieren: IEEE 754 Präzision und Parsing"
+seoTitle: "Taschenrechner in C++ programmieren: Parsing & IEEE 754"
 description: "Erfahren Sie, wie Sie einen wissenschaftlichen Taschenrechner in C++ erstellen. Mathematische Domänenprüfung, IEEE 754 Gleitkommapräzision und Shunting-yard Algorithmus."
 pubDate: "2026-07-22"
 updatedDate: "2026-09-21"

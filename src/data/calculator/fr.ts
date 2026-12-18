@@ -99,7 +99,8 @@ export const frPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Calculatrice de Matrices', desc: 'Résolvez des systèmes linéaires, déterminants et inverses matricielles.', href: '/matrix', badge: 'Algèbre Linéaire' },
       { title: 'Calculatrice d\'Analyse', desc: 'Calculez des intégrales définies par la méthode de Simpson et des dérivées.', href: '/calculus', badge: 'Analyse' },
-      { title: 'Calculatrice Graphique', desc: 'Tracez des courbes 2D et analysez racines et asymptotes de façon dynamique.', href: '/graphing', badge: 'Géométrie' }
+      { title: 'Calculatrice Graphique', desc: 'Tracez des courbes 2D et analysez racines et asymptotes de façon dynamique.', href: '/graphing', badge: 'Géométrie' },
+      { title: 'Guide : Calculatrice Scientifique en C++', desc: 'Analyse d\'expressions avec Shunting-yard et précision IEEE 754 en C++.', href: '/blog/calculator-cpp', badge: 'Guide', cta: 'Lire le guide' }
     ]
   },
 
@@ -605,7 +606,9 @@ export const frPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Tuteur de Code & Compilateur', desc: 'Rédigez, compilez et testez des algorithmes bit à bit en C++ et Python.', href: '/compiler', badge: 'Bac à Sable' },
       { title: 'Calculatrice Scientifique', desc: 'Effectuez des calculs scientifiques multilignes et des puissances.', href: '/', badge: 'Arithmétique' },
-      { title: 'Calculatrice de Matrices', desc: 'Calculez des déterminants d\'algèbre linéaire et opérations matricielles.', href: '/matrix', badge: 'Algèbre Linéaire' }
+      { title: 'Calculatrice de Matrices', desc: 'Calculez des déterminants d\'algèbre linéaire et opérations matricielles.', href: '/matrix', badge: 'Algèbre Linéaire' },
+      { title: 'Guide : Les Pointeurs en C++', desc: 'Adresses mémoire, arithmétique des pointeurs et pointeurs intelligents avec exemples.', href: '/blog/pointers-cpp', badge: 'Guide', cta: 'Lire le guide' },
+      { title: 'Guide : Complexité Temporelle et Grand O', desc: 'O(1), O(n) et O(n²) expliqués avec des exemples de code C++.', href: '/blog/time-complexity', badge: 'Guide', cta: 'Lire le guide' }
     ]
   }
 };

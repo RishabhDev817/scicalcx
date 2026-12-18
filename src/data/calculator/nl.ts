@@ -99,7 +99,8 @@ export const nlPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Matrix Calculator', desc: 'Los stelsels van lineaire vergelijkingen, determinanten en inverse matrices op.', href: '/matrix', badge: 'Lineaire Algebra' },
       { title: 'Calculus Calculator', desc: 'Bereken bepaalde integralen via de Simpson-methode en numerieke afgeleiden.', href: '/calculus', badge: 'Analyse' },
-      { title: 'Grafische Rekenmachine', desc: 'Plot 2D-functies en inspecteer nulpunten en asymptoten dynamisch.', href: '/graphing', badge: 'Geometrie' }
+      { title: 'Grafische Rekenmachine', desc: 'Plot 2D-functies en inspecteer nulpunten en asymptoten dynamisch.', href: '/graphing', badge: 'Geometrie' },
+      { title: 'Gids: Rekenmachine Bouwen in C++', desc: 'Expressies parsen met Shunting-yard en IEEE 754-precisie in C++.', href: '/blog/calculator-cpp', badge: 'Gids', cta: 'Gids lezen' }
     ]
   },
 
@@ -605,7 +606,9 @@ export const nlPedagogy: Record<string, CalculatorPedagogyData> = {
     relatedTools: [
       { title: 'Code Tutor & Compiler', desc: 'Schrijf, compileer en voer bitsgewijze algoritmen uit in C++ en Python.', href: '/compiler', badge: 'Sandbox' },
       { title: 'Wetenschappelijke Rekenmachine', desc: 'Voer wetenschappelijke berekeningen en machten uit.', href: '/', badge: 'Rekenkunde' },
-      { title: 'Matrix Calculator', desc: 'Bereken determinanten en matrixbewerkingen.', href: '/matrix', badge: 'Lineaire Algebra' }
+      { title: 'Matrix Calculator', desc: 'Bereken determinanten en matrixbewerkingen.', href: '/matrix', badge: 'Lineaire Algebra' },
+      { title: 'Gids: Pointers in C++', desc: 'Geheugenadressen, pointerrekenen en smart pointers met voorbeelden.', href: '/blog/pointers-cpp', badge: 'Gids', cta: 'Gids lezen' },
+      { title: 'Gids: Tijdcomplexiteit en Big O', desc: 'O(1), O(n) en O(n²) uitgelegd met C++-codevoorbeelden.', href: '/blog/time-complexity', badge: 'Gids', cta: 'Gids lezen' }
     ]
   }
 };
