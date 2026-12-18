@@ -1,3 +1,23 @@
 # Redirects for SciCalcX
 /about/editorial-integrity /editorial-integrity 301
 /about/editorial-integrity/ /editorial-integrity/ 301
+
+# Untranslated blog posts: send locale URLs to the English article (GSC showed these as 404)
+/:lang/blog/cpp-basics /blog/cpp-basics/ 301
+/:lang/blog/cpp-basics/ /blog/cpp-basics/ 301
+/:lang/blog/debug-cpp /blog/debug-cpp/ 301
+/:lang/blog/debug-cpp/ /blog/debug-cpp/ 301
+/:lang/blog/derivative-rules /blog/derivative-rules/ 301
+/:lang/blog/derivative-rules/ /blog/derivative-rules/ 301
+/:lang/blog/linked-lists-arrays /blog/linked-lists-arrays/ 301
+/:lang/blog/linked-lists-arrays/ /blog/linked-lists-arrays/ 301
+/:lang/blog/matrix-multiplication /blog/matrix-multiplication/ 301
+/:lang/blog/matrix-multiplication/ /blog/matrix-multiplication/ 301
+/:lang/blog/python-biomechanics /blog/python-biomechanics/ 301
+/:lang/blog/python-biomechanics/ /blog/python-biomechanics/ 301
+/:lang/blog/quadratic-formula /blog/quadratic-formula/ 301
+/:lang/blog/quadratic-formula/ /blog/quadratic-formula/ 301
+/:lang/blog/sorting-cpp /blog/sorting-cpp/ 301
+/:lang/blog/sorting-cpp/ /blog/sorting-cpp/ 301
+/:lang/blog/standard-deviation /blog/standard-deviation/ 301
+/:lang/blog/standard-deviation/ /blog/standard-deviation/ 301

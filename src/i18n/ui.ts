@@ -1397,7 +1397,7 @@ export const ui = {
     'graphing.heading': 'Calculadora Gráfica 2D Online',
     'graphing.subheading': 'Plote múltiplas curvas, identifique pontos críticos, analise assíntotas e intersecções dinamicamente.',
     // Meta & SEO - Programming
-    'meta.programming.title': 'Calculadora Binária e Hexadecimal | Conversor de Bases | SciCalcX',
+    'meta.programming.title': 'Calculadora do Programador | Binário e Hexadecimal | SciCalcX',
     'meta.programming.desc': 'Calculadora de conversão de bases para programadores. Conversão entre Hex, Dec, Oct e Bin com operações lógicas bit a bit de 32 bits.',
     'meta.programming.keywords': 'calculadora do programador, conversor de bases, hexadecimal, binário, operações bitwise',
     'programming.eyebrow': 'Modo de Sistema: Lógica Binária & Bit a Bit',
@@ -1827,7 +1827,7 @@ export const ui = {
     'graphing.heading': 'Grafico Funzioni Online',
     'graphing.subheading': 'Traccia curve multiple, analizza asintoti, estremi locali e punti di intersezione in tempo reale.',
     // Meta & SEO - Programming
-    'meta.programming.title': 'Calcolatrice Binaria ed Esadecimale | Programmatori | SciCalcX',
+    'meta.programming.title': 'Calcolatrice Programmatore Online | Binario ed Esadecimale | SciCalcX',
     'meta.programming.desc': 'Calcolatrice di conversione basi numeriche per sviluppatori. Conversione tra Hex, Dec, Oct e Bin con operazioni logiche bit a bit a 32 bit.',
     'meta.programming.keywords': 'calcolatrice programmatore, conversione basi, esadecimale, binario, operazioni bitwise',
     'programming.eyebrow': 'Modalità Sistema: Logica Binaria & Bitwise',
