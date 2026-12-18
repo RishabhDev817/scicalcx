@@ -1,6 +1,6 @@
 ---
-title: "How to Find Matrix Determinant and Inverse (2x2 and 3x3 Worked Guide)"
-description: "Learn how to compute 2x2 and 3x3 determinants by hand, check when a matrix is singular (det = 0), and find the inverse with a complete 3x3 example."
+title: "Matrix Determinant and Inverse Guide"
+description: "Compute 2x2 and 3x3 matrix determinants by hand, identify singular matrices, and find inverses step by step with worked examples."
 pubDate: 2026-12-16
 author: "SciCalcX"
 category: "Linear Algebra"

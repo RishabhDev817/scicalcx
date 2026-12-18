@@ -1,0 +1,373 @@
+---
+import { useTranslations, useTranslatedPath } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+---
+
+<!-- Floating Feedback Trigger -->
+<button
+  type="button"
+  id="feedback-open-btn"
+  aria-haspopup="dialog"
+  aria-controls="feedback-dialog"
+  class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-brand-gray-dark border border-brand-border hover:border-brand-blue text-brand-text shadow-lg text-xs font-mono font-semibold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-blue"
+>
+  <svg class="w-4 h-4 text-brand-blue-neon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+  </svg>
+  <span class="hidden min-[380px]:inline">{t('feedback.button')}</span>
+</button>
+
+<!-- Feedback Dialog -->
+<dialog
+  id="feedback-dialog"
+  aria-labelledby="feedback-dialog-title"
+  data-key={web3FormsKey}
+  data-sending={t('feedback.sending')}
+  data-submit={t('feedback.submit')}
+  data-error={t('feedback.error')}
+  data-too-short={t('feedback.tooShort')}
+  data-rate-limited={t('feedback.rateLimited')}
+  class="w-full max-w-full sm:w-96 sm:max-w-[24rem] m-0 mt-auto sm:ml-auto sm:mr-4 sm:mb-4 p-0 rounded-t-2xl sm:rounded-2xl bg-brand-gray-dark border border-brand-border text-brand-text shadow-2xl backdrop:bg-black/60"
+>
+  <div class="p-4 sm:p-5 space-y-4">
+    <!-- Header -->
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h2 id="feedback-dialog-title" class="text-base font-bold text-brand-text">{t('feedback.title')}</h2>
+        <p class="text-xs text-brand-text-muted mt-0.5">{t('feedback.subtitle')}</p>
+      </div>
+      <button
+        type="button"
+        id="feedback-close-btn"
+        aria-label={t('feedback.close')}
+        class="p-1.5 rounded-lg text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover cursor-pointer transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Feedback Form -->
+    <form id="feedback-form" class="space-y-3.5" novalidate>
+      <!-- Honeypot -->
+      <input
+        type="checkbox"
+        name="botcheck"
+        id="feedback-botcheck"
+        class="sr-only"
+        tabindex="-1"
+        aria-hidden="true"
+        autocomplete="off"
+      />
+
+      <!-- Message -->
+      <div class="space-y-1">
+        <label for="feedback-message" class="sr-only">{t('feedback.messageLabel')}</label>
+        <textarea
+          id="feedback-message"
+          name="message"
+          rows="5"
+          maxlength="1000"
+          required
+          placeholder={t('feedback.messagePlaceholder')}
+          class="w-full rounded-xl bg-brand-black border border-brand-border px-3 py-2.5 text-base sm:text-sm text-brand-text placeholder:text-brand-text-dim focus:outline-none focus:border-brand-blue resize-y"
+        ></textarea>
+        <div class="flex justify-end">
+          <span id="feedback-char-count" class="text-xs font-mono text-brand-text-dim">0 / 1000</span>
+        </div>
+      </div>
+
+      <!-- Category Chips -->
+      <fieldset class="space-y-1.5">
+        <div class="flex flex-wrap gap-1.5">
+          <label class="cursor-pointer">
+            <input type="radio" name="category" value="Suggestion" checked class="peer sr-only" />
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-brand-border bg-brand-black/60 text-xs font-mono text-brand-text-muted peer-checked:border-brand-blue peer-checked:bg-brand-blue/15 peer-checked:text-brand-blue-neon peer-focus-visible:outline-2 peer-focus-visible:outline-brand-blue transition-colors">
+              {t('feedback.cat.suggestion')}
+            </span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="category" value="Bug" class="peer sr-only" />
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-brand-border bg-brand-black/60 text-xs font-mono text-brand-text-muted peer-checked:border-brand-blue peer-checked:bg-brand-blue/15 peer-checked:text-brand-blue-neon peer-focus-visible:outline-2 peer-focus-visible:outline-brand-blue transition-colors">
+              {t('feedback.cat.bug')}
+            </span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="category" value="Other" class="peer sr-only" />
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-brand-border bg-brand-black/60 text-xs font-mono text-brand-text-muted peer-checked:border-brand-blue peer-checked:bg-brand-blue/15 peer-checked:text-brand-blue-neon peer-focus-visible:outline-2 peer-focus-visible:outline-brand-blue transition-colors">
+              {t('feedback.cat.other')}
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Experience Rating -->
+      <div class="space-y-1.5">
+        <div id="feedback-rating-label" class="text-xs text-brand-text-muted font-medium">{t('feedback.ratingQuestion')}</div>
+        <div role="radiogroup" aria-labelledby="feedback-rating-label" class="flex items-center justify-between gap-2">
+          <button type="button" role="radio" aria-checked="false" data-rating="5" aria-label={t('feedback.rating.5')} class="fb-emoji-btn flex-1 py-1.5 rounded-xl border border-brand-border bg-brand-black/50 text-xl transition-transform motion-reduce:transition-none cursor-pointer">😍</button>
+          <button type="button" role="radio" aria-checked="false" data-rating="4" aria-label={t('feedback.rating.4')} class="fb-emoji-btn flex-1 py-1.5 rounded-xl border border-brand-border bg-brand-black/50 text-xl transition-transform motion-reduce:transition-none cursor-pointer">😊</button>
+          <button type="button" role="radio" aria-checked="false" data-rating="3" aria-label={t('feedback.rating.3')} class="fb-emoji-btn flex-1 py-1.5 rounded-xl border border-brand-border bg-brand-black/50 text-xl transition-transform motion-reduce:transition-none cursor-pointer">😐</button>
+          <button type="button" role="radio" aria-checked="false" data-rating="2" aria-label={t('feedback.rating.2')} class="fb-emoji-btn flex-1 py-1.5 rounded-xl border border-brand-border bg-brand-black/50 text-xl transition-transform motion-reduce:transition-none cursor-pointer">🙁</button>
+          <button type="button" role="radio" aria-checked="false" data-rating="1" aria-label={t('feedback.rating.1')} class="fb-emoji-btn flex-1 py-1.5 rounded-xl border border-brand-border bg-brand-black/50 text-xl transition-transform motion-reduce:transition-none cursor-pointer">😞</button>
+        </div>
+      </div>
+
+      <!-- Optional Email -->
+      <div class="space-y-1">
+        <label for="feedback-email" class="block text-xs text-brand-text-muted">{t('feedback.emailLabel')}</label>
+        <input
+          type="email"
+          id="feedback-email"
+          name="email"
+          placeholder={t('feedback.emailPlaceholder')}
+          class="w-full rounded-xl bg-brand-black border border-brand-border px-3 py-2 text-base sm:text-sm text-brand-text placeholder:text-brand-text-dim focus:outline-none focus:border-brand-blue"
+        />
+        <p class="text-xs text-brand-text-dim">{t('feedback.emailNote')}</p>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        id="feedback-submit-btn"
+        class="w-full py-2.5 px-4 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white font-semibold text-sm transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+      >
+        {t('feedback.submit')}
+      </button>
+
+      <!-- Live Status -->
+      <div id="feedback-status" aria-live="polite" class="text-xs text-red-400 min-h-[1rem]"></div>
+
+      <!-- Privacy Note -->
+      <p class="text-xs text-brand-text-dim leading-relaxed">
+        {t('feedback.privacyNote')}{' '}
+        <a href={translatePath('/privacy')} class="text-brand-blue-neon hover:underline">{t('feedback.privacyLink')}</a>
+      </p>
+    </form>
+
+    <!-- Success Panel -->
+    <div id="feedback-success-panel" class="hidden py-6 text-center space-y-4">
+      <div class="text-3xl" aria-hidden="true">✅</div>
+      <p class="text-sm font-medium text-brand-text" aria-live="polite">{t('feedback.success')}</p>
+      <button
+        type="button"
+        id="feedback-success-close"
+        class="px-4 py-2 rounded-xl border border-brand-border bg-brand-black/60 hover:bg-brand-gray-hover text-xs font-mono text-brand-text cursor-pointer transition-colors"
+      >
+        {t('feedback.close')}
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    const openBtn = document.getElementById('feedback-open-btn') as HTMLButtonElement | null;
+    const dialog = document.getElementById('feedback-dialog') as HTMLDialogElement | null;
+    const closeBtn = document.getElementById('feedback-close-btn') as HTMLButtonElement | null;
+    const form = document.getElementById('feedback-form') as HTMLFormElement | null;
+    const messageEl = document.getElementById('feedback-message') as HTMLTextAreaElement | null;
+    const charCount = document.getElementById('feedback-char-count');
+    const emailEl = document.getElementById('feedback-email') as HTMLInputElement | null;
+    const botcheckEl = document.getElementById('feedback-botcheck') as HTMLInputElement | null;
+    const submitBtn = document.getElementById('feedback-submit-btn') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('feedback-status');
+    const successPanel = document.getElementById('feedback-success-panel');
+    const successCloseBtn = document.getElementById('feedback-success-close') as HTMLButtonElement | null;
+    const emojiBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.fb-emoji-btn'));
+
+    if (!openBtn || !dialog || !form || !messageEl || !submitBtn || !statusEl || !successPanel) return;
+
+    let selectedRating = '';
+    let autoCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
+    // Position floating button above CookieBanner when visible
+    function syncCookieOffset() {
+      const banner = document.getElementById('cookie-banner');
+      if (!banner) return;
+      const isHidden = banner.classList.contains('translate-y-full') || banner.classList.contains('opacity-0');
+      if (isHidden) {
+        openBtn!.style.bottom = '';
+      } else {
+        const rect = banner.getBoundingClientRect();
+        openBtn!.style.bottom = `${Math.ceil(rect.height + 24)}px`;
+      }
+    }
+
+    const cookieBanner = document.getElementById('cookie-banner');
+    if (cookieBanner) {
+      const observer = new MutationObserver(syncCookieOffset);
+      observer.observe(cookieBanner, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('resize', syncCookieOffset);
+      syncCookieOffset();
+    }
+
+    function openDialog() {
+      if (autoCloseTimer) {
+        clearTimeout(autoCloseTimer);
+        autoCloseTimer = null;
+      }
+      form!.classList.remove('hidden');
+      successPanel!.classList.add('hidden');
+      statusEl!.textContent = '';
+      dialog!.showModal();
+    }
+
+    function closeDialog() {
+      if (autoCloseTimer) {
+        clearTimeout(autoCloseTimer);
+        autoCloseTimer = null;
+      }
+      dialog!.close();
+    }
+
+    openBtn.addEventListener('click', openDialog);
+    closeBtn?.addEventListener('click', closeDialog);
+    successCloseBtn?.addEventListener('click', closeDialog);
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeDialog();
+    });
+
+    dialog.addEventListener('close', () => {
+      openBtn.focus();
+    });
+
+    messageEl.addEventListener('input', () => {
+      if (charCount) {
+        charCount.textContent = `${messageEl.value.length} / 1000`;
+      }
+    });
+
+    emojiBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-rating') || '';
+        selectedRating = selectedRating === val ? '' : val;
+        emojiBtns.forEach((b) => {
+          const isSel = b.getAttribute('data-rating') === selectedRating;
+          b.setAttribute('aria-checked', String(isSel));
+          b.classList.toggle('ring-2', isSel);
+          b.classList.toggle('ring-brand-blue', isSel);
+          b.classList.toggle('scale-110', isSel);
+          b.classList.toggle('motion-reduce:scale-100', isSel);
+        });
+      });
+    });
+
+    function showSuccessState() {
+      form!.classList.add('hidden');
+      successPanel!.classList.remove('hidden');
+      form!.reset();
+      selectedRating = '';
+      emojiBtns.forEach((b) => {
+        b.setAttribute('aria-checked', 'false');
+        b.classList.remove('ring-2', 'ring-brand-blue', 'scale-110', 'motion-reduce:scale-100');
+      });
+      if (charCount) charCount.textContent = '0 / 1000';
+      autoCloseTimer = setTimeout(() => {
+        if (dialog!.open) closeDialog();
+      }, 4000);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = '';
+
+      if (botcheckEl?.checked) {
+        showSuccessState();
+        return;
+      }
+
+      const msg = messageEl.value.trim();
+      if (msg.length < 10) {
+        statusEl.textContent = dialog.getAttribute('data-too-short') || 'Please write a little more (at least 10 characters).';
+        messageEl.focus();
+        return;
+      }
+
+      const now = Date.now();
+      const hourAgo = now - 3600000;
+      let times: number[] = [];
+      try {
+        const raw = JSON.parse(localStorage.getItem('scicalcx_fb_times') || '[]');
+        if (Array.isArray(raw)) {
+          times = raw.filter((t) => typeof t === 'number' && t > hourAgo);
+        }
+      } catch {
+        times = [];
+      }
+      if (times.length >= 3) {
+        statusEl.textContent = dialog.getAttribute('data-rate-limited') || 'You have sent several messages already. Please try again later.';
+        return;
+      }
+
+      const accessKey = dialog.getAttribute('data-key') || '';
+      if (!accessKey) {
+        console.warn('Feedback key missing');
+        statusEl.textContent = dialog.getAttribute('data-error') || 'Could not send. Please try again.';
+        return;
+      }
+
+      const categoryInput = form.querySelector<HTMLInputElement>('input[name="category"]:checked');
+      const category = categoryInput?.value || 'Suggestion';
+      const email = emailEl?.value.trim() || '';
+      const ratingLabel = selectedRating || '-';
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = dialog.getAttribute('data-sending') || 'Sending…';
+
+      const payload: Record<string, unknown> = {
+        access_key: accessKey,
+        subject: `SciCalcX feedback: ${category} (${ratingLabel}/5)`,
+        from_name: 'SciCalcX Feedback',
+        category,
+        rating: selectedRating || 'none',
+        message: msg,
+        page: location.pathname,
+        lang: document.documentElement.lang,
+        theme: document.documentElement.classList.contains('light') ? 'light' : 'dark',
+        viewport: `${window.innerWidth}x${window.innerHeight}`,
+        userAgent: navigator.userAgent,
+        botcheck: false,
+      };
+      if (email) payload.email = email;
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(10000),
+        });
+        const json = await res.json();
+        if (res.ok && json && json.success === true) {
+          times.push(Date.now());
+          try {
+            localStorage.setItem('scicalcx_fb_times', JSON.stringify(times));
+          } catch {}
+          showSuccessState();
+        } else {
+          statusEl.textContent = dialog.getAttribute('data-error') || 'Could not send. Please try again.';
+        }
+      } catch {
+        statusEl.textContent = dialog.getAttribute('data-error') || 'Could not send. Please try again.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = dialog.getAttribute('data-submit') || 'Send Feedback';
+      }
+    });
+  })();
+</script>

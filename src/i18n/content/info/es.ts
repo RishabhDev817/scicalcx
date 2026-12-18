@@ -1,4 +1,4 @@
-import type { InfoPageContent } from '../infoPages';
+﻿import type { InfoPageContent } from '../infoPages';
 
 export const esInfo: InfoPageContent = {
   about: {
@@ -37,7 +37,7 @@ export const esInfo: InfoPageContent = {
     subjectLabel: 'Asunto de Consulta',
     messageLabel: 'Tu Mensaje',
     submitBtn: 'Enviar Consulta al Equipo',
-    successNotice: '¡Cliente de correo inicializado! Si tu aplicación de correo no abrió automáticamente, escribe a support@scicalcx.com.',
+    successNotice: '¡Cliente de correo inicializado! Si tu aplicación de correo no abrió automáticamente, escribe a scicalcx@gmail.com.',
   },
   terms: {
     badge: 'Acuerdos Legales',
@@ -99,7 +99,7 @@ export const esInfo: InfoPageContent = {
         title: '8. Modificaciones y Contacto', 
         paragraphs: [
           'Nos reservamos el derecho de modificar estos términos en cualquier momento. Los cambios significativos se señalarán mediante la fecha actualizada al inicio del documento.',
-          'Las consultas sobre estos términos deben dirigirse a nuestro equipo en support@scicalcx.com.'
+          'Las consultas sobre estos términos deben dirigirse a nuestro equipo en scicalcx@gmail.com.'
         ]
       },
     ],
@@ -121,7 +121,9 @@ export const esInfo: InfoPageContent = {
         paragraphs: [
           'Las herramientas matemáticas principales de SciCalcX—incluyendo la Calculadora Científica, la Calculadora de Matrices, la Calculadora de Cálculo, el Graficador, la Calculadora Estadística y el Registro de Programador—realizan sus cálculos localmente en el navegador web donde es compatible.',
           'Al ingresar fórmulas como "sin(45)", definir matrices 3x3 o calcular la desviación estándar de un conjunto de datos, la evaluación matemática la ejecuta localmente el motor JavaScript de tu navegador. Tus expresiones matemáticas, variables y valores numéricos nunca se envían a nuestros servidores, nunca se guardan en bases de datos remotas y jamás son inspeccionados por terceros.',
-          'El conversor de divisas carga los tipos de cambio desde un servicio externo (ExchangeRate-API, con un proveedor de respaldo). Tu importe y selecciones no se envían; el proveedor puede ver tu dirección IP como en cualquier solicitud web.'
+          'El conversor de divisas carga los tipos de cambio desde un servicio externo (ExchangeRate-API, con un proveedor de respaldo). Tu importe y selecciones no se envían; el proveedor puede ver tu dirección IP como en cualquier solicitud web.',
+          'Si envías comentarios, tu mensaje, la categoría y valoración elegidas, la página en la que estabas y datos básicos del dispositivo (tamaño de pantalla, navegador) se envían por correo electrónico a través de Web3Forms. Tu dirección de correo solo se envía si la introduces.',
+          'La extensión de navegador SciCalcX Quick Calc realiza los cálculos localmente en tu dispositivo, no recopila datos personales y solo guarda tus últimos 5 resultados y las tasas de cambio en caché en el almacenamiento local del navegador. No realiza solicitudes de red, salvo una consulta opcional de tasas de cambio públicas al abrir la pestaña de Divisas.'
         ]
       },
       { 
@@ -160,13 +162,13 @@ export const esInfo: InfoPageContent = {
           '• Cloudflare: Utiliza cookies técnicas de seguridad y enrutamiento perimetral para mitigar ataques de denegación de servicio (DDoS) y garantizar una entrega rápida.',
           '• Google Analytics 4 (ID de medición: G-XSYVYWTGTS): Recopila métricas estadísticas de tráfico agregadas y no identificables personalmente (como páginas vistas, categorías de dispositivo y sitios de referencia) que nos permiten evaluar el uso de las calculadoras y optimizar el rendimiento.',
           '• Google AdSense: Los proveedores externos, incluido Google, utilizan cookies para mostrar anuncios basados en las visitas anteriores del usuario a este o a otros sitios web. El uso de cookies publicitarias por parte de Google permite a sus asociados servir anuncios adaptados a la navegación.',
-          'Los usuarios pueden inhabilitar la publicidad personalizada a través de la Configuración de Anuncios de Google (https://adssettings.google.com/) o mediante el portal de la Network Advertising Initiative (http://www.aboutads.info/choices/).'
+          'Los usuarios pueden inhabilitar la publicidad personalizada a través de la Configuración de Anuncios de Google (https://www.google.com/settings/ads) o mediante el portal de la Network Advertising Initiative (http://www.aboutads.info/choices/).'
         ]
       },
       { 
         title: '7. Consultas de Contacto y Correo Directo', 
         paragraphs: [
-          'Si envías una consulta a través de nuestra página de Contacto o nos escribes a support@scicalcx.com, tu dirección de correo, nombre y el contenido del mensaje se utilizan únicamente para atender tu consulta, depurar problemas reportados y brindar soporte técnico. No incorporamos estos datos a boletines comerciales ni comercializamos listas de correo.'
+          'Si envías una consulta a través de nuestra página de Contacto o nos escribes a scicalcx@gmail.com, tu dirección de correo, nombre y el contenido del mensaje se utilizan únicamente para atender tu consulta, depurar problemas reportados y brindar soporte técnico. No incorporamos estos datos a boletines comerciales ni comercializamos listas de correo.'
         ]
       },
       { 
@@ -178,14 +180,14 @@ export const esInfo: InfoPageContent = {
       { 
         title: '9. Privacidad Infantil en Línea (COPPA)', 
         paragraphs: [
-          'SciCalcX es una plataforma educativa diseñada para estudiantes, educadores y profesionales. No recopilamos conscientemente información personal identificable de menores de 13 años. Si consideras que un menor nos ha facilitado datos personales por correo, contáctanos en support@scicalcx.com para proceder a su inmediata eliminación.'
+          'SciCalcX es una plataforma educativa diseñada para estudiantes, educadores y profesionales. No recopilamos conscientemente información personal identificable de menores de 13 años. Si consideras que un menor nos ha facilitado datos personales por correo, contáctanos en scicalcx@gmail.com para proceder a su inmediata eliminación.'
         ]
       },
       { 
         title: '10. Derechos Internacionales del Usuario (RGPD y CCPA/CPRA)', 
         paragraphs: [
           'En función de tu ubicación geográfica, puedes ostentar derechos reconocidos por ley respecto a tus datos personales, incluidos los derechos de acceso, rectificación o supresión. Al no almacenar SciCalcX perfiles de usuario ni fórmulas en servidores, la gran mayoría de la información puede suprimirse directamente en tu propio equipo vaciando la caché y el almacenamiento local de tu navegador.',
-          'Para cualquier duda o solicitud en materia de privacidad, puedes dirigirte a nuestro equipo en support@scicalcx.com.'
+          'Para cualquier duda o solicitud en materia de privacidad, puedes dirigirte a nuestro equipo en scicalcx@gmail.com.'
         ]
       },
     ],
@@ -235,7 +237,7 @@ export const esInfo: InfoPageContent = {
         title: 'Reporte de Errores y Correcciones Continuas',
         paragraphs: [
           'La ciencia y las matemáticas progresan mediante la contrastación. Si detectas cualquier discrepancia, ambigüedad o defecto numérico en nuestras herramientas o artículos, agradecemos tu reporte. Analizamos cada comunicación con prontitud y publicamos las correcciones con total transparencia.',
-          'Puedes comunicar errores escribiendo a support@scicalcx.com o abriendo una incidencia pública en nuestro repositorio de GitHub en github.com/RishabhDev817/scicalcx.'
+          'Puedes comunicar errores escribiendo a scicalcx@gmail.com o abriendo una incidencia pública en nuestro repositorio de GitHub en github.com/RishabhDev817/scicalcx.'
         ]
       }
     ]

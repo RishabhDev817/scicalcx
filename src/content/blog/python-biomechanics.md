@@ -1,6 +1,6 @@
 ---
-title: "Kinematic Analysis of Human Movement: Computing Velocity and Acceleration from Discrete Position Data"
-description: "Learn how to compute velocity and acceleration from motion-capture position data. Master numerical differentiation, finite difference methods, and scientific Python algorithms."
+title: "Python Kinematics: Velocity & Acceleration"
+description: "Compute velocity and acceleration from discrete position data in Python using finite differences, smoothing, and biomechanical examples."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

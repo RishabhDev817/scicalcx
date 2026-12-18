@@ -1,6 +1,6 @@
 ---
-title: "Complejidad Temporal Explicada: Guía Completa de la Notación Big-O y Notación Asintótica"
-description: "Domina la eficiencia algorítmica. Comprende las definiciones formales de Big-O, Big-Omega y Big-Theta, analiza bucles de código y compara curvas de crecimiento asintótico."
+title: "Complejidad Temporal y Notación Big-O"
+description: "Aprende la notación Big-O y analiza el rendimiento de algoritmos en tiempo y espacio con ejemplos prácticos paso a paso."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

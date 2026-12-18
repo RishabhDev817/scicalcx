@@ -6,6 +6,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { compilerContent } from '../../i18n/content/compilerContent';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 
 interface Props {
   lang?: SupportedLanguage;
@@ -93,5 +94,6 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
   <!-- Localized FAQ Accordion & JSON-LD Schema -->
   <div class="w-full max-w-6xl mx-auto">
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="compiler" lang={lang} />
   </div>
 </Layout>

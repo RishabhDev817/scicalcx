@@ -2,6 +2,7 @@
 // CommandPalette.astro - Universal Raycast-style ⌘K Command Palette & Constants Library
 import { useTranslatedPath, getLangFromUrl } from '../i18n/utils';
 import type { SupportedLanguage } from '../i18n/ui';
+import { isExtensionLive } from '../data/extension';
 
 interface Props {
   lang?: SupportedLanguage;
@@ -115,6 +116,8 @@ const translatePath = useTranslatedPath(currentLang);
   statisticsUrl: translatePath('/statistics'),
   converterUrl: translatePath('/converter'),
   compilerUrl: translatePath('/compiler'),
+  extensionUrl: isExtensionLive() ? translatePath('/extension') : '',
+  showExtension: isExtensionLive(),
   blogUrl: translatePath('/blog')
 }}>
   (function() {
@@ -138,7 +141,8 @@ const translatePath = useTranslatedPath(currentLang);
       { id: 'tool-prog', type: 'tool', title: 'Programmer Calculator', desc: 'Hex, binary, octal, decimal & bitwise logic', url: programmingUrl, icon: '💻', tags: 'bitwise binary hex bit programmer logic' },
       { id: 'tool-stats', type: 'tool', title: 'Statistics Suite', desc: 'Mean, median, mode, variance, standard deviation', url: statisticsUrl, icon: '📊', tags: 'statistics mean median stddev variance distribution' },
       { id: 'tool-conv', type: 'tool', title: 'Unit Converter', desc: 'Length, mass, temperature, speed, area, volume, time, data', url: converterUrl, icon: '📏', tags: 'unit converter length mass temperature convert km miles kg lb celsius fahrenheit' },
-      { id: 'tool-comp', type: 'tool', title: 'AI Code Tutor & Compiler', desc: 'C++, Python & JS in-browser sandbox runner', url: compilerUrl, icon: '⚡', tags: 'compiler code python cpp execution tutor' },
+      { id: 'tool-comp', type: 'tool', title: 'Code Tutor & Compiler', desc: 'C++, Python & C in-browser sandbox runner', url: compilerUrl, icon: '⚡', tags: 'compiler code python cpp execution tutor' },
+      ...(showExtension ? [{ id: 'tool-ext', type: 'tool', title: 'Quick Calc Extension', desc: 'Right-click or press Alt+S to calculate on any webpage', url: extensionUrl, icon: '🧩', tags: 'extension browser edge firefox chrome quick calc' }] : []),
       { id: 'tool-blog', type: 'tool', title: 'Handbooks & Engineering Blog', desc: 'Pedagogical guides and math articles', url: blogUrl, icon: '📚', tags: 'blog articles guide documentation' },
 
       // --- PHYSICAL CONSTANTS ---

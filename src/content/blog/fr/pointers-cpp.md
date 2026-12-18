@@ -1,6 +1,6 @@
 ---
-title: "Les Pointeurs en C++ : Gestion de la Mémoire, Arithmétique et Pointeurs Intelligents"
-description: "Comprenez en profondeur les pointeurs en C++. Maîtrisez les adresses mémoire, le déréférencement, l'allocation dynamique sur le tas et les smart pointers (unique_ptr, shared_ptr)."
+title: "Pointeurs en C++ : Mémoire et Smart Pointers"
+description: "Maîtrisez les pointeurs en C++, les adresses mémoire, l’arithmétique de pointeurs et les pointeurs intelligents pas à pas."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

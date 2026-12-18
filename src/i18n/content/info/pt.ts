@@ -1,4 +1,4 @@
-import type { InfoPageContent } from '../infoPages';
+﻿import type { InfoPageContent } from '../infoPages';
 
 export const ptInfo: InfoPageContent = {
   about: {
@@ -37,7 +37,7 @@ export const ptInfo: InfoPageContent = {
     subjectLabel: 'Assunto',
     messageLabel: 'Mensagem',
     submitBtn: 'Enviar Mensagem para a Equipe',
-    successNotice: 'Cliente de e-mail iniciado! Caso não abra automaticamente, envie sua mensagem para support@scicalcx.com.',
+    successNotice: 'Cliente de e-mail iniciado! Caso não abra automaticamente, envie sua mensagem para scicalcx@gmail.com.',
   },
   terms: {
     badge: 'Termos Legais',
@@ -99,7 +99,7 @@ export const ptInfo: InfoPageContent = {
         title: '8. Modificações e Contato', 
         paragraphs: [
           'Reservamo-nos o direito de atualizar estes termos a qualquer momento. Alterações relevantes serão destacadas pela data de atualização no início deste documento.',
-          'Dúvidas sobre estes termos podem ser encaminhadas para support@scicalcx.com.'
+          'Dúvidas sobre estes termos podem ser encaminhadas para scicalcx@gmail.com.'
         ]
       },
     ],
@@ -121,7 +121,9 @@ export const ptInfo: InfoPageContent = {
         paragraphs: [
           'As calculadoras matemáticas fundamentais do SciCalcX—Científica, Matrizes, Cálculo, Gráficos, Estatística e Programador—realizam seus cálculos localmente no seu navegador onde suportado.',
           'Ao digitar expressões como "sin(45)", configurar uma matriz ou calcular o desvio-padrão de uma amostra, o processamento ocorre localmente no motor JavaScript do seu aparelho. Suas fórmulas e números nunca são enviados aos nossos servidores nem salvos em bancos de dados remotos.',
-          'O conversor de moedas carrega taxas de câmbio de um serviço de terceiros (ExchangeRate-API, com provedor alternativo). Seu valor e suas escolhas não são enviados; o provedor pode ver seu endereço IP como em qualquer solicitação na web.'
+          'O conversor de moedas carrega taxas de câmbio de um serviço de terceiros (ExchangeRate-API, com provedor alternativo). Seu valor e suas escolhas não são enviados; o provedor pode ver seu endereço IP como em qualquer solicitação na web.',
+          'Se você enviar feedback, sua mensagem, a categoria e a avaliação escolhidas, a página visitada e informações básicas do dispositivo (tamanho da tela, navegador) são enviadas por e-mail pelo Web3Forms. Seu endereço de e-mail só é enviado se você o informar.',
+          'A extensão de navegador SciCalcX Quick Calc executa cálculos localmente no seu dispositivo, não coleta dados pessoais e armazena apenas seus últimos 5 resultados e taxas de câmbio em cache no armazenamento local do navegador. Ela não envia solicitações de rede, exceto uma consulta opcional de taxas de câmbio públicas ao abrir a aba Moedas.'
         ]
       },
       { 
@@ -160,13 +162,13 @@ export const ptInfo: InfoPageContent = {
           '• Cloudflare: Utiliza cookies técnicos de segurança para mitigar ciberataques e agilizar a entrega de conteúdo.',
           '• Google Analytics 4 (ID de Medição: G-XSYVYWTGTS): Reúne dados estatísticos agregados e anônimos (páginas visualizadas, tipo de dispositivo, referenciadores) para nos ajudar a aprimorar as interfaces.',
           '• Google AdSense: Fornecedores terceirizados, incluindo o Google, utilizam cookies para veicular anúncios com base em visitas anteriores dos usuários a este e outros sites.',
-          'Você pode desativar a personalização de anúncios visitando as Configurações de Anúncios do Google (https://adssettings.google.com/) ou pela Network Advertising Initiative (http://www.aboutads.info/choices/).'
+          'Você pode desativar a personalização de anúncios visitando as Configurações de Anúncios do Google (https://www.google.com/settings/ads) ou pela Network Advertising Initiative (http://www.aboutads.info/choices/).'
         ]
       },
       { 
         title: '7. Mensagens de Contato e E-mail', 
         paragraphs: [
-          'Ao enviar uma solicitação pela página de Contato ou diretamente para support@scicalcx.com, seus dados e mensagem serão utilizados unicamente para prestar o suporte técnico ou depurar falhas. Seus dados nunca são incluídos em listas comerciais.'
+          'Ao enviar uma solicitação pela página de Contato ou diretamente para scicalcx@gmail.com, seus dados e mensagem serão utilizados unicamente para prestar o suporte técnico ou depurar falhas. Seus dados nunca são incluídos em listas comerciais.'
         ]
       },
       { 
@@ -178,14 +180,14 @@ export const ptInfo: InfoPageContent = {
       { 
         title: '9. Privacidade de Menores (COPPA)', 
         paragraphs: [
-          'O SciCalcX é voltado para aprendizado de ciências e matemática. Não coletamos intencionalmente dados de crianças menores de 13 anos. Caso tome conhecimento de que uma criança nos enviou dados por e-mail, entre em contato com support@scicalcx.com para remoção imediata.'
+          'O SciCalcX é voltado para aprendizado de ciências e matemática. Não coletamos intencionalmente dados de crianças menores de 13 anos. Caso tome conhecimento de que uma criança nos enviou dados por e-mail, entre em contato com scicalcx@gmail.com para remoção imediata.'
         ]
       },
       { 
         title: '10. Direitos dos Usuários (LGPD / GDPR)', 
         paragraphs: [
           'De acordo com a Lei Geral de Proteção de Dados (LGPD) e legislações internacionais, você possui direitos de acesso, retificação e exclusão de seus dados. Como o SciCalcX não armazena identidades nem fórmulas em servidores, você pode excluir a quase totalidade das informações limpando o cache e o localStorage do seu navegador.',
-          'Para quaisquer dúvidas de privacidade, contate support@scicalcx.com.'
+          'Para quaisquer dúvidas de privacidade, contate scicalcx@gmail.com.'
         ]
       },
     ],
@@ -235,7 +237,7 @@ export const ptInfo: InfoPageContent = {
         title: 'Canal de Correções e Notificação de Falhas',
         paragraphs: [
           'A matemática e a ciência evoluem pelo questionamento constante. Caso encontre qualquer divergência ou erro de cálculo, agradecemos seu reporte para que possamos investigar e corrigir prontamente.',
-          'Você pode enviar suas observações para support@scicalcx.com ou abrir uma issue no nosso repositório no GitHub: github.com/RishabhDev817/scicalcx.'
+          'Você pode enviar suas observações para scicalcx@gmail.com ou abrir uma issue no nosso repositório no GitHub: github.com/RishabhDev817/scicalcx.'
         ]
       }
     ]

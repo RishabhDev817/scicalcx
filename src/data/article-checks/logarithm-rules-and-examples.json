@@ -1,0 +1,11 @@
+[
+  { "expression": "ln(128)/ln(2)", "expected": 7 },
+  { "expression": "log(25*4)", "expected": 2 },
+  { "expression": "ln(81)/ln(3)", "expected": 4 },
+  { "expression": "ln(200)/ln(5)", "expected": 3.2920296742201793 },
+  { "expression": "ln(20)/ln(2)", "expected": 4.321928094887362 },
+  { "expression": "ln(32)/ln(2)+ln(4)/ln(2)", "expected": 7 },
+  { "expression": "log(500)-log(5)", "expected": 2 },
+  { "expression": "ln(64)/ln(4)", "expected": 3 },
+  { "expression": "ln(125)/ln(5)", "expected": 3 }
+]

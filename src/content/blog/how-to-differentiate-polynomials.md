@@ -1,6 +1,6 @@
 ---
-title: "How to Differentiate Polynomials: Step-by-Step Guide with Examples"
-description: "Learn how to differentiate polynomials with the power, sum, and constant rules using three worked examples and common mistake checks."
+title: "How to Differentiate Polynomials"
+description: "Differentiate polynomial sums and powers of x step by step using the power rule, with three worked examples and common mistakes."
 pubDate: 2026-12-16
 author: "SciCalcX"
 category: "Calculus & Analysis"

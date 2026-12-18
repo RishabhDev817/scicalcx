@@ -1,6 +1,6 @@
 ---
-title: "Zeitkomplexität verständlich erklärt: Die O-Notation für Einsteiger"
-description: "Verstehen Sie algorithmische Effizienz. Berechnen Sie die Big-O-Laufzeitkomplexität mit praxisnahen C++-Codebeispielen."
+title: "Zeitkomplexität & Big-O einfach erklärt"
+description: "Lernen Sie die O-Notation und Zeitkomplexität von Algorithmen anhand verständlicher Schleifenbeispiele und Laufzeitvergleiche."
 pubDate: "2026-07-22"
 author: "SciCalcX"
 updatedDate: "2026-09-21"

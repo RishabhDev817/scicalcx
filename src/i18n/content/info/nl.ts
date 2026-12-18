@@ -1,4 +1,4 @@
-import type { InfoPageContent } from '../infoPages';
+﻿import type { InfoPageContent } from '../infoPages';
 
 export const nlInfo: InfoPageContent = {
   about: {
@@ -37,7 +37,7 @@ export const nlInfo: InfoPageContent = {
     subjectLabel: 'Onderwerp',
     messageLabel: 'Uw Bericht',
     submitBtn: 'Bericht Verzenden',
-    successNotice: 'Uw e-mailclient is geopend! U kunt ook direct mailen naar support@scicalcx.com.',
+    successNotice: 'Uw e-mailclient is geopend! U kunt ook direct mailen naar scicalcx@gmail.com.',
   },
   terms: {
     badge: 'Juridische Voorwaarden',
@@ -99,7 +99,7 @@ export const nlInfo: InfoPageContent = {
         title: '8. Wijzigingen en Contact', 
         paragraphs: [
           'Wij behouden ons het recht voor deze voorwaarden op elk moment aan te passen. Wijzigingen worden aangegeven met een bijgewerkte datum bovenaan dit document.',
-          'Vragen over deze voorwaarden kunt u richten aan support@scicalcx.com.'
+          'Vragen over deze voorwaarden kunt u richten aan scicalcx@gmail.com.'
         ]
       },
     ],
@@ -121,7 +121,9 @@ export const nlInfo: InfoPageContent = {
         paragraphs: [
           'De wiskundige kerntools van SciCalcX—waaronder de Wetenschappelijke Rekenmachine, Matrix Rekenmachine, Calculus Solver, Grafische Plotter, Statistiek Rekenmachine en Programmeur Bitboard—voeren hun berekeningen lokaal in uw webbrowser uit waar ondersteund.',
           'Wanneer u berekeningen invoert zoals "sin(45)", een matrix definieert of een standaarddeviatie berekent, wordt de formule lokaal geëvalueerd door de JavaScript-engine van uw browser. Uw formules, variabelen en datasets worden nooit naar onze servers verzonden en nooit opgeslagen in externe databases.',
-          'De valutaomrekenaar haalt wisselkoersen op bij een externe dienst (ExchangeRate-API, met een back-upprovider). Uw bedrag en keuzes worden niet verzonden; de aanbieder kan wel uw IP-adres zien zoals bij elk webverzoek.'
+          'De valutaomrekenaar haalt wisselkoersen op bij een externe dienst (ExchangeRate-API, met een back-upprovider). Uw bedrag en keuzes worden niet verzonden; de aanbieder kan wel uw IP-adres zien zoals bij elk webverzoek.',
+          'Als u feedback verstuurt, worden uw bericht, gekozen categorie en beoordeling, de bezochte pagina en basisgegevens van het apparaat (schermgrootte, browser) per e-mail verzonden via Web3Forms. Uw e-mailadres wordt alleen verzonden als u dit invult.',
+          'De browserextensie SciCalcX Quick Calc voert berekeningen lokaal op uw apparaat uit, verzamelt geen persoonlijke gegevens en slaat alleen uw laatste 5 resultaten en gecachte wisselkoersen op in de lokale browseropslag. Er worden geen netwerkverzoeken verzonden, behalve een optionele opvraging van openbare wisselkoersen wanneer u het tabblad Valuta opent.'
         ]
       },
       { 
@@ -160,13 +162,13 @@ export const nlInfo: InfoPageContent = {
           '• Cloudflare: Gebruikt technische beveiligingscookies om cyberaanvallen af te slaan en inhoud snel te leveren.',
           '• Google Analytics 4 (Meet-ID: G-XSYVYWTGTS): Verzamelt geaggregeerde, niet-persoonlijke statistieken (zoals bekeken pagina\'s en apparaatcategorieën) om de gebruiksvriendelijkheid van de rekenmachines te verbeteren.',
           '• Google AdSense: Externe leveranciers, waaronder Google, gebruiken cookies om advertenties weer te geven op basis van eerdere bezoeken aan deze of andere websites.',
-          'U kunt gepersonaliseerde advertenties uitschakelen via Google Advertentie-instellingen (https://adssettings.google.com/) of via de Network Advertising Initiative (http://www.aboutads.info/choices/).'
+          'U kunt gepersonaliseerde advertenties uitschakelen via Google Advertentie-instellingen (https://www.google.com/settings/ads) of via de Network Advertising Initiative (http://www.aboutads.info/choices/).'
         ]
       },
       { 
         title: '7. Contactberichten en E-mail', 
         paragraphs: [
-          'Wanneer u contact met ons opneemt via het formulier of direct mailt naar support@scicalcx.com, worden uw naam, e-mailadres en bericht uitsluitend gebruikt om uw vraag te beantwoorden en technische ondersteuning te bieden. Wij voegen u niet toe aan marketingnieuwsbrieven.'
+          'Wanneer u contact met ons opneemt via het formulier of direct mailt naar scicalcx@gmail.com, worden uw naam, e-mailadres en bericht uitsluitend gebruikt om uw vraag te beantwoorden en technische ondersteuning te bieden. Wij voegen u niet toe aan marketingnieuwsbrieven.'
         ]
       },
       { 
@@ -178,14 +180,14 @@ export const nlInfo: InfoPageContent = {
       { 
         title: '9. Privacy van Minderjarigen (COPPA)', 
         paragraphs: [
-          'SciCalcX is een educatief rekenplatform. Wij verzamelen niet bewust persoonsgegevens van kinderen onder de 13 jaar. Mocht u vermoeden dat een kind ons gegevens heeft gestuurd, neem dan contact op via support@scicalcx.com voor directe verwijdering.'
+          'SciCalcX is een educatief rekenplatform. Wij verzamelen niet bewust persoonsgegevens van kinderen onder de 13 jaar. Mocht u vermoeden dat een kind ons gegevens heeft gestuurd, neem dan contact op via scicalcx@gmail.com voor directe verwijdering.'
         ]
       },
       { 
         title: '10. Rechten van Gebruikers (AVG / GDPR)', 
         paragraphs: [
           'Onder de Algemene Verordening Gegevensbescherming (AVG) heeft u rechten inzake inzage, rectificatie en verwijdering van uw persoonsgegevens. Aangezien SciCalcX geen profielen of formules op servers opslaat, kunt u vrijwel alle gegevens zelfstandig wissen door de cache en localStorage van uw browser te legen.',
-          'Voor privacyvragen kunt u mailen naar support@scicalcx.com.'
+          'Voor privacyvragen kunt u mailen naar scicalcx@gmail.com.'
         ]
       },
     ],
@@ -235,7 +237,7 @@ export const nlInfo: InfoPageContent = {
         title: 'Foutrapportage en Correcties',
         paragraphs: [
           'Wetenschap en wiskunde bloeien bij toetsing. Mocht u een onnauwkeurigheid of rekenfout opmerken, dan stellen we uw melding zeer op prijs. Wij onderzoeken meldingen zorgvuldig en publiceren correcties transparant.',
-          'U kunt fouten melden via support@scicalcx.com of via een openbaar issue op onze GitHub-repository: github.com/RishabhDev817/scicalcx.'
+          'U kunt fouten melden via scicalcx@gmail.com of via een openbaar issue op onze GitHub-repository: github.com/RishabhDev817/scicalcx.'
         ]
       }
     ]

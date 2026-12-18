@@ -1,6 +1,6 @@
 ---
-title: "Puntatori in C++: Gestione della Memoria, Aritmetica e Smart Pointer"
-description: "Comprendi a fondo i puntatori in C++: indirizzi di memoria, dereferenziazione, allocazione su Stack e Heap, aritmetica dei puntatori e puntatori intelligenti."
+title: "Puntatori in C++: Memoria e Smart Pointer"
+description: "Impara i puntatori in C++, gestione della memoria, aritmetica dei puntatori e smart pointer con esempi pratici."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

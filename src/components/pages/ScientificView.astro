@@ -2,9 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import { useTranslations, useTranslatedPath } from '../../i18n/utils';
 import type { SupportedLanguage } from '../../i18n/ui';
+import { isExtensionLive } from '../../data/extension';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import HomepageDirectory from '../HomepageDirectory.astro';
 import HandbookSection from '../HandbookSection.astro';
@@ -42,48 +44,28 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
   keywords={t('meta.scientific.keywords')}
 >
   <div class="w-full max-w-2xl mx-auto space-y-4 sm:space-y-6">
-    <!-- Page Header and Eyebrow -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-3 sm:pb-4">
-      <div class="text-xs sm:text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
+    <!-- Page Header -->
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('scientific.eyebrow')}
       </div>
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
-          {t('scientific.heading')}<span class="text-brand-blue">.</span>
-        </h1>
-        <div class="hidden sm:flex items-center gap-2.5 text-xs font-mono text-brand-text-dim">
-          <a href={translatePath('/about')} class="hover:text-brand-text transition-colors">{t('footer.aboutUs')}</a>
-          <span>·</span>
-          <a href={translatePath('/contact')} class="hover:text-brand-text transition-colors">{t('footer.contactSupport')}</a>
-          <span>·</span>
-          <a href={translatePath('/privacy')} class="hover:text-brand-text transition-colors">{t('footer.privacy')}</a>
-        </div>
-      </div>
-      <p class="text-sm sm:text-base text-brand-text-muted">
+      <h1 class="text-3xl font-bold tracking-tight text-brand-text">
+        {t('scientific.heading')}<span class="text-brand-blue">.</span>
+      </h1>
+      <p class="text-sm sm:text-base text-brand-text-muted max-w-prose">
         {t('scientific.subtitle')}
       </p>
-      <nav aria-label="Tools" class="flex flex-wrap justify-center md:justify-start gap-1.5 pt-2">
-        <a href={translatePath('/matrix')} class="px-2.5 py-1 rounded-full border border-brand-border bg-brand-gray-dark/60 text-[11px] font-mono text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors">{t('nav.matrix')}</a>
-        <a href={translatePath('/calculus')} class="px-2.5 py-1 rounded-full border border-brand-border bg-brand-gray-dark/60 text-[11px] font-mono text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors">{t('nav.calculus')}</a>
-        <a href={translatePath('/graphing')} class="px-2.5 py-1 rounded-full border border-brand-border bg-brand-gray-dark/60 text-[11px] font-mono text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors">{t('nav.graphing')}</a>
-        <a href={translatePath('/statistics')} class="px-2.5 py-1 rounded-full border border-brand-border bg-brand-gray-dark/60 text-[11px] font-mono text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors">{t('nav.statistics')}</a>
-        <a href={translatePath('/programming')} class="px-2.5 py-1 rounded-full border border-brand-border bg-brand-gray-dark/60 text-[11px] font-mono text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors">{t('nav.programming')}</a>
-        <a href={translatePath('/compiler')} class="px-2.5 py-1 rounded-full border border-brand-border bg-brand-gray-dark/60 text-[11px] font-mono text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors">{t('nav.compiler')}</a>
-        <a href={translatePath('/converter')} class="px-2.5 py-1 rounded-full border border-brand-border bg-brand-gray-dark/60 text-[11px] font-mono text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors">{t('nav.converter')}</a>
-      </nav>
     </div>
 
-    <!-- Live Engine Status Bar -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 px-3 py-1.5 bg-brand-gray-dark/80 border border-brand-border rounded-lg text-xs sm:text-xs font-mono text-brand-text-muted">
-      <div class="flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span>
-        <span class="tracking-wide">{t('engine.status')}</span>
-        <span id="memory-indicator" class="hidden ml-2 px-1.5 py-0.5 bg-brand-blue/10 border border-brand-blue/30 text-brand-blue-neon rounded text-xs font-bold tracking-wider animate-pulse">
+    <!-- Calculator Controls & Precision Note -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-brand-gray-dark/80 border border-brand-border rounded-lg text-xs font-mono text-brand-text-muted">
+      <div class="flex items-center gap-2">
+        <span>{t('scientific.precision')}</span>
+        <span id="memory-indicator" class="hidden px-1.5 py-0.5 bg-brand-blue/10 border border-brand-blue/30 text-brand-blue-neon rounded text-xs font-bold tracking-wider">
           M
         </span>
       </div>
-      <div class="flex items-center gap-2 sm:gap-4">
-        <span class="hidden sm:inline opacity-80">PRECISION: FLOAT64 (12-DEC)</span>
+      <div class="flex items-center gap-2 sm:gap-3">
         <button
           id="btn-share-calc"
           type="button"
@@ -302,6 +284,24 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       </p>
     </section>
 
+    <!-- Slim Desktop-Only Extension Promo Banner -->
+    {isExtensionLive() && (
+      <aside id="ext-promo-banner" class="hidden md:items-center md:justify-between gap-4 rounded-xl border border-brand-border bg-brand-gray-dark/70 px-4 py-2.5 text-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-blue/15 text-brand-blue-neon border border-brand-blue/30 font-mono text-xs font-bold" aria-hidden="true">=</span>
+          <p class="text-brand-text-muted truncate">{t('extension.bannerText')}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href={translatePath('/extension')} class="px-3 py-1 rounded-lg bg-brand-blue hover:bg-brand-blue-hover text-brand-black font-medium text-xs transition-colors">
+            {t('extension.bannerInstall')}
+          </a>
+          <button id="ext-promo-dismiss" type="button" aria-label="Dismiss" class="p-1 rounded-md text-brand-text-dim hover:text-brand-text hover:bg-brand-gray-hover/60 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </aside>
+    )}
+
     <!-- Localized Technical Handbook -->
     <HandbookSection handbook={handbook} lang={lang} />
 
@@ -313,6 +313,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="scientific" lang={lang} />
   </div>
 
   <style>
@@ -1508,10 +1509,17 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     }
 
     const urlParams = new URLSearchParams(window.location.search);
-    const sharedExpr = urlParams.get('e');
+    const sharedExpr = urlParams.get('d') || urlParams.get('e');
     if (typeof sharedExpr === 'string') {
       if (sharedExpr.length > 0 && sharedExpr.length <= 200 && /^[0-9a-zA-Z+\-*/^%()!,.°'π ]+$/.test(sharedExpr)) {
-        expression = sharedExpr;
+        try {
+          const val = evaluateRPN(parse(tokenize(sharedExpr)));
+          if (Number.isFinite(val)) {
+            expression = sharedExpr;
+          }
+        } catch {
+          // Ignore unparseable expression
+        }
       }
       const cleanUrl = window.location.pathname + window.location.hash;
       window.history.replaceState(null, '', cleanUrl || '/');
@@ -1519,5 +1527,31 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     updateMemoryIndicator();
     updateDisplay();
+
+    // Slim desktop-only extension banner
+    const extBanner = document.getElementById('ext-promo-banner');
+    const extDismiss = document.getElementById('ext-promo-dismiss');
+    if (extBanner) {
+      try {
+        const consent = localStorage.getItem('scicalcx_cookie_consent');
+        const dismissed = Number(localStorage.getItem('scicalcx_ext_dismissed') || '0');
+        const expired = !dismissed || Date.now() - dismissed > 30 * 86400000;
+        if (consent && expired) {
+          extBanner.classList.remove('hidden');
+          extBanner.classList.add('md:flex');
+        }
+      } catch {
+        // Storage unavailable
+      }
+      extDismiss?.addEventListener('click', () => {
+        extBanner.classList.add('hidden');
+        extBanner.classList.remove('md:flex');
+        try {
+          localStorage.setItem('scicalcx_ext_dismissed', String(Date.now()));
+        } catch {
+          // Storage unavailable
+        }
+      });
+    }
   </script>
 </Layout>

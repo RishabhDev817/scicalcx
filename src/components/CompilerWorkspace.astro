@@ -1195,32 +1195,32 @@ const w = ui[lang] || ui.en;
 ---
 
 <div id="compiler-workspace-root" data-ui={JSON.stringify({ unlockAll: w.unlockAll, relock: w.relock, levelOf: w.levelOf, statusReady: w.statusReady, statusRunning: w.statusRunning, statusFinished: w.statusFinished, statusError: w.statusError, copyOutput: w.copyOutput, copiedOutput: w.copiedOutput, runCode: w.runCode, submitBtn: w.submitBtn, runningTestProgress: w.runningTestProgress, testsPassedSummary: w.testsPassedSummary, hiddenTestLabel: w.hiddenTestLabel, passedWord: w.passedWord, failedWord: w.failedWord, inputLabel: w.inputLabel, expectedLabel: w.expectedLabel, actualLabel: w.actualLabel, compileErrorTestsNote: w.compileErrorTestsNote, runnerBusyMsg: w.runnerBusyMsg, groupBeginner: w.groupBeginner, groupBeginnerDesc: w.groupBeginnerDesc, groupIntermediate: w.groupIntermediate, groupIntermediateDesc: w.groupIntermediateDesc, groupAdvanced: w.groupAdvanced, groupAdvancedDesc: w.groupAdvancedDesc, doneWord: w.doneWord, showNextHint: w.showNextHint, hintsUsedLabel: w.hintsUsedLabel, showSolution: w.showSolution, hideSolution: w.hideSolution, solutionLockedReason: w.solutionLockedReason, difficultyEasy: w.difficultyEasy, difficultyMedium: w.difficultyMedium, difficultyHard: w.difficultyHard, pgPickFirst: w.pgPickFirst, pgSolvedCount: w.pgSolvedCount, pgDailyTitle: w.pgDailyTitle, pgSolveIt: w.pgSolveIt, pgDoneToday: w.pgDoneToday, pgSurpriseMe: w.pgSurpriseMe, pgScratchpad: w.pgScratchpad, pgTabProblems: w.pgTabProblems, pgTabTeasers: w.pgTabTeasers, pgEmptyFilter: w.pgEmptyFilter, pgSolvedBadge: w.pgSolvedBadge, pgAttemptsLabel: w.pgAttemptsLabel, pgAhaAttempts: w.pgAhaAttempts, pgSnippetsLabel: w.pgSnippetsLabel })} class="compiler-workspace-bg w-full max-w-7xl mx-auto space-y-3 animate-fade-in pb-20 lg:pb-4 relative rounded-2xl p-2 sm:p-3">
-  <!-- Slim Header Row -->
-  <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-brand-border/60 pb-3">
-    <!-- Left: Title & Badge -->
-    <div class="flex items-center justify-between lg:justify-start gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2 h-2 rounded-full bg-brand-blue-neon animate-pulse shrink-0"></span>
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-brand-text">
-          {w.headerTitle}<span class="text-brand-blue">.</span>
-        </h1>
-        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono bg-brand-blue/10 text-brand-blue-neon border border-brand-blue/25">
-          {w.headerBadge}
-        </span>
-      </div>
+  <!-- Consistent Page Header -->
+  <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+    <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
+      {w.headerBadge}
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight text-brand-text">
+      {w.headerTitle}<span class="text-brand-blue">.</span>
+    </h1>
+    <p class="text-sm sm:text-base text-brand-text-muted max-w-prose">
+      {w.headerSub}
+    </p>
+  </div>
 
-      <!-- Mobile Streak + Ring (visible < lg) -->
-      <div class="flex lg:hidden items-center gap-2">
-        <div class="flex items-center gap-1 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2 py-1">
-          <span class="text-xs font-mono font-bold text-amber-500 dark:text-amber-400" id="streak-count-text-mobile">{w.streakDays}</span>
-        </div>
-        <div class="relative w-8 h-8 flex items-center justify-center" title={w.progressLabel}>
-          <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-brand-border)" stroke-width="3"></circle>
-            <circle id="progress-ring-circle-mobile" cx="18" cy="18" r="14" fill="none" stroke="var(--color-brand-blue)" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" stroke-linecap="round"></circle>
-          </svg>
-          <span id="progress-ring-text-mobile" class="absolute text-[9px] font-mono font-bold text-brand-text">0/40</span>
-        </div>
+  <!-- Workspace Controls Bar -->
+  <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-1">
+    <!-- Mobile Streak + Ring (visible < lg) -->
+    <div class="flex lg:hidden items-center justify-end gap-2">
+      <div class="flex items-center gap-1 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2 py-1">
+        <span class="text-xs font-mono font-bold text-amber-500 dark:text-amber-400" id="streak-count-text-mobile">{w.streakDays}</span>
+      </div>
+      <div class="relative w-8 h-8 flex items-center justify-center" title={w.progressLabel}>
+        <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-brand-border)" stroke-width="3"></circle>
+          <circle id="progress-ring-circle-mobile" cx="18" cy="18" r="14" fill="none" stroke="var(--color-brand-blue)" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" stroke-linecap="round"></circle>
+        </svg>
+        <span id="progress-ring-text-mobile" class="absolute text-xs font-mono font-bold text-brand-text">0/40</span>
       </div>
     </div>
 
@@ -1257,7 +1257,7 @@ const w = ui[lang] || ui.en;
         <span id="progress-ring-text" class="text-xs font-mono font-bold text-brand-text">0 / 40</span>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- Collapsible Roadmap Stepper Strip (hidden in Sandbox mode) -->
   <div id="progress-map-container" class="relative z-30">

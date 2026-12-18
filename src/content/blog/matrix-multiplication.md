@@ -1,6 +1,6 @@
 ---
-title: "Matrix Multiplication Explained: Rules, Step-by-Step Worked Examples, and Properties"
-description: "Learn how to multiply matrices step-by-step. Understand dimension compatibility, row-by-column dot products, 2x2 and 3x3 worked examples, and non-commutative matrix algebra."
+title: "Matrix Multiplication Explained"
+description: "Learn matrix multiplication dimension rules, dot-product steps, non-commutativity, and worked 2x2 and 3x3 examples."
 pubDate: 2026-07-26
 updatedDate: 2026-09-21
 author: "SciCalcX"

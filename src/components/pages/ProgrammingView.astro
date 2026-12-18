@@ -5,6 +5,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import HandbookSection from '../HandbookSection.astro';
 import { getCalculatorPedagogy } from '../../data/calculatorData';
@@ -41,7 +42,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 >
   <div class="w-full max-w-4xl mx-auto space-y-6">
     <!-- Page Header -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
       <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('programming.eyebrow')}
       </div>
@@ -103,9 +104,9 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     <!-- Clickable Interactive 32-Bit Visual Bitboard -->
     <div class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-3 sm:p-5 space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-brand-text-muted font-mono flex items-center gap-1.5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text-muted font-mono flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span> 32-Bit Visual Bitboard
-        </h3>
+        </h2>
         <span class="text-xs font-mono text-brand-text-dim uppercase">Click bits to toggle state</span>
       </div>
 
@@ -175,6 +176,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="programming" lang={lang} />
   </div>
 
   <style>

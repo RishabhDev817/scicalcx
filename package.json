@@ -11,8 +11,16 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test \"src/lib/*.test.ts\"",
+    "test:ext": "node --test \"extension/src/*.test.ts\"",
+    "ext:build": "node scripts/build-extension.mjs",
+    "ext:build:firefox": "node scripts/build-extension.mjs --firefox",
+    "ext:zip": "node scripts/build-extension.mjs --zip",
     "verify:problems": "node scripts/verify-problems.mjs",
+    "verify:examples": "node scripts/verify-examples.mjs",
+    "verify:articles": "node scripts/verify-articles.mjs",
+    "check:articles": "node scripts/check-articles.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "audit:content": "node scripts/audit-content.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

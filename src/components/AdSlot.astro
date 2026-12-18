@@ -1,0 +1,32 @@
+---
+/**
+ * AdSlot.astro - Reserved-height container for future Google AdSense units.
+ *
+ * Placement guidelines:
+ * - Place between the intro and the tool/body on article pages only.
+ * - NEVER place above the tool on a calculator page.
+ * - NEVER place inside the tool UI or near interactive buttons.
+ * - Do not render on pages marked noindex or error pages.
+ */
+interface Props {
+  minHeight?: string;
+  slotId?: string;
+}
+
+const { minHeight = '280px', slotId } = Astro.props;
+const adsEnabled = import.meta.env.PUBLIC_ADS_ENABLED === 'true';
+---
+
+{adsEnabled && (
+  <aside
+    aria-label="Advertisement"
+    data-ad-slot={slotId || 'default'}
+    style={`min-height: ${minHeight};`}
+    class="w-full my-6 rounded-xl border border-brand-border/60 bg-brand-gray-dark/30 flex flex-col items-center justify-center p-3 text-center"
+  >
+    <span class="text-xs font-mono text-brand-text-dim uppercase tracking-wider mb-2">
+      Advertisement
+    </span>
+    <div class="w-full flex-1 flex items-center justify-center" />
+  </aside>
+)}

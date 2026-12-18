@@ -16,80 +16,81 @@ const cookieTranslations: Record<SupportedLanguage, {
   body: string;
   privacyLinkText: string;
   bodyAfter: string;
-  learnMore: string;
+  learnMore?: string;
+  decline: string;
   accept: string;
 }> = {
   en: {
     title: 'Cookie & Privacy Notice',
-    body: 'SciCalcX uses cookies and third-party vendor services (including Google AdSense) to serve personalized ads, analyze site traffic, and optimize performance. You can view our',
+    body: 'SciCalcX uses cookies and third-party vendor services (including Google AdSense) to serve ads, analyze site traffic, and optimize performance. You can view our',
     privacyLinkText: 'Privacy Policy',
     bodyAfter: 'to learn more about our data handling and opt-out options.',
-    learnMore: 'Learn More',
-    accept: 'Accept & Continue',
+    decline: 'Decline',
+    accept: 'Accept',
   },
   es: {
     title: 'Aviso de Cookies y Privacidad',
-    body: 'SciCalcX utiliza cookies y servicios de proveedores externos (incluido Google AdSense) para mostrar anuncios personalizados, analizar el tráfico y optimizar el rendimiento. Consulta nuestra',
+    body: 'SciCalcX utiliza cookies y servicios de proveedores externos (incluido Google AdSense) para mostrar anuncios, analizar el tráfico y optimizar el rendimiento. Consulta nuestra',
     privacyLinkText: 'Política de Privacidad',
     bodyAfter: 'para conocer nuestras prácticas y opciones de exclusión.',
-    learnMore: 'Más Información',
-    accept: 'Aceptar y Continuar',
+    decline: 'Rechazar',
+    accept: 'Aceptar',
   },
   fr: {
     title: 'Avis de Confidentialité et Cookies',
-    body: 'SciCalcX utilise des cookies et des services tiers (y compris Google AdSense) pour diffuser des annonces personnalisées, analyser le trafic et optimiser les performances. Consultez notre',
+    body: 'SciCalcX utilise des cookies et des services tiers (y compris Google AdSense) pour diffuser des annonces, analyser le trafic et optimiser les performances. Consultez notre',
     privacyLinkText: 'Politique de Confidentialité',
     bodyAfter: 'pour en savoir plus sur la gestion de vos données.',
-    learnMore: 'En Savoir Plus',
-    accept: 'Accepter et Continuer',
+    decline: 'Refuser',
+    accept: 'Accepter',
   },
   de: {
     title: 'Cookie- & Datenschutzhinweis',
-    body: 'SciCalcX verwendet Cookies und Drittanbieter-Dienste (einschließlich Google AdSense), um personalisierte Anzeigen bereitzustellen, den Datenverkehr zu analysieren und die Leistung zu optimieren. Weitere Informationen finden Sie in unserer',
+    body: 'SciCalcX verwendet Cookies und Drittanbieter-Dienste (einschließlich Google AdSense), um Anzeigen bereitzustellen, den Datenverkehr zu analysieren und die Leistung zu optimieren. Weitere Informationen finden Sie in unserer',
     privacyLinkText: 'Datenschutzerklärung',
     bodyAfter: 'zu Datenverarbeitung und Deaktivierungsoptionen.',
-    learnMore: 'Mehr Erfahren',
-    accept: 'Akzeptieren & Fortfahren',
+    decline: 'Ablehnen',
+    accept: 'Akzeptieren',
   },
   ja: {
     title: 'クッキーおよびプライバシーに関する通知',
-    body: 'SciCalcXでは、パーソナライズ広告の配信、アクセス解析、パフォーマンス向上のためにクッキーおよび第三者サービス（Google AdSenseを含む）を使用しています。データの取り扱いおよびオプトアウトについては',
+    body: 'SciCalcXでは、広告の配信、アクセス解析、パフォーマンス向上のためにクッキーおよび第三者サービス（Google AdSenseを含む）を使用しています。データの取り扱いおよびオプトアウトについては',
     privacyLinkText: 'プライバシーポリシー',
     bodyAfter: 'をご確認ください。',
-    learnMore: '詳細を見る',
-    accept: '同意して続行',
+    decline: '拒否する',
+    accept: '同意する',
   },
   nl: {
     title: 'Cookie- en Privacyverklaring',
-    body: 'SciCalcX maakt gebruik van cookies en diensten van derden (waaronder Google AdSense) om gepersonaliseerde advertenties weer te geven, verkeer te analyseren en prestaties te optimaliseren. Bekijk ons',
+    body: 'SciCalcX maakt gebruik van cookies en diensten van derden (waaronder Google AdSense) om advertenties weer te geven, verkeer te analysen en prestaties te optimaliseren. Bekijk ons',
     privacyLinkText: 'Privacybeleid',
     bodyAfter: 'voor meer informatie over gegevensverwerking en afmeldopties.',
-    learnMore: 'Meer informatie',
-    accept: 'Accepteren & Doorgaan',
+    decline: 'Weigeren',
+    accept: 'Accepteren',
   },
   pt: {
     title: 'Aviso de Cookies e Privacidade',
-    body: 'O SciCalcX utiliza cookies e serviços de terceiros (incluindo Google AdSense) para veicular anúncios personalizados, analisar o tráfego do site e otimizar o desempenho. Consulte a nossa',
+    body: 'O SciCalcX utiliza cookies e serviços de terceiros (incluindo Google AdSense) para exibir anúncios, analisar o tráfego do site e otimizar o desempenho. Consulte a nossa',
     privacyLinkText: 'Política de Privacidade',
     bodyAfter: 'para saber mais sobre o tratamento de dados e opções de desativação.',
-    learnMore: 'Saiba Mais',
-    accept: 'Aceitar e Continuar',
+    decline: 'Recusar',
+    accept: 'Aceitar',
   },
   ko: {
     title: '쿠키 및 개인정보 보호 안내',
-    body: 'SciCalcX는 맞춤형 광고 게재, 사이트 트래픽 분석 및 성능 최적화를 위해 쿠키와 타사 서비스(Google AdSense 포함)를 사용합니다. 데이터 처리 방식 및 수신 거부 옵션에 대해 자세히 알아보려면',
+    body: 'SciCalcX는 광고 게재, 사이트 트래픽 분석 및 성능 최적화를 위해 쿠키와 타사 서비스(Google AdSense 포함)를 사용합니다. 데이터 처리 방식 및 수신 거부 옵션에 대해 자세히 알아보려면',
     privacyLinkText: '개인정보 처리방침',
     bodyAfter: '을(를) 확인하세요.',
-    learnMore: '자세히 보기',
-    accept: '동의 및 계속하기',
+    decline: '거부',
+    accept: '동의',
   },
   it: {
     title: 'Informativa su Cookie e Privacy',
-    body: 'SciCalcX utilizza cookie e servizi di fornitori terzi (incluso Google AdSense) per pubblicare annunci personalizzati, analizzare il traffico del sito e ottimizzare le prestazioni. Consulta la nostra',
+    body: 'SciCalcX utilizza cookie e servizi di fornitori terzi (incluso Google AdSense) per pubblicare annunci, analizzare il traffico del sito e ottimizzare le prestazioni. Consulta la nostra',
     privacyLinkText: 'Informativa sulla Privacy',
     bodyAfter: 'per saperne di più sul trattamento dei dati e sulle opzioni di disattivazione.',
-    learnMore: 'Ulteriori Informazioni',
-    accept: 'Accetta e Continua',
+    decline: 'Rifiuta',
+    accept: 'Accetta',
   },
 };
 
@@ -119,18 +120,18 @@ const c = cookieTranslations[lang] || cookieTranslations.en;
       {c.body} <a href={translatePath('/privacy')} class="text-brand-blue-neon hover:underline">{c.privacyLinkText}</a> {c.bodyAfter}
     </p>
 
-    <div class="grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2 font-mono text-xs">
+    <div class="grid grid-cols-2 gap-2 font-mono text-xs">
       <button
         id="cookie-decline-btn"
         type="button"
-        class="min-h-[44px] px-3 py-2 rounded-lg border border-brand-border hover:border-brand-border-hover text-brand-text-muted hover:text-brand-text transition-colors cursor-pointer flex items-center justify-center"
+        class="min-h-[44px] px-4 py-2 rounded-lg border border-brand-border hover:border-brand-border-hover text-brand-text hover:bg-brand-gray-hover font-medium transition-colors cursor-pointer flex items-center justify-center"
       >
-        {c.learnMore}
+        {c.decline}
       </button>
       <button
         id="cookie-accept-btn"
         type="button"
-        class="min-h-[44px] px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-blue-hover text-white font-semibold shadow-md transition-all cursor-pointer flex items-center justify-center"
+        class="min-h-[44px] px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-blue-hover text-brand-black font-medium transition-colors cursor-pointer flex items-center justify-center"
       >
         {c.accept}
       </button>
@@ -157,13 +158,28 @@ const c = cookieTranslations[lang] || cookieTranslations.en;
       }, 1000);
     }
 
-    function dismissBanner() {
+    function applyConsent(granted: boolean) {
+      const state = granted ? 'granted' : 'denied';
+      try {
+        localStorage.setItem('scicalcx_cookie_consent', state);
+      } catch {}
+      const g = (window as any).gtag;
+      if (typeof g === 'function') {
+        g('consent', 'update', {
+          ad_storage: state,
+          analytics_storage: state,
+          ad_user_data: state,
+          ad_personalization: state,
+        });
+      }
       banner.classList.add('translate-y-full', 'opacity-0');
-      localStorage.setItem('scicalcx_cookie_consent', 'acknowledged');
     }
 
-    acceptBtn.addEventListener('click', dismissBanner);
-    declineBtn?.addEventListener('click', dismissBanner);
-    closeBtn.addEventListener('click', dismissBanner);
+    acceptBtn.addEventListener('click', () => applyConsent(true));
+    declineBtn?.addEventListener('click', () => applyConsent(false));
+    closeBtn.addEventListener('click', () => applyConsent(false));
+    window.addEventListener('open-cookie-banner', () => {
+      banner.classList.remove('translate-y-full', 'opacity-0');
+    });
   })();
 </script>

@@ -1,4 +1,4 @@
-import type { InfoPageContent } from '../infoPages';
+﻿import type { InfoPageContent } from '../infoPages';
 
 export const jaInfo: InfoPageContent = {
   about: {
@@ -37,7 +37,7 @@ export const jaInfo: InfoPageContent = {
     subjectLabel: '件名',
     messageLabel: 'お問い合わせ内容',
     submitBtn: 'サポートチームに送信',
-    successNotice: 'メーラーが起動しました。自動で開かない場合は support@scicalcx.com 宛に直接お送りください。',
+    successNotice: 'メーラーが起動しました。自動で開かない場合は scicalcx@gmail.com 宛に直接お送りください。',
   },
   terms: {
     badge: '利用規約',
@@ -99,7 +99,7 @@ export const jaInfo: InfoPageContent = {
         title: '8. 規約の変更と連絡先', 
         paragraphs: [
           '運営者は本規約を随時改訂する権利を有します。重要な変更は文書上部の「最終更新日」を更新することで告知されます。',
-          '規約に関するお問い合わせは support@scicalcx.com までご連絡ください。'
+          '規約に関するお問い合わせは scicalcx@gmail.com までご連絡ください。'
         ]
       },
     ],
@@ -121,7 +121,9 @@ export const jaInfo: InfoPageContent = {
         paragraphs: [
           'SciCalcXの基本数学計算ツール（関数電卓、行列、微積分、グラフ描画、統計、プログラマー電卓）は、サポートされている環境においてお使いのブラウザ内部でローカルに計算を実行します。',
           '「sin(45)」の計算、3x3行列の定義、データセットの標準偏差の算出など、すべての数式評価はお使いの端末のJavaScriptエンジンで行われます。数式や変数、入力数値が当サービスのサーバーに送信されたり、外部データベースに保存されたりすることは一切ありません。',
-          '通貨換算ツールは外部サービス（ExchangeRate-APIおよびバックアップ提供元）から為替レートを取得します。入力金額や選択内容は送信されませんが、通常のWebリクエストと同様に提供元にはIPアドレスが通知されます。'
+          '通貨換算ツールは外部サービス（ExchangeRate-APIおよびバックアップ提供元）から為替レートを取得します。入力金額や選択内容は送信されませんが、通常のWebリクエストと同様に提供元にはIPアドレスが通知されます。',
+          'フィードバックを送信すると、メッセージ、選択したカテゴリと評価、表示していたページ、および基本的なデバイス情報（画面サイズ、ブラウザ）がWeb3Forms経由でメール送信されます。メールアドレスは入力された場合のみ送信されます。',
+          'ブラウザ拡張機能「SciCalcX Quick Calc」は端末上でローカルに計算を実行し、個人データを一切収集せず、直近5件の結果とキャッシュされた為替レートのみをブラウザのローカルストレージに保存します。通貨タブを開いた際の任意の公開為替レート取得を除き、外部への通信は一切行いません。'
         ]
       },
       { 
@@ -160,13 +162,13 @@ export const jaInfo: InfoPageContent = {
           '• Cloudflare：DDoS攻撃の防御およびコンテンツの高速配信のために技術的なセキュリティCookieを使用します。',
           '• Google Analytics 4（測定ID：G-XSYVYWTGTS）：サイトの改善を目的として、個人を特定できない統計データ（閲覧ページ、端末種別、参照元など）を匿名形式で集計します。',
           '• Google AdSense：Googleを含む第三者配信事業者は、利用者が過去に当サイトや他のウェブサイトにアクセスした際の情報に基づいてCookieを使用し、関連性の高い広告を配信します。',
-          'パーソナライズ広告の配信を無効にするには、Google広告設定（https://adssettings.google.com/）またはNetwork Advertising Initiative（http://www.aboutads.info/choices/）をご確認ください。'
+          'パーソナライズ広告の配信を無効にするには、Google広告設定（https://www.google.com/settings/ads）またはNetwork Advertising Initiative（http://www.aboutads.info/choices/）をご確認ください。'
         ]
       },
       { 
         title: '7. お問い合わせ・メール通信の取り扱い', 
         paragraphs: [
-          'お問い合わせフォームや support@scicalcx.com 宛のメールで提供された氏名、メールアドレス、連絡内容は、返答、バグ調査、技術サポートのみに使用されます。マーケティング目的のメールマガジン登録やリスト販売は行いません。'
+          'お問い合わせフォームや scicalcx@gmail.com 宛のメールで提供された氏名、メールアドレス、連絡内容は、返答、バグ調査、技術サポートのみに使用されます。マーケティング目的のメールマガジン登録やリスト販売は行いません。'
         ]
       },
       { 
@@ -178,14 +180,14 @@ export const jaInfo: InfoPageContent = {
       { 
         title: '9. 児童のプライバシー保護（COPPA）', 
         paragraphs: [
-          'SciCalcXは学習者向けの計算基盤です。13歳未満の児童から意図的に個人を特定できる情報を収集することはありません。もし児童からメール等で情報が送信されたと思われる場合は、support@scicalcx.com までご連絡いただければ速やかに削除対応いたします。'
+          'SciCalcXは学習者向けの計算基盤です。13歳未満の児童から意図的に個人を特定できる情報を収集することはありません。もし児童からメール等で情報が送信されたと思われる場合は、scicalcx@gmail.com までご連絡いただければ速やかに削除対応いたします。'
         ]
       },
       { 
         title: '10. 利用者の権利（GDPR等の国際規範対応）', 
         paragraphs: [
           '利用者の居住地域の法令に基づき、個人データに関する開示、訂正、削除を請求する権利が認められる場合があります。SciCalcXではサーバー側で個人プロファイルや数式を保持していないため、ブラウザのキャッシュおよびlocalStorageを消去することで端末側から完全にデータを削除できます。',
-          'プライバシーに関するご相談は support@scicalcx.com までお問い合わせください。'
+          'プライバシーに関するご相談は scicalcx@gmail.com までお問い合わせください。'
         ]
       },
     ],
@@ -235,7 +237,7 @@ export const jaInfo: InfoPageContent = {
         title: 'エラー報告窓口と継続的な是正',
         paragraphs: [
           '科学と数学は検証と是正によって進化します。ツールや記事に数値の誤り、曖昧な表現、不具合を発見された場合は、ぜひお知らせください。速やかに調査し、透明性をもって修正を公開します。',
-          '不具合のご報告は support@scicalcx.com またはGitHub公式リポジトリ（github.com/RishabhDev817/scicalcx）のIssueにて随時受け付けています。'
+          '不具合のご報告は scicalcx@gmail.com またはGitHub公式リポジトリ（github.com/RishabhDev817/scicalcx）のIssueにて随時受け付けています。'
         ]
       }
     ]

@@ -5,6 +5,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import HandbookSection from '../HandbookSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import { getCalculatorPedagogy } from '../../data/calculatorData';
@@ -41,7 +42,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 >
   <div class="w-full max-w-4xl mx-auto space-y-6">
     <!-- Page Header -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
       <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('matrix.eyebrow')}
       </div>
@@ -192,6 +193,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="matrix" lang={lang} />
   </div>
 
   <style>
@@ -843,8 +845,45 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     });
 
     // Build initial grids
-    buildGrid('a', 3);
+    let initialMatrixRows: number[][] | undefined;
+    const matrixParams = new URLSearchParams(window.location.search);
+    const paramMatrixData = matrixParams.get('data');
+    if (typeof paramMatrixData === 'string') {
+      if (paramMatrixData.length > 0 && paramMatrixData.length <= 200 && /^[0-9+\-.,;\s]+$/.test(paramMatrixData)) {
+        const rawRows = paramMatrixData
+          .split(/[;\n]+/)
+          .map(r => r.trim())
+          .filter(Boolean)
+          .map(r => r.split(/[\s,]+/).filter(Boolean).map(Number));
+        const n = rawRows.length;
+        if (
+          n >= 2 &&
+          n <= 5 &&
+          rawRows.every(r => r.length === n && r.every(v => Number.isFinite(v)))
+        ) {
+          dimA = n;
+          initialMatrixRows = rawRows;
+          const dimDisplay = document.getElementById('dim-a-display');
+          if (dimDisplay) dimDisplay.textContent = `${dimA}×${dimA}`;
+          document.querySelectorAll('.dim-btn-a').forEach(b => {
+            const isMatch = b.getAttribute('data-dim') === String(dimA);
+            b.classList.toggle('border-brand-blue', isMatch);
+            b.classList.toggle('bg-brand-gray-hover', isMatch);
+            b.classList.toggle('text-brand-text', isMatch);
+            b.classList.toggle('border-brand-border', !isMatch);
+            b.classList.toggle('text-brand-text-muted', !isMatch);
+          });
+        }
+      }
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl || '/matrix/');
+    }
+
+    buildGrid('a', dimA, initialMatrixRows);
     buildGrid('b', 3);
     initMatrixWorkspace();
+    if (initialMatrixRows) {
+      handleMatrixOp('det-a');
+    }
   </script>
 </Layout>

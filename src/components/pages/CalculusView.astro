@@ -5,6 +5,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import HandbookSection from '../HandbookSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import { getCalculatorPedagogy } from '../../data/calculatorData';
@@ -41,7 +42,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 >
   <div class="w-full max-w-4xl mx-auto space-y-6">
     <!-- Page Header -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
       <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('calculus.eyebrow')}
       </div>
@@ -323,6 +324,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="calculus" lang={lang} />
   </div>
 
   <style>

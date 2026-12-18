@@ -1,6 +1,6 @@
 ---
-title: "Understanding Time Complexity: A Guide to Big-O, Big-Omega, and Asymptotic Analysis"
-description: "Master algorithmic time complexity. Learn formal definitions of Big-O, Big-Omega, and Big-Theta notations, analyze code loops, and compare asymptotic growth curves."
+title: "Understanding Time Complexity & Big-O"
+description: "Learn Big-O, Big-Omega, and Big-Theta notation with clear loop examples, growth comparisons, and algorithm runtime analysis."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

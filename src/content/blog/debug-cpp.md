@@ -1,6 +1,6 @@
 ---
-title: "How to Debug C++ Code: Compiler Diagnostics, Runtime Crashes, and Sanitizers"
-description: "Master debugging in C++. Learn how to decipher compiler errors, resolve segmentation faults, diagnose undefined behavior with AddressSanitizer, and use GDB."
+title: "How to Debug C++ Code: Compiler & Sanitizers"
+description: "Debug C++ faster by reading compiler errors, fixing segmentation faults, and using AddressSanitizer and UndefinedBehaviorSanitizer."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

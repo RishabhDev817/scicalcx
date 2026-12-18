@@ -1,6 +1,6 @@
 ---
-title: "Solving Quadratic Equations: The Quadratic Formula, Discriminant, and Graphical Roots"
-description: "Master quadratic equations. Learn the derivation by completing the square, analyze the discriminant for real and complex roots, and solve step-by-step with worked examples."
+title: "Solving Quadratic Equations Step by Step"
+description: "Solve quadratic equations with the quadratic formula, inspect the discriminant for real or complex roots, and check worked examples."
 pubDate: 2026-07-28
 updatedDate: 2026-09-21
 author: "SciCalcX"

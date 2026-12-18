@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { useTranslations } from '../../i18n/utils';
 import type { SupportedLanguage } from '../../i18n/ui';
 import { LOCALES, formatNumber } from '../../lib/numfmt';
+import ToolLearningSection from '../ToolLearningSection.astro';
 
 interface Props {
   lang?: SupportedLanguage;
@@ -374,6 +375,8 @@ const patternDefsHtml = `<defs>
       <div id="cur-picker-listbox" role="listbox" tabindex="-1" class="flex-1 overflow-y-auto p-2 space-y-1 max-h-72 font-mono text-xs"></div>
     </div>
   </div>
+
+  <ToolLearningSection tool="converter" lang={lang} />
 
   <style>
     .conv-card {
@@ -1428,5 +1431,39 @@ const patternDefsHtml = `<defs>
     syncNativeToggleUI();
     syncQuickButtons();
     selectCategory(initialCat, false);
+
+    const convParams = new URLSearchParams(window.location.search);
+    if (convParams.has('cat') || convParams.has('from') || convParams.has('to') || convParams.has('v')) {
+      const pCat = convParams.get('cat');
+      const pFrom = convParams.get('from');
+      const pTo = convParams.get('to');
+      const pV = convParams.get('v');
+
+      if (pCat && pCat in CATEGORY_DEFAULTS) {
+        selectCategory(pCat as AllCategory, false);
+      }
+
+      if (currentCategory === 'currency') {
+        if (pFrom && /^[A-Z]{3}$/.test(pFrom)) curFromCode = pFrom;
+        if (pTo && /^[A-Z]{3}$/.test(pTo)) curToCode = pTo;
+        syncCurrencyButtons();
+      } else {
+        const hasOpt = (sel: HTMLSelectElement, val: string) =>
+          Array.from(sel.options).some((o) => o.value === val);
+        if (pFrom && hasOpt(fromEl, pFrom)) fromEl.value = pFrom;
+        if (pTo && hasOpt(toEl, pTo)) toEl.value = pTo;
+      }
+
+      if (typeof pV === 'string' && pV.length > 0 && pV.length <= 40) {
+        const parsedVal = Number.isFinite(Number(pV)) ? Number(pV) : parseLocalizedNumber(pV, pageLang);
+        if (Number.isFinite(parsedVal)) {
+          inputEl.value = formatNumber(parsedVal, pageLang, { native: useNativeDigits });
+        }
+      }
+
+      updateResult();
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl || '/converter/');
+    }
   </script>
 </Layout>

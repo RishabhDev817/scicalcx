@@ -1,6 +1,6 @@
 ---
-title: "Construyendo una Calculadora Científica en C++: Precisión IEEE 754 y Análisis de Expresiones"
-description: "Aprende a programar una calculadora científica en C++. Domina la validación de dominios matemáticos, la precisión en punto flotante IEEE 754 y el algoritmo Shunting-yard."
+title: "Calculadora Científica en C++"
+description: "Crea una calculadora científica en C++ con precedencia de operadores, algoritmo Shunting-Yard y precisión IEEE 754 paso a paso."
 pubDate: "2026-07-22"
 updatedDate: "2026-09-21"
 author: "SciCalcX"

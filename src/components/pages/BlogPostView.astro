@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import { render, getCollection, type CollectionEntry } from 'astro:content';
 import { useTranslations, useTranslatedPath } from '../../i18n/utils';
 import type { SupportedLanguage } from '../../i18n/ui';
+import { resolveAuthor } from '../../data/authors';
+import RelatedLinks from '../RelatedLinks.astro';
 import 'katex/dist/katex.min.css';
 
 interface Props {
@@ -14,6 +16,19 @@ const { post, lang = 'en' } = Astro.props;
 const { Content, headings } = await render(post);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
+const authorProfile = resolveAuthor(post.data.author);
+const reviewerProfile = post.data.reviewer ? resolveAuthor(post.data.reviewer) : null;
+const homeFullUrl = new URL(translatePath('/'), 'https://scicalcx.com').href;
+const blogFullUrl = new URL(translatePath('/blog'), 'https://scicalcx.com').href;
+const postFullUrl = new URL(translatePath(`/blog/${post.id.includes('/') ? post.id.split('/').slice(1).join('/') : post.id}`), 'https://scicalcx.com').href;
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t('blog.breadcrumbHome'), item: homeFullUrl },
+    { '@type': 'ListItem', position: 2, name: t('blog.breadcrumbBlog'), item: blogFullUrl },
+    { '@type': 'ListItem', position: 3, name: post.data.title, item: postFullUrl },
+  ],
+};
 
 // Format dates nicely per locale
 function formatDate(date: Date) {
@@ -81,8 +96,9 @@ relatedPosts = relatedPosts.slice(0, 3);
   ogType="article"
   publishedTime={post.data.pubDate.toISOString()}
   modifiedTime={(post.data.updatedDate || post.data.pubDate).toISOString()}
-  author={post.data.author}
+  author={authorProfile.name}
   category={post.data.category || 'Computer Science & Mathematics'}
+  extraSchema={[breadcrumbSchema]}
 >
   <article class="w-full max-w-4xl mx-auto space-y-8 font-sans pb-16">
     <!-- Breadcrumbs -->
@@ -133,13 +149,22 @@ relatedPosts = relatedPosts.slice(0, 3);
         {post.data.title}
       </h1>
 
-      <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-brand-text-muted font-mono">
-        <span>By</span>
-        <a href={translatePath('/about')} class="text-brand-text hover:text-brand-blue-neon transition-colors font-semibold underline underline-offset-2">
-          {post.data.author}
-        </a>
-        <span>&bull;</span>
-        <span class="text-brand-blue-neon">{t('blog.badgeTutorial')}</span>
+      <div class="space-y-1 pt-1 text-xs text-brand-text-muted font-mono">
+        <div class="flex flex-wrap items-center gap-2">
+          <span>By</span>
+          <a href={translatePath('/about')} class="text-brand-text hover:text-brand-blue-neon transition-colors font-semibold underline underline-offset-2">
+            {authorProfile.name}
+          </a>
+          <span>&bull;</span>
+          <span>{t('blog.lastUpdated')} {formatDate(post.data.updatedDate || post.data.pubDate)}</span>
+          <span>&bull;</span>
+          <span class="text-brand-blue-neon">{t('blog.badgeTutorial')}</span>
+        </div>
+        {reviewerProfile && (
+          <div class="text-brand-text-dim">
+            Reviewed by <span class="text-brand-text-muted">{reviewerProfile.name}</span>
+          </div>
+        )}
       </div>
 
       <div class="text-sm sm:text-base text-brand-text leading-relaxed font-sans p-4 rounded-xl border border-brand-border bg-brand-gray-dark/30 border-l-4 border-l-brand-blue shadow-inner">
@@ -202,26 +227,26 @@ relatedPosts = relatedPosts.slice(0, 3);
       </div>
     )}
 
-    <!-- Editorial Trust & Review Badge -->
-    <section aria-labelledby="editorial-review-title" class="border border-brand-border bg-brand-gray-dark/20 rounded-xl p-5 sm:p-6 space-y-3 font-sans">
-      <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 font-semibold">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-        <span id="editorial-review-title">{t('blog.editorialReview')}</span>
+    <!-- Author Box & Editorial Review -->
+    <section aria-labelledby="author-box-title" class="border border-brand-border bg-brand-gray-dark/20 rounded-xl p-5 sm:p-6 space-y-3 font-sans">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="author-box-title" class="text-sm font-mono font-bold text-brand-text">{authorProfile.name}</h2>
+        <span class="text-xs font-mono text-emerald-400">{authorProfile.role}</span>
       </div>
-      <p class="text-xs text-brand-text-muted leading-relaxed">
-        {t('blog.editorialReviewNote')} {t('blog.authorBio')}
+      <p class="text-xs sm:text-sm text-brand-text-muted leading-relaxed">
+        {authorProfile.bio}
       </p>
       <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono">
-        <a href={translatePath('/editorial-integrity')} class="text-brand-blue-neon hover:text-brand-blue-hover hover:underline transition-colors underline underline-offset-2">
-          {t('blog.readIntegrityPolicy')}
+        <a href={translatePath('/about')} class="text-brand-blue-neon hover:text-brand-blue-hover hover:underline transition-colors underline underline-offset-2">
+          {t('footer.aboutUs')} &rarr;
         </a>
-        <a href={translatePath('/about')} class="text-brand-text-dim hover:text-brand-text transition-colors">
-          About SciCalcX & Our Founders &rarr;
+        <a href={translatePath('/editorial-integrity')} class="text-brand-text-dim hover:text-brand-text transition-colors">
+          {t('blog.readIntegrityPolicy')}
         </a>
       </div>
     </section>
+
+    <RelatedLinks topic={post.data.category || ''} lang={lang} showArticles={false} />
 
     <!-- Related Articles -->
     {relatedPosts.length > 0 && (

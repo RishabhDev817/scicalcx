@@ -1,6 +1,6 @@
 ---
-title: "Pointers in C++: Memory Management, Pointer Arithmetic, and Smart Pointers"
-description: "Demystify C++ pointers. Master memory addresses, dereferencing, stack vs heap allocation, pointer arithmetic, and modern smart pointers (unique_ptr, shared_ptr)."
+title: "Pointers in C++: Memory & Smart Pointers"
+description: "Understand C++ pointers, memory addresses, pointer arithmetic, dynamic allocation, and modern smart pointers like unique_ptr."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

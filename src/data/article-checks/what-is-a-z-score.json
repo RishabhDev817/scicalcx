@@ -1,0 +1,12 @@
+[
+  { "expression": "(86-70)/8", "expected": 2 },
+  { "expression": "(58-70)/8", "expected": -1.5 },
+  { "expression": "(82-74)/4", "expected": 2 },
+  { "expression": "(68-56)/10", "expected": 1.2 },
+  { "expression": "120+(-0.75)*16", "expected": 108 },
+  { "expression": "(95-80)/5", "expected": 3 },
+  { "expression": "(41-50)/6", "expected": -1.5 },
+  { "expression": "60+2.5*4", "expected": 70 },
+  { "expression": "(45-35)/5", "expected": 2 },
+  { "expression": "(78-70)/8", "expected": 1 }
+]

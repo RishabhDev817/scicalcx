@@ -4,6 +4,10 @@ import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import LanguagePicker from '../components/LanguagePicker.astro';
 import CommandPalette from '../components/CommandPalette.astro';
+import FeedbackWidget from '../components/FeedbackWidget.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { EXTENSION, isExtensionLive } from '../data/extension';
+import { isIndexable } from '../data/indexable';
 import { getLangFromUrl, useTranslations, useTranslatedPath, getAlternateLanguageLinks } from '../i18n/utils';
 import type { SupportedLanguage } from '../i18n/ui';
 
@@ -11,7 +15,7 @@ interface Props {
   title?: string;
   description?: string;
   keywords?: string;
-  activeTab?: 'scientific' | 'matrix' | 'statistics' | 'programming' | 'calculus' | 'graphing' | 'compiler' | 'converter' | 'blog';
+  activeTab?: 'scientific' | 'matrix' | 'statistics' | 'programming' | 'calculus' | 'graphing' | 'compiler' | 'converter' | 'extension' | 'blog';
   lang?: SupportedLanguage;
   robots?: string;
   ogType?: 'website' | 'article';
@@ -26,6 +30,7 @@ const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
 const t = useTranslations(currentLang);
 const translatePath = useTranslatedPath(currentLang);
 const alternateLinks = getAlternateLanguageLinks(Astro.url);
+const showExtension = isExtensionLive();
 
 const {
   title = t('meta.scientific.title'),
@@ -40,6 +45,15 @@ const {
   category,
   extraSchema = [],
 } = Astro.props;
+
+const pageIndexable = isIndexable(Astro.url.pathname, currentLang);
+const effectiveRobots = robots || (!pageIndexable ? 'noindex, nofollow' : undefined);
+const indexableAlternates = pageIndexable
+  ? alternateLinks.filter((alt) => {
+      const altPath = new URL(alt.href).pathname;
+      return alt.lang === 'x-default' ? isIndexable(altPath, 'en') : isIndexable(altPath, alt.lang);
+    })
+  : [];
 
 const canonicalPath = Astro.url.pathname === '/' ? '/' : (Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`);
 const canonicalURL = new URL(canonicalPath, 'https://scicalcx.com');
@@ -61,6 +75,7 @@ const articleSchema = isArticle ? {
     'name': author || 'SciCalcX',
     'url': 'https://scicalcx.com/about/',
   },
+  'image': 'https://scicalcx.com/og-image.png',
   'publisher': {
     '@type': 'Organization',
     'name': 'SciCalcX',
@@ -91,6 +106,28 @@ const pageEntity = isArticle ? articleSchema : {
   'browserRequirements': 'Requires JavaScript. Requires HTML5 Canvas for graphing.',
 };
 
+const isHomePage = canonicalPath === '/' || /^\/[a-z]{2}\/$/.test(canonicalPath);
+const hasBreadcrumb = extraSchema.some((s) => s && s['@type'] === 'BreadcrumbList');
+const isToolPage = !isArticle && !isHomePage && ['matrix', 'statistics', 'programming', 'calculus', 'graphing', 'compiler', 'converter', 'extension'].includes(activeTab);
+const toolBreadcrumb = isToolPage && !hasBreadcrumb ? {
+  '@type': 'BreadcrumbList',
+  'itemListElement': [
+    { '@type': 'ListItem', position: 1, name: t('blog.breadcrumbHome'), item: new URL(translatePath('/'), 'https://scicalcx.com').href },
+    { '@type': 'ListItem', position: 2, name: title.replace(/ \| SciCalcX$/, ''), item: canonicalURL.href },
+  ],
+} : null;
+
+const organizationEntity = isHomePage ? {
+  '@type': 'Organization',
+  '@id': 'https://scicalcx.com/#organization',
+  'name': 'SciCalcX',
+  'url': 'https://scicalcx.com/',
+  'logo': {
+    '@type': 'ImageObject',
+    'url': 'https://scicalcx.com/favicon-96x96.png',
+  },
+} : null;
+
 const siteSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -101,18 +138,13 @@ const siteSchema = {
       'name': 'SciCalcX',
       'description': 'Free online scientific computational platform offering high-precision calculators, statistics analysis, matrix algebra, graphing, and code compilation.',
       'publisher': {
-        '@type': 'Organization',
         '@id': 'https://scicalcx.com/#organization',
-        'name': 'SciCalcX',
-        'url': 'https://scicalcx.com/',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': 'https://scicalcx.com/favicon-96x96.png',
-        },
       },
       'inLanguage': currentLang,
     },
+    organizationEntity,
     pageEntity,
+    toolBreadcrumb,
     ...extraSchema,
   ].filter(Boolean),
 };
@@ -121,22 +153,32 @@ const siteSchema = {
 <!doctype html>
 <html lang={currentLang}>
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XSYVYWTGTS"></script>
+    <!-- Google tag (gtag.js) with Consent Mode v2 default -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      (function() {
+        var granted = false;
+        try { granted = localStorage.getItem('scicalcx_cookie_consent') === 'granted'; } catch (e) {}
+        var state = granted ? 'granted' : 'denied';
+        gtag('consent', 'default', {
+          ad_storage: state,
+          analytics_storage: state,
+          ad_user_data: state,
+          ad_personalization: state
+        });
+      })();
       gtag('js', new Date());
-
       gtag('config', 'G-XSYVYWTGTS');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XSYVYWTGTS"></script>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6912369602230053"
      crossorigin="anonymous"></script>
     <meta charset="UTF-8" />
-    {robots && <meta name="robots" content={robots} />}
+    {effectiveRobots && <meta name="robots" content={effectiveRobots} />}
     <link rel="canonical" href={canonicalURL} />
-    {alternateLinks.map((alt) => (
+    {indexableAlternates.map((alt) => (
       <link rel="alternate" hreflang={alt.lang} href={alt.href} />
     ))}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -277,6 +319,19 @@ const siteSchema = {
           >
             {t('nav.compiler')}
           </a>
+          {showExtension && (
+            <a
+              href={translatePath('/extension')}
+              class={`inline-flex items-center gap-1 px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
+                activeTab === 'extension'
+                  ? 'bg-brand-gray-light text-brand-text border border-brand-border'
+                  : 'text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50'
+              }`}
+            >
+              {t('nav.extension')}
+              <span data-ext-new-badge data-released={EXTENSION.releasedAt} class="px-1.5 py-0.5 text-[10px] leading-none font-semibold rounded-full bg-brand-blue/15 text-brand-blue-neon border border-brand-blue/30">{t('nav.newBadge')}</span>
+            </a>
+          )}
           <a
             href={translatePath('/blog')}
             class={`px-2 py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors ${
@@ -405,6 +460,17 @@ const siteSchema = {
       >
         {t('nav.compiler')}
       </a>
+      {showExtension && (
+        <a
+          href={translatePath('/extension')}
+          class={`shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+            activeTab === 'extension' ? 'bg-brand-gray-light text-brand-text border border-brand-border' : 'text-brand-text-muted'
+          }`}
+        >
+          {t('nav.extension')}
+          <span data-ext-new-badge data-released={EXTENSION.releasedAt} class="px-1.5 py-0.5 text-[10px] leading-none font-semibold rounded-full bg-brand-blue/15 text-brand-blue-neon border border-brand-blue/30">{t('nav.newBadge')}</span>
+        </a>
+      )}
       <a
         href={translatePath('/blog')}
         class={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs font-medium transition-colors ${
@@ -421,7 +487,17 @@ const siteSchema = {
     <div class="flex-1 flex relative overflow-hidden">
       <!-- Main Content Area -->
       <main class="flex-1 flex flex-col items-center justify-start p-3 sm:p-4 lg:p-6 overflow-y-auto max-w-5xl mx-auto w-full">
+        {isToolPage && (
+          <nav aria-label="Breadcrumb" class="w-full max-w-4xl mx-auto mb-3 flex items-center gap-1.5 text-xs font-mono text-brand-text-dim">
+            <a href={translatePath('/')} class="hover:text-brand-blue-neon transition-colors">{t('blog.breadcrumbHome')}</a>
+            <span>/</span>
+            <span class="text-brand-text-muted truncate">{title.replace(/ \| SciCalcX$/, '')}</span>
+          </nav>
+        )}
         <slot />
+        {(isToolPage || (isHomePage && activeTab === 'scientific')) && (
+          <RelatedLinks topic={activeTab} lang={currentLang} />
+        )}
       </main>
 
       <!-- History Sidebar -->
@@ -599,8 +675,18 @@ const siteSchema = {
 
       // Initial render
       renderHistory();
+
+      // Hide "New" extension badge 60 days after release
+      document.querySelectorAll<HTMLElement>('[data-ext-new-badge]').forEach((badge) => {
+        const released = Date.parse(badge.dataset.released || '');
+        if (!Number.isNaN(released) && Date.now() - released > 60 * 86400000) {
+          badge.classList.add('hidden');
+        }
+      });
     </script>
     <!-- Universal Command Palette -->
     <CommandPalette lang={currentLang} />
+    <!-- Floating Feedback Widget -->
+    <FeedbackWidget lang={currentLang} />
   </body>
 </html>

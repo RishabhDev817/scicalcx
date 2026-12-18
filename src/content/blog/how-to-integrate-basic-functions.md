@@ -1,6 +1,6 @@
 ---
-title: "How to Integrate Basic Functions: Reverse Power Rule, Trig, e^x, and +C"
-description: "Learn how to find indefinite integrals using the reverse power rule, trig rules, e^x, and 1/x with step-by-step examples and why +C matters."
+title: "How to Integrate Basic Functions"
+description: "Integrate powers of x, sin(x), cos(x), e^x, and 1/x with the +C constant using the reverse power rule and worked examples."
 pubDate: 2026-12-16
 author: "SciCalcX"
 category: "Calculus & Analysis"

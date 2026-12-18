@@ -1,6 +1,6 @@
 ---
-title: "Complessità Temporale Spiegata: Notazione O-Grande per Principianti"
-description: "Comprendi l'efficienza algoritmica. Impara a calcolare la complessità temporale Big O con esempi pratici in C++."
+title: "Complessità Temporale e Notazione O-Grande"
+description: "Scopri come valutare la velocità degli algoritmi con la notazione O-Grande (Big-O) attraverso esempi chiari di codice."
 pubDate: "2026-07-22"
 author: "SciCalcX"
 updatedDate: "2026-09-21"

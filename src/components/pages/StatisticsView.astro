@@ -5,6 +5,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import HandbookSection from '../HandbookSection.astro';
 import { getCalculatorPedagogy } from '../../data/calculatorData';
@@ -41,7 +42,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 >
   <div class="w-full max-w-5xl mx-auto space-y-6">
     <!-- Page Header -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
       <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('statistics.eyebrow')}
       </div>
@@ -53,24 +54,22 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       </p>
     </div>
 
-    <!-- Live Telemetry Bar (Raycast / TradingView Style) -->
-    <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-brand-gray-light/60 border border-brand-border rounded-lg text-[11px] font-mono text-brand-text-muted shadow-sm">
-      <div class="flex items-center gap-4">
+    <!-- Live Data Summary Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-brand-gray-light/60 border border-brand-border rounded-lg text-xs font-mono text-brand-text-muted shadow-sm">
+      <div class="flex flex-wrap items-center gap-4">
         <div class="flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon"></span>
-          <span>COUNT: <strong id="data-count" class="text-brand-text">0</strong> items</span>
+          <span>Count: <strong id="data-count" class="text-brand-text">0</strong></span>
         </div>
         <div class="hidden sm:inline-block text-brand-text-dim">|</div>
         <div class="hidden sm:flex items-center gap-1.5">
-          <span>SUM: <strong id="stat-sum" class="text-brand-text">0</strong></span>
+          <span>Sum: <strong id="stat-sum" class="text-brand-text">0</strong></span>
         </div>
         <div class="hidden md:inline-block text-brand-text-dim">|</div>
         <div class="hidden md:flex items-center gap-1.5">
-          <span>DISTRIBUTION: <strong id="data-dist-shape" class="text-brand-blue-neon">Awaiting data</strong></span>
+          <span>Shape: <strong id="data-dist-shape" class="text-brand-blue-neon">Awaiting data</strong></span>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="text-brand-text-dim">ENGINE:</span>
         <span id="data-status" class="text-brand-blue-neon font-semibold">Ready</span>
       </div>
     </div>
@@ -383,6 +382,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="statistics" lang={lang} />
   </div>
 
   <script>

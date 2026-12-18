@@ -1,6 +1,6 @@
 ---
-title: "How to Calculate Standard Deviation: Population vs Sample Step-by-Step"
-description: "Learn how to calculate standard deviation by hand, understand n vs n-1 for population and sample datasets, and follow a complete worked example."
+title: "How to Calculate Standard Deviation"
+description: "Calculate sample and population standard deviation step by step with a worked dataset, clear formulas, and common mistake checks."
 pubDate: 2026-12-16
 author: "SciCalcX"
 category: "Statistics & Probability"

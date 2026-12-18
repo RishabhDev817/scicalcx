@@ -1,6 +1,6 @@
 ---
-title: "Pointers in C++: Geheugenbeheer, Pointerrekenen en Smart Pointers"
-description: "Begrijp C++ pointers grondig: geheugenadressen, dereferencing, toewijzing op Stack en Heap, pointerrekenen en moderne smart pointers (unique_ptr, shared_ptr)."
+title: "Pointers in C++: Geheugen & Smart Pointers"
+description: "Begrijp pointers in C++, geheugenadressen, pointerrekenen en moderne smart pointers met duidelijke codevoorbeelden."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

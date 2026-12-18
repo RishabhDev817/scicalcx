@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SciCalcX Quick Calc</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="qc-shell">
+      <header class="qc-header">
+        <div class="qc-brand">
+          <span class="qc-logo">=</span>
+          <span class="qc-title">SciCalcX</span>
+        </div>
+        <div class="qc-tabs" role="tablist">
+          <button type="button" role="tab" id="tab-calc" aria-selected="true" class="qc-tab active">Calculate</button>
+          <button type="button" role="tab" id="tab-convert" aria-selected="false" class="qc-tab">Convert</button>
+          <button type="button" role="tab" id="tab-currency" aria-selected="false" class="qc-tab">Currency</button>
+        </div>
+      </header>
+
+      <main class="qc-main">
+        <!-- Calculate Tab -->
+        <section id="panel-calc" class="qc-panel">
+          <div class="qc-row-between">
+            <button type="button" id="btn-angle" class="qc-pill">DEG</button>
+            <button type="button" id="btn-calc-copy" class="qc-pill">Copy</button>
+          </div>
+          <input
+            type="text"
+            id="calc-input"
+            class="qc-input qc-mono"
+            placeholder="Type expression, e.g. 12*(3+4)"
+            autocomplete="off"
+            spellcheck="false"
+            autofocus
+          />
+          <div id="calc-result" class="qc-result qc-mono" aria-live="polite">0</div>
+          <div class="qc-history-head">
+            <span id="lbl-history" class="qc-muted">Recent</span>
+            <button type="button" id="btn-clear-history" class="qc-link-btn">Clear</button>
+          </div>
+          <ul id="calc-history" class="qc-history-list"></ul>
+        </section>
+
+        <!-- Convert Tab -->
+        <section id="panel-convert" class="qc-panel hidden">
+          <select id="conv-cat" class="qc-select" aria-label="Category"></select>
+          <input
+            type="text"
+            id="conv-input"
+            inputmode="decimal"
+            class="qc-input qc-mono"
+            value="1"
+            autocomplete="off"
+          />
+          <div class="qc-pair">
+            <select id="conv-from" class="qc-select" aria-label="From"></select>
+            <button type="button" id="btn-conv-swap" class="qc-swap" aria-label="Swap">⇄</button>
+            <select id="conv-to" class="qc-select" aria-label="To"></select>
+          </div>
+          <div id="conv-result" class="qc-result qc-mono" aria-live="polite">—</div>
+        </section>
+
+        <!-- Currency Tab -->
+        <section id="panel-currency" class="qc-panel hidden">
+          <input
+            type="text"
+            id="cur-input"
+            inputmode="decimal"
+            class="qc-input qc-mono"
+            value="100"
+            autocomplete="off"
+          />
+          <input
+            type="search"
+            id="cur-search"
+            class="qc-input"
+            placeholder="Filter currency (USD, EUR...)"
+            autocomplete="off"
+          />
+          <div class="qc-pair">
+            <select id="cur-from" class="qc-select" aria-label="From"></select>
+            <button type="button" id="btn-cur-swap" class="qc-swap" aria-label="Swap">⇄</button>
+            <select id="cur-to" class="qc-select" aria-label="To"></select>
+          </div>
+          <div id="cur-result" class="qc-result qc-mono" aria-live="polite">—</div>
+          <div id="cur-rate-line" class="qc-muted qc-mono"></div>
+          <div id="cur-updated-line" class="qc-muted"></div>
+        </section>
+      </main>
+
+      <footer class="qc-footer">
+        <a id="link-open-site" href="https://scicalcx.com/" target="_blank" rel="noopener noreferrer">Open SciCalcX</a>
+        <a id="link-privacy" href="https://scicalcx.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy</a>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

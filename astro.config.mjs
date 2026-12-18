@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import remarkDisplayMath from './src/plugins/remark-display-math.mjs';
 import rehypeKatex from 'rehype-katex';
+import { isIndexable } from './src/data/indexable.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -27,7 +28,11 @@ export default defineConfig({
       defaultColor: false,
     },
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => isIndexable(new URL(page).pathname),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
