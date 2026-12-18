@@ -80,20 +80,20 @@ export const ui = {
     'blog.interactiveToolTitle': 'Apply What You Learned',
     'blog.openTool': 'Open Interactive Calculator',
     // Meta & SEO - Scientific
-    'meta.scientific.title': 'Scientific Calculator Online | Multi-line Expression Engine | SciCalcX',
+    'meta.scientific.title': 'Scientific Calculator Online | Multi-line Expressions | SciCalcX',
     'meta.scientific.desc': 'High-performance scientific calculator with multi-line expression entry, natural fractions, trigonometric functions in DEG/RAD, and real-time history tracking.',
     'meta.scientific.keywords': 'scientific calculator, multi-line calculator, fraction calculator, trigonometry, engineering calculator, math tools',
     'scientific.eyebrow': 'Interactive Mathematical Engine',
     'scientific.heading': 'Scientific Calculator Online',
     // Meta & SEO - Matrix
-    'meta.matrix.title': 'Scientific Matrix Calculator | Determinants, Inverses & Multiplication | SciCalcX',
+    'meta.matrix.title': 'Matrix Calculator | Determinants, Inverses & Multiplication | SciCalcX',
     'meta.matrix.desc': 'Scientific matrix calculator online. Compute determinants, inverses, rank, matrix multiplication, transposes, and solve linear equation systems with step-by-step clarity.',
     'meta.matrix.keywords': 'scientific matrix calculator, matrix calculator, determinant calculator, matrix inverse, matrix multiplication, linear algebra calculator',
     'matrix.eyebrow': 'System Mode: Linear Algebra',
     'matrix.heading': 'Scientific Matrix Calculator',
     'matrix.subheading': 'Perform vector-matrix algebra, transpose, compute determinants, and compute inverses with full precision rounding.',
     // Meta & SEO - Calculus
-    'meta.calculus.title': 'Web-based Calculus Calculator | Derivatives & Integrals Solver | SciCalcX',
+    'meta.calculus.title': 'Derivative & Integral Calculator Online | SciCalcX',
     'meta.calculus.desc': 'Interactive calculus suite for numerical derivatives, definite integrals via Simpson\'s rule, limit evaluations, and tangent curve visualization.',
     'meta.calculus.keywords': 'calculus calculator, numerical derivatives, definite integrals, simpson rule, limit evaluation, mathematical analysis',
     'calculus.eyebrow': 'System Mode: Mathematical Analysis',
@@ -107,7 +107,7 @@ export const ui = {
     'graphing.heading': 'Online Graphing Derivative Calculator',
     'graphing.subheading': 'Plot multi-curve functions, inspect local extrema, analyze asymptotes, and evaluate parametric intersections dynamically.',
     // Meta & SEO - Programming
-    'meta.programming.title': 'Base-N Calculator for Programmers | Hex, Dec, Oct, Bin & Bitwise | SciCalcX',
+    'meta.programming.title': 'Programmer Calculator | Hex, Dec, Oct, Bin & Bitwise | SciCalcX',
     'meta.programming.desc': 'Base-N calculator for programmers supporting Hexadecimal, Decimal, Octal, and Binary conversions with 32-bit signed bitwise logic operations (AND, OR, XOR, NOT, shifts).',
     'meta.programming.keywords': 'base-n calculator for programmers, programmer calculator, hex calculator, binary calculator, octal converter, bitwise calculator',
     'programming.eyebrow': 'System Mode: Binary & Bitwise Logic',
@@ -295,7 +295,7 @@ export const ui = {
     'blog.interactiveToolTitle': 'Aplica lo Aprendido',
     'blog.openTool': 'Abrir Calculadora Interactiva',
     // Meta & SEO - Scientific
-    'meta.scientific.title': 'Calculadora Científica Online | Expresiones Multilínea y Fracciones | SciCalcX',
+    'meta.scientific.title': 'Calculadora Científica Online | Fracciones | SciCalcX',
     'meta.scientific.desc': 'Calculadora científica online de alto rendimiento. Visor de expresiones multilínea, fracciones naturales, funciones trigonométricas (DEG/RAD) y registro de historial.',
     'meta.scientific.keywords': 'calculadora científica, expresiones multilínea, calculadora de fracciones, trigonometría, herramientas matemáticas',
     'scientific.eyebrow': 'Herramienta Matemática Interactiva',
@@ -510,7 +510,7 @@ export const ui = {
     'blog.interactiveToolTitle': 'Appliquez Vos Connaissances',
     'blog.openTool': 'Ouvrir le Calculateur Interactif',
     // Meta & SEO - Scientific
-    'meta.scientific.title': 'Calculatrice Scientifique en Ligne | Expressions Multilignes et Fractions | SciCalcX',
+    'meta.scientific.title': 'Calculatrice Scientifique en Ligne | Fractions | SciCalcX',
     'meta.scientific.desc': 'Calculatrice scientifique en ligne haute performance. Évaluation d\'expressions multilignes, fractions naturelles, trigonométrie (DEG/RAD) et historique des calculs.',
     'meta.scientific.keywords': 'calculatrice scientifique, calculatrice en ligne, calculatrice fractions, trigonométrie, outil mathématique',
     'scientific.eyebrow': 'Outil Mathématique Interactif',
@@ -1155,7 +1155,7 @@ export const ui = {
     'blog.interactiveToolTitle': 'Pas toe wat je hebt geleerd',
     'blog.openTool': 'Open Interactieve Rekenmachine',
     // Meta & SEO - Scientific
-    'meta.scientific.title': 'Wetenschappelijke Rekenmachine Online | Meerdere Regels & Breuken | SciCalcX',
+    'meta.scientific.title': 'Wetenschappelijke Rekenmachine Online | Breuken | SciCalcX',
     'meta.scientific.desc': 'Krachtige online wetenschappelijke rekenmachine. Bereken formules met meerdere regels, natuurlijke breuken, goniometrie (DEG/RAD) en logaritmen met berekeningsgeschiedenis.',
     'meta.scientific.keywords': 'wetenschappelijke rekenmachine, online rekenmachine, breuken berekenen, goniometrie, wiskundige tools',
     'scientific.eyebrow': 'Interactief Wiskundig Rekenhulpmiddel',

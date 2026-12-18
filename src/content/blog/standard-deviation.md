@@ -1,5 +1,6 @@
 ---
 title: "How to Calculate Standard Deviation: Formulas, Variance, and Step-by-Step Examples"
+seoTitle: "How to Calculate Standard Deviation: Step by Step"
 description: "Master standard deviation and variance. Learn the difference between population and sample formulas, calculate step-by-step with worked examples, and interpret statistical dispersion."
 pubDate: 2026-07-25
 updatedDate: 2026-09-21

@@ -1,5 +1,6 @@
 ---
 title: "Ponteiros em C++: Gerenciamento de Memória, Aritmética e Smart Pointers"
+seoTitle: "Ponteiros em C++: Memória, Aritmética e Smart Pointers"
 description: "Compreenda detalhadamente ponteiros em C++: endereços de memória, desreferenciação, alocação no Stack e Heap, aritmética de ponteiros e ponteiros inteligentes."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21

@@ -1,5 +1,6 @@
 ---
 title: "How to Compile C++ Code: Complete Toolchain Guide, Compiler Flags, and Linking"
+seoTitle: "How to Compile C++ Code: Toolchain, Flags & Linking"
 description: "Master C++ compilation. Learn the four stages of the build pipeline, configure GCC and Clang, understand compiler optimization flags, and resolve linker errors."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21

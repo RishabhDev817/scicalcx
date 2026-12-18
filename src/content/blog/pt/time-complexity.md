@@ -1,5 +1,6 @@
 ---
 title: "Complexidade de Tempo Explicada: Notação Big O para Iniciantes"
+seoTitle: "Complexidade de Tempo e Notação Big O Explicadas"
 description: "Desmistifique a eficiência de algoritmos. Aprenda a calcular a complexidade temporal Big O com exemplos práticos em C++."
 pubDate: "2026-07-22"
 author: "SciCalcX"

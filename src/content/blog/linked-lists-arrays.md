@@ -1,5 +1,6 @@
 ---
 title: "Linked Lists vs. Arrays in C++: Memory Layout, Cache Locality, and Big-O Tradeoffs"
+seoTitle: "Linked Lists vs Arrays in C++: Memory, Cache & Big-O"
 description: "Compare contiguous arrays and dynamic linked lists. Understand CPU cache locality, memory overhead per node, Big-O asymptotic costs, and C++ implementations."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21

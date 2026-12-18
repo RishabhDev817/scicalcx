@@ -33,6 +33,12 @@ export function getBaseRoute(pathname: string): string {
   return segments.length === 0 ? '/' : `/${segments.join('/')}`;
 }
 
+// Which blog posts exist in which language, read from src/content/blog/<lang>/<slug>.md.
+const translatedPosts = new Set(
+  Object.keys(import.meta.glob('../content/blog/*/*.md')).map((f) => f.replace(/^.*\/blog\/([^/]+)\/([^/]+)\.md$/, '$1/$2'))
+);
+const hasTranslation = (slug: string, lang: string) => translatedPosts.has(`${lang}/${slug}`);
+
 /**
  * Returns a path translation helper function for the current language.
  */
@@ -48,8 +54,7 @@ export function useTranslatedPath(lang: SupportedLanguage) {
     // Untranslated blog posts gracefully route to target language blog index
     if (base.startsWith('/blog/') && base !== '/blog') {
       const slug = base.replace('/blog/', '').replace(/\/$/, '');
-      const translatedSlugs = new Set(['time-complexity', 'pointers-cpp', 'calculator-cpp']);
-      if (!translatedSlugs.has(slug) && targetLang !== defaultLang) {
+      if (!hasTranslation(slug, targetLang) && targetLang !== defaultLang) {
         return `/${targetLang}/blog/`;
       }
     }
@@ -92,16 +97,13 @@ export function getAlternateLanguageLinks(url: URL, site = 'https://scicalcx.com
   // If this is an individual blog post, only link languages that genuinely have this post
   if (normalizedBasePath.startsWith('/blog/') && normalizedBasePath !== '/blog/') {
     const slug = normalizedBasePath.replace('/blog/', '').replace(/\/$/, '');
-    const translatedSlugs = new Set(['time-complexity', 'pointers-cpp', 'calculator-cpp']);
-    
     links.push({
       lang: 'en',
       href: `${cleanSite}${normalizedBasePath}`,
     });
 
-    if (translatedSlugs.has(slug)) {
-      const langsWithTranslations: SupportedLanguage[] = ['es', 'ja', 'fr', 'de', 'nl', 'pt', 'ko', 'it'];
-      for (const l of langsWithTranslations) {
+    {
+      for (const l of supportedLanguages.filter((l) => l !== defaultLang && hasTranslation(slug, l))) {
         links.push({
           lang: l,
           href: `${cleanSite}/${l}${normalizedBasePath}`,

@@ -1,5 +1,6 @@
 ---
 title: "Een Wetenschappelijke Rekenmachine Bouwen in C++: IEEE 754 Precisie en Expressie-evaluatie"
+seoTitle: "Wetenschappelijke Rekenmachine in C++: Parsing & IEEE 754"
 description: "Leer hoe u een wetenschappelijke rekenmachine in C++ programmeert. Beheers foutafhandeling, IEEE 754 zwevendekommaberekeningen en het Shunting-yard algoritme."
 pubDate: "2026-07-22"
 updatedDate: "2026-09-21"

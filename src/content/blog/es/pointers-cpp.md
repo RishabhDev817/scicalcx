@@ -1,5 +1,6 @@
 ---
 title: "Punteros en C++: Gestión de Memoria, Aritmética de Punteros y Punteros Inteligentes"
+seoTitle: "Punteros en C++: Memoria, Aritmética y Smart Pointers"
 description: "Aprende cómo funcionan los punteros en C++. Domina las direcciones de memoria, desreferenciación, memoria dinámica en Stack y Heap, y smart pointers (unique_ptr, shared_ptr)."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
