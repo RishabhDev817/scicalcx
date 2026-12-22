@@ -1,4 +1,4 @@
-import type { InfoPageContent } from '../infoPages';
+﻿import type { InfoPageContent } from '../infoPages';
 
 export const deInfo: InfoPageContent = {
   about: {
@@ -37,7 +37,7 @@ export const deInfo: InfoPageContent = {
     subjectLabel: 'Betreff',
     messageLabel: 'Ihre Nachricht',
     submitBtn: 'Nachricht an Support-Team senden',
-    successNotice: 'E-Mail-Programm geöffnet! Falls sich Ihre Mail-App nicht automatisch öffnet, schreiben Sie direkt an support@scicalcx.com.',
+    successNotice: 'E-Mail-Programm geöffnet! Falls sich Ihre Mail-App nicht automatisch öffnet, schreiben Sie direkt an scicalcx@gmail.com.',
   },
   terms: {
     badge: 'Rechtliche Hinweise',
@@ -99,7 +99,7 @@ export const deInfo: InfoPageContent = {
         title: '8. Änderungen und Kontakt', 
         paragraphs: [
           'Wir behalten uns vor, diese Nutzungsbedingungen bei Bedarf anzupassen. Wesentliche Änderungen werden durch das aktualisierte Datum am Dokumentenanfang kenntlich gemacht.',
-          'Fragen zu diesen Bedingungen richten Sie bitte an support@scicalcx.com.'
+          'Fragen zu diesen Bedingungen richten Sie bitte an scicalcx@gmail.com.'
         ]
       },
     ],
@@ -120,7 +120,10 @@ export const deInfo: InfoPageContent = {
         title: '2. Lokale mathematische Datenverarbeitung (Client-Side)', 
         paragraphs: [
           'Die mathematischen Kernrechner von SciCalcX – namentlich Wissenschaftlicher Rechner, Matrizen-Rechner, Analysis-Rechner, Funktionsplotter, Statistik-Rechner und Programmierer-Board – führen ihre Berechnungen lokal in Ihrem Webbrowser aus, soweit unterstützt.',
-          'Wenn Sie Rechenterme wie „sin(45)“ eingeben, Matrizen definieren oder Standardabweichungen analysieren, erfolgt die Auswertung im JavaScript-Kern Ihres Endgeräts. Ihre Gleichungen, Variablen und Zahlenreihen werden zu keinem Zeitpunkt an unsere Server gesendet oder in externen Datenbanken gespeichert.'
+          'Wenn Sie Rechenterme wie „sin(45)“ eingeben, Matrizen definieren oder Standardabweichungen analysieren, erfolgt die Auswertung im JavaScript-Kern Ihres Endgeräts. Ihre Gleichungen, Variablen und Zahlenreihen werden zu keinem Zeitpunkt an unsere Server gesendet oder in externen Datenbanken gespeichert.',
+          'Der Währungsrechner lädt Wechselkurse über einen Drittanbieter-Dienst (ExchangeRate-API sowie einen Ersatzanbieter). Ihr Betrag und Ihre Auswahl werden nicht übermittelt; der Anbieter sieht wie bei jeder Webanfrage Ihre IP-Adresse.',
+          'Wenn Sie Feedback senden, werden Ihre Nachricht, die gewählte Kategorie und Bewertung, die besuchte Seite sowie grundlegende Gerätedaten (Bildschirmgröße, Browser) per E-Mail über Web3Forms gesendet. Ihre E-Mail-Adresse wird nur gesendet, wenn Sie sie eingeben.',
+          'Die Browser-Erweiterung SciCalcX Quick Calc führt Berechnungen lokal auf Ihrem Gerät aus, erfasst keine personenbezogenen Daten und speichert nur Ihre letzten 5 Ergebnisse sowie zwischengespeicherte Wechselkurse im lokalen Browserspeicher. Sie sendet keine Netzwerkanfragen, außer einer optionalen Abfrage öffentlicher Wechselkurse beim Öffnen des Währungs-Tabs.'
         ]
       },
       { 
@@ -159,13 +162,13 @@ export const deInfo: InfoPageContent = {
           '• Cloudflare: Verwendet technische Sicherheits-Cookies zur Abwehr von Cyberangriffen und zur schnellen Auslieferung.',
           '• Google Analytics 4 (Mess-ID: G-XSYVYWTGTS): Erfasst anonymisierte, aggregierte Nutzungsstatistiken (Seitenaufrufe, Gerätetypen, Herkunftsseiten), um beliebte Funktionen zu erkennen und Ladezeiten zu verbessern.',
           '• Google AdSense: Drittanbieter wie Google verwenden Cookies, um Anzeigen basierend auf vorherigen Besuchen der Nutzer auf dieser oder anderen Websites zu schalten. Googles Werbe-Cookies ermöglichen die Bereitstellung relevanter Werbeeinblendungen.',
-          'Nutzer können personalisierte Werbung in den Google-Anzeigeneinstellungen (https://adssettings.google.com/) oder über die Network Advertising Initiative (http://www.aboutads.info/choices/) deaktivieren.'
+          'Nutzer können personalisierte Werbung in den Google-Anzeigeneinstellungen (https://www.google.com/settings/ads) oder über die Network Advertising Initiative (http://www.aboutads.info/choices/) deaktivieren.'
         ]
       },
       { 
         title: '7. Kontaktaufnahme und E-Mail-Kommunikation', 
         paragraphs: [
-          'Wenn Sie unser Kontaktformular nutzen oder direkt an support@scicalcx.com schreiben, werden Ihr Name, Ihre E-Mail-Adresse und der Nachrichtentext ausschließlich zur Bearbeitung Ihrer Anfrage verwendet. Wir betreiben kein Marketing-Newsletter-Tracking und geben keine Mailadressen weiter.'
+          'Wenn Sie unser Kontaktformular nutzen oder direkt an scicalcx@gmail.com schreiben, werden Ihr Name, Ihre E-Mail-Adresse und der Nachrichtentext ausschließlich zur Bearbeitung Ihrer Anfrage verwendet. Wir betreiben kein Marketing-Newsletter-Tracking und geben keine Mailadressen weiter.'
         ]
       },
       { 
@@ -177,14 +180,14 @@ export const deInfo: InfoPageContent = {
       { 
         title: '9. Schutz Minderjähriger (COPPA)', 
         paragraphs: [
-          'SciCalcX ist ein Bildungsangebot für Schüler, Studierende und Fachkräfte. Wir erfassen wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren. Sollten uns solche Daten versehentlich zugehen, bitten wir um Nachricht an support@scicalcx.com zur sofortigen Löschung.'
+          'SciCalcX ist ein Bildungsangebot für Schüler, Studierende und Fachkräfte. Wir erfassen wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren. Sollten uns solche Daten versehentlich zugehen, bitten wir um Nachricht an scicalcx@gmail.com zur sofortigen Löschung.'
         ]
       },
       { 
         title: '10. Betroffenenrechte (DSGVO / GDPR)', 
         paragraphs: [
           'Nach der europäischen Datenschutz-Grundverordnung (DSGVO) stehen Ihnen Rechte auf Auskunft, Berichtigung und Löschung Ihrer Daten zu. Da SciCalcX serverseitig keine Nutzerprofile oder Formeldaten anlegt, können Sie den Großteil der Daten selbstständig durch Leeren des Browser-Caches und des localStorage von Ihrem Endgerät entfernen.',
-          'Für datenschutzrechtliche Fragen erreichen Sie uns jederzeit unter support@scicalcx.com.'
+          'Für datenschutzrechtliche Fragen erreichen Sie uns jederzeit unter scicalcx@gmail.com.'
         ]
       },
     ],
@@ -234,7 +237,7 @@ export const deInfo: InfoPageContent = {
         title: 'Fehlerkultur und kontinuierliche Korrekturen',
         paragraphs: [
           'Wissenschaft lebt von Überprüfung und Korrektur. Sollten Sie Ungenauigkeiten, Unstimmigkeiten oder Rechenfehler entdecken, freuen wir uns über Ihren Hinweis. Wir prüfen Rückmeldungen umgehend und stellen Korrekturen transparent bereit.',
-          'Fehler können Sie direkt per E-Mail an support@scicalcx.com melden oder als Issue in unserem öffentlichen GitHub-Repository unter github.com/RishabhDev817/scicalcx einreichen.'
+          'Fehler können Sie direkt per E-Mail an scicalcx@gmail.com melden oder als Issue in unserem öffentlichen GitHub-Repository unter github.com/RishabhDev817/scicalcx einreichen.'
         ]
       }
     ]

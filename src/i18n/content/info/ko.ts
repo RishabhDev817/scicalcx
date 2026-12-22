@@ -1,4 +1,4 @@
-import type { InfoPageContent } from '../infoPages';
+﻿import type { InfoPageContent } from '../infoPages';
 
 export const koInfo: InfoPageContent = {
   about: {
@@ -37,7 +37,7 @@ export const koInfo: InfoPageContent = {
     subjectLabel: '문의 제목',
     messageLabel: '문의 내용',
     submitBtn: '지원팀에 문의 보내기',
-    successNotice: '이메일 클라이언트가 실행되었습니다. 자동으로 열리지 않으면 support@scicalcx.com으로 직접 메일을 보내주세요.',
+    successNotice: '이메일 클라이언트가 실행되었습니다. 자동으로 열리지 않으면 scicalcx@gmail.com으로 직접 메일을 보내주세요.',
   },
   terms: {
     badge: '법적 고지',
@@ -99,7 +99,7 @@ export const koInfo: InfoPageContent = {
         title: '8. 약관의 변경 및 연락처', 
         paragraphs: [
           '당사는 필요한 경우 본 약관을 개정할 권리를 보유합니다. 중요한 변경 사항은 상단의 "최종 업데이트" 일자를 통해 공지됩니다.',
-          '약관과 관련된 문의는 support@scicalcx.com으로 연락해 주시기 바랍니다.'
+          '약관과 관련된 문의는 scicalcx@gmail.com으로 연락해 주시기 바랍니다.'
         ]
       },
     ],
@@ -120,7 +120,10 @@ export const koInfo: InfoPageContent = {
         title: '2. 수학 공식의 클라이언트 사이드 연산', 
         paragraphs: [
           'SciCalcX의 핵심 수학 계산 도구(공학용 계산기, 행렬 계산기, 미적분 계산기, 함수 그래프, 통계 계산기, 프로그래머 비트보드)는 지원되는 환경에서 웹 브라우저 내부에서 로컬로 작동합니다.',
-          '"sin(45)"와 같은 수식을 입력하거나, 3x3 행렬을 계산하거나, 데이터셋의 표준편차를 구할 때 모든 수식 평가는 기기의 JavaScript 엔진에서 직접 처리됩니다. 수식, 변숫값, 입력 데이터셋은 당사 서버로 전송되지 않으며 원격 데이터베이스에 저장되지 않습니다.'
+          '"sin(45)"와 같은 수식을 입력하거나, 3x3 행렬을 계산하거나, 데이터셋의 표준편차를 구할 때 모든 수식 평가는 기기의 JavaScript 엔진에서 직접 처리됩니다. 수식, 변숫값, 입력 데이터셋은 당사 서버로 전송되지 않으며 원격 데이터베이스에 저장되지 않습니다.',
+          '환율 변환기는 외부 서비스(ExchangeRate-API 및 보조 제공업체)에서 환율을 불러옵니다. 입력 금액과 선택 항목은 전송되지 않지만 일반 웹 요청과 마찬가지로 제공업체에 IP 주소가 노출될 수 있습니다.',
+          '피드백을 보내면 메시지, 선택한 카테고리 및 평점, 방문한 페이지, 기본 기기 정보(화면 크기, 브라우저)가 Web3Forms를 통해 이메일로 전송됩니다. 이메일 주소는 입력한 경우에만 전송됩니다.',
+          'SciCalcX Quick Calc 브라우저 확장 프로그램은 기기에서 로컬로 계산을 실행하며 개인 데이터를 수집하지 않고 최근 5개의 결과와 캐시된 환율만 브라우저 로컬 저장소에 보관합니다. 통화 탭을 열 때 선택적으로 공개 환율을 조회하는 경우를 제외하면 네트워크 요청을 보내지 않습니다.'
         ]
       },
       { 
@@ -159,13 +162,13 @@ export const koInfo: InfoPageContent = {
           '• Cloudflare: 사이트 보안 강화 및 DDoS 방어를 위한 기술적 보안 쿠키를 사용합니다.',
           '• Google Analytics 4(측정 ID: G-XSYVYWTGTS): 사이트 성능 개선을 위해 개인을 식별할 수 없는 통계 데이터(페이지 뷰, 기기 유형, 유입 경로 등)를 집계합니다.',
           '• Google AdSense: Google을 포함한 타사 광고 공급업체는 사용자가 본 사이트나 다른 웹사이트를 방문한 기록을 바탕으로 쿠키를 사용하여 맞춤형 광고를 제공할 수 있습니다.',
-          '맞춤형 광고 게재를 원치 않으시면 Google 광고 설정(https://adssettings.google.com/) 또는 Network Advertising Initiative(http://www.aboutads.info/choices/)에서 비활성화할 수 있습니다.'
+          '맞춤형 광고 게재를 원치 않으시면 Google 광고 설정(https://www.google.com/settings/ads) 또는 Network Advertising Initiative(http://www.aboutads.info/choices/)에서 비활성화할 수 있습니다.'
         ]
       },
       { 
         title: '7. 문의 양식 및 직접 이메일', 
         paragraphs: [
-          '문의 페이지나 support@scicalcx.com 이메일을 통해 접수된 성명, 이메일 주소, 문의 내용은 오직 답변 제공과 버그 수정 지원에만 사용됩니다. 마케팅 메일링 리스트에 추가하거나 외부에 공유하지 않습니다.'
+          '문의 페이지나 scicalcx@gmail.com 이메일을 통해 접수된 성명, 이메일 주소, 문의 내용은 오직 답변 제공과 버그 수정 지원에만 사용됩니다. 마케팅 메일링 리스트에 추가하거나 외부에 공유하지 않습니다.'
         ]
       },
       { 
@@ -177,14 +180,14 @@ export const koInfo: InfoPageContent = {
       { 
         title: '9. 아동의 온라인 개인정보 보호 (COPPA)', 
         paragraphs: [
-          'SciCalcX는 수학 및 공학 학습을 위한 교육 플랫폼입니다. 만 13세 미만 아동의 개인정보를 고의로 수집하지 않습니다. 아동이 이메일 등을 통해 개인정보를 전송한 사실을 인지하신 경우 support@scicalcx.com으로 연락 주시면 즉시 삭제 조치하겠습니다.'
+          'SciCalcX는 수학 및 공학 학습을 위한 교육 플랫폼입니다. 만 13세 미만 아동의 개인정보를 고의로 수집하지 않습니다. 아동이 이메일 등을 통해 개인정보를 전송한 사실을 인지하신 경우 scicalcx@gmail.com으로 연락 주시면 즉시 삭제 조치하겠습니다.'
         ]
       },
       { 
         title: '10. 이용자의 권리 (GDPR 등 준수)', 
         paragraphs: [
           '거주 지역의 법률에 따라 개인 데이터에 대한 열람, 정정, 삭제를 요청할 권리가 있습니다. 당사는 서버에 사용자 프로필이나 수식을 저장하지 않으므로, 브라우저의 캐시와 localStorage를 삭제함으로써 기기에서 직접 대부분의 데이터를 지울 수 있습니다.',
-          '개인정보 관련 문의는 support@scicalcx.com으로 접수하실 수 있습니다.'
+          '개인정보 관련 문의는 scicalcx@gmail.com으로 접수하실 수 있습니다.'
         ]
       },
     ],
@@ -234,7 +237,7 @@ export const koInfo: InfoPageContent = {
         title: '오류 제보 및 신속한 정정',
         paragraphs: [
           '과학과 수학은 지속적인 검증을 통해 발전합니다. 계산기나 기사에서 수치적 결함이나 모호한 설명을 발견하신 경우 적극적인 피드백을 환영합니다. 접수된 제보는 신속히 확인하여 투명하게 수정합니다.',
-          '오류 제보는 support@scicalcx.com으로 메일을 보내시거나 공식 GitHub 저장소(github.com/RishabhDev817/scicalcx)의 Issue를 통해 등록하실 수 있습니다.'
+          '오류 제보는 scicalcx@gmail.com으로 메일을 보내시거나 공식 GitHub 저장소(github.com/RishabhDev817/scicalcx)의 Issue를 통해 등록하실 수 있습니다.'
         ]
       }
     ]

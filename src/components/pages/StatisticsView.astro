@@ -5,6 +5,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import HandbookSection from '../HandbookSection.astro';
 import { getCalculatorPedagogy } from '../../data/calculatorData';
@@ -41,44 +42,34 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 >
   <div class="w-full max-w-5xl mx-auto space-y-6">
     <!-- Page Header -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('statistics.eyebrow')}
       </div>
       <h1 class="text-3xl font-bold tracking-tight text-brand-text">
         {t('statistics.heading')}<span class="text-brand-blue">.</span>
       </h1>
-      <p class="text-xs text-brand-text-muted">
+      <p class="text-sm sm:text-base text-brand-text-muted max-w-prose">
         {t('statistics.subheading')}
       </p>
-      <div class="text-xs sm:text-sm text-brand-text-muted leading-relaxed space-y-2 pt-2 border-t border-brand-border/30">
-        <p>
-          {t('statistics.intro.p1')}
-        </p>
-        <p>
-          {t('statistics.intro.p2')}
-        </p>
-      </div>
     </div>
 
-    <!-- Live Telemetry Bar (Raycast / TradingView Style) -->
-    <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-brand-gray-light/60 border border-brand-border rounded-lg text-[11px] font-mono text-brand-text-muted shadow-sm">
-      <div class="flex items-center gap-4">
+    <!-- Live Data Summary Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-brand-gray-light/60 border border-brand-border rounded-lg text-xs font-mono text-brand-text-muted shadow-sm">
+      <div class="flex flex-wrap items-center gap-4">
         <div class="flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon"></span>
-          <span>COUNT: <strong id="data-count" class="text-brand-text">0</strong> items</span>
+          <span>Count: <strong id="data-count" class="text-brand-text">0</strong></span>
         </div>
         <div class="hidden sm:inline-block text-brand-text-dim">|</div>
         <div class="hidden sm:flex items-center gap-1.5">
-          <span>SUM: <strong id="stat-sum" class="text-brand-text">0</strong></span>
+          <span>Sum: <strong id="stat-sum" class="text-brand-text">0</strong></span>
         </div>
         <div class="hidden md:inline-block text-brand-text-dim">|</div>
         <div class="hidden md:flex items-center gap-1.5">
-          <span>DISTRIBUTION: <strong id="data-dist-shape" class="text-brand-blue-neon">Awaiting data</strong></span>
+          <span>Shape: <strong id="data-dist-shape" class="text-brand-blue-neon">Awaiting data</strong></span>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="text-brand-text-dim">ENGINE:</span>
         <span id="data-status" class="text-brand-blue-neon font-semibold">Ready</span>
       </div>
     </div>
@@ -92,7 +83,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text font-mono flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-sm bg-brand-blue"></span> Dataset Input
             </h2>
-            <span id="parsed-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-gray-light border border-brand-border text-brand-text-dim">
+            <span id="parsed-badge" class="text-xs font-mono px-1.5 py-0.5 rounded bg-brand-gray-light border border-brand-border text-brand-text-dim">
               0 valid
             </span>
           </div>
@@ -105,13 +96,13 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         <textarea
           id="data-input"
           aria-label="Dataset input numbers"
-          class="w-full h-44 bg-brand-black hover:border-brand-border-hover focus:border-brand-blue border border-brand-border rounded-lg p-3 text-xs font-mono text-brand-text focus:outline-none focus:ring-1 focus:ring-brand-blue/30 resize-none placeholder:text-brand-text-dim/60 transition-colors leading-relaxed"
+          class="w-full h-44 bg-brand-black hover:border-brand-border-hover focus:border-brand-blue border border-brand-border rounded-lg p-3 text-base sm:text-sm font-mono text-brand-text focus:outline-none focus:ring-1 focus:ring-brand-blue/30 resize-none placeholder:text-brand-text-dim/60 transition-colors leading-relaxed"
           placeholder="e.g. 12, 19, 3, 5, 2, 3, 9, 14, 16, 22, 15, 8"
         ></textarea>
 
         <!-- Presets Selector -->
         <div class="space-y-1.5 pt-1">
-          <div class="text-[10px] font-mono text-brand-text-dim uppercase tracking-wider">Dataset Presets</div>
+          <div class="text-xs font-mono text-brand-text-dim uppercase tracking-wider">Dataset Presets</div>
           <div class="grid grid-cols-2 gap-1.5">
             <button id="btn-preset-sample" aria-label="Load basic sample dataset" class="keycap-tactile text-[11px] py-1.5 px-2 text-left truncate rounded font-mono text-brand-text-muted hover:text-brand-text transition-all cursor-pointer">
               ✦ Sample
@@ -130,15 +121,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
         <!-- Quick Data Clean & Transformation Tools -->
         <div class="space-y-1.5 pt-2 border-t border-brand-border/40">
-          <div class="text-[10px] font-mono text-brand-text-dim uppercase tracking-wider">Data Transform</div>
+          <div class="text-xs font-mono text-brand-text-dim uppercase tracking-wider">Data Transform</div>
           <div class="grid grid-cols-3 gap-1.5">
-            <button id="btn-sort-asc" aria-label="Sort dataset in ascending order" class="keycap-tactile text-[10px] py-1.5 px-1 text-center rounded font-mono text-brand-text-muted hover:text-brand-blue-neon transition-all cursor-pointer">
+            <button id="btn-sort-asc" aria-label="Sort dataset in ascending order" class="keycap-tactile text-xs py-1.5 px-1 text-center rounded font-mono text-brand-text-muted hover:text-brand-blue-neon transition-all cursor-pointer">
               Sort ↑
             </button>
-            <button id="btn-filter-outliers" aria-label="Filter out extreme statistical outliers" class="keycap-tactile text-[10px] py-1.5 px-1 text-center rounded font-mono text-brand-text-muted hover:text-brand-orange transition-all cursor-pointer">
+            <button id="btn-filter-outliers" aria-label="Filter out extreme statistical outliers" class="keycap-tactile text-xs py-1.5 px-1 text-center rounded font-mono text-brand-text-muted hover:text-brand-orange transition-all cursor-pointer">
               No Outliers
             </button>
-            <button id="btn-z-score" aria-label="Normalize dataset using Z-scores" class="keycap-tactile text-[10px] py-1.5 px-1 text-center rounded font-mono text-brand-text-muted hover:text-brand-blue-neon transition-all cursor-pointer">
+            <button id="btn-z-score" aria-label="Normalize dataset using Z-scores" class="keycap-tactile text-xs py-1.5 px-1 text-center rounded font-mono text-brand-text-muted hover:text-brand-blue-neon transition-all cursor-pointer">
               Z-Score
             </button>
           </div>
@@ -168,7 +159,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             </div>
             
             <!-- Visualizer View Toggle -->
-            <div class="flex items-center p-0.5 bg-brand-black border border-brand-border rounded-lg text-[10px] font-mono">
+            <div class="flex items-center p-0.5 bg-brand-black border border-brand-border rounded-lg text-xs font-mono">
               <button id="tab-boxplot" aria-label="Show Five-Number Box and Whisker Plot" class="px-2.5 py-1 rounded text-brand-text bg-brand-gray-light border border-brand-border/80 font-medium cursor-pointer transition-colors">
                 Box & Whisker
               </button>
@@ -191,23 +182,23 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           <!-- Interactive Legend & Five-Number Summary Ribbon -->
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1 text-center font-mono">
             <div class="p-1.5 rounded bg-brand-black/40 border border-brand-border/50">
-              <div class="text-[9px] text-brand-text-dim uppercase">Min (Whisker)</div>
+              <div class="text-xs text-brand-text-dim uppercase">Min (Whisker)</div>
               <div id="five-min" class="text-xs font-bold text-brand-text mt-0.5">0</div>
             </div>
             <div class="p-1.5 rounded bg-brand-black/40 border border-brand-border/50">
-              <div class="text-[9px] text-brand-blue-neon uppercase">Q1 (25th %)</div>
+              <div class="text-xs text-brand-blue-neon uppercase">Q1 (25th %)</div>
               <div id="five-q1" class="text-xs font-bold text-brand-text mt-0.5">0</div>
             </div>
             <div class="p-1.5 rounded bg-brand-black/40 border border-brand-orange/40 bg-brand-orange/5">
-              <div class="text-[9px] text-brand-orange uppercase font-bold">Median (Q2)</div>
+              <div class="text-xs text-brand-orange uppercase font-bold">Median (Q2)</div>
               <div id="five-median" class="text-xs font-bold text-brand-orange mt-0.5">0</div>
             </div>
             <div class="p-1.5 rounded bg-brand-black/40 border border-brand-border/50">
-              <div class="text-[9px] text-brand-blue-neon uppercase">Q3 (75th %)</div>
+              <div class="text-xs text-brand-blue-neon uppercase">Q3 (75th %)</div>
               <div id="five-q3" class="text-xs font-bold text-brand-text mt-0.5">0</div>
             </div>
             <div class="col-span-2 sm:col-span-1 p-1.5 rounded bg-brand-black/40 border border-brand-border/50">
-              <div class="text-[9px] text-brand-text-dim uppercase">Max (Whisker)</div>
+              <div class="text-xs text-brand-text-dim uppercase">Max (Whisker)</div>
               <div id="five-max" class="text-xs font-bold text-brand-text mt-0.5">0</div>
             </div>
           </div>
@@ -220,35 +211,35 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <div class="border border-brand-border bg-brand-gray-dark/30 rounded-lg p-3 space-y-1">
-              <div class="text-[10px] font-mono text-brand-text-dim uppercase">Mean (Average, &mu;)</div>
+              <div class="text-xs font-mono text-brand-text-dim uppercase">Mean (Average, &mu;)</div>
               <div id="stat-mean" class="text-lg font-bold font-mono text-brand-text truncate">0</div>
-              <div id="stat-mean-trimmed" class="text-[10px] font-mono text-brand-text-dim truncate">10% Trim: 0</div>
+              <div id="stat-mean-trimmed" class="text-xs font-mono text-brand-text-dim truncate">10% Trim: 0</div>
             </div>
 
             <div class="border border-brand-border bg-brand-gray-dark/30 rounded-lg p-3 space-y-1">
-              <div class="text-[10px] font-mono text-brand-text-dim uppercase">Median (Q2)</div>
+              <div class="text-xs font-mono text-brand-text-dim uppercase">Median (Q2)</div>
               <div id="stat-median" class="text-lg font-bold font-mono text-brand-text truncate">0</div>
-              <div id="stat-iqr" class="text-[10px] font-mono text-brand-text-dim truncate">IQR: 0</div>
+              <div id="stat-iqr" class="text-xs font-mono text-brand-text-dim truncate">IQR: 0</div>
             </div>
 
             <div class="border border-brand-border bg-brand-gray-dark/30 rounded-lg p-3 space-y-1">
-              <div class="text-[10px] font-mono text-brand-text-dim uppercase">Mode</div>
+              <div class="text-xs font-mono text-brand-text-dim uppercase">Mode</div>
               <div id="stat-mode" class="text-lg font-bold font-mono text-brand-text truncate">0</div>
-              <div id="stat-mode-count" class="text-[10px] font-mono text-brand-text-dim truncate">Frequency: 0</div>
+              <div id="stat-mode-count" class="text-xs font-mono text-brand-text-dim truncate">Frequency: 0</div>
             </div>
 
             <div class="border border-brand-border bg-brand-gray-dark/30 rounded-lg p-3 space-y-1">
-              <div class="text-[10px] font-mono text-brand-text-dim uppercase">Min Value</div>
+              <div class="text-xs font-mono text-brand-text-dim uppercase">Min Value</div>
               <div id="stat-min" class="text-lg font-bold font-mono text-brand-text truncate">0</div>
             </div>
 
             <div class="border border-brand-border bg-brand-gray-dark/30 rounded-lg p-3 space-y-1">
-              <div class="text-[10px] font-mono text-brand-text-dim uppercase">Max Value</div>
+              <div class="text-xs font-mono text-brand-text-dim uppercase">Max Value</div>
               <div id="stat-max" class="text-lg font-bold font-mono text-brand-text truncate">0</div>
             </div>
 
             <div class="border border-brand-border bg-brand-gray-dark/30 rounded-lg p-3 space-y-1">
-              <div class="text-[10px] font-mono text-brand-text-dim uppercase">Range (Max - Min)</div>
+              <div class="text-xs font-mono text-brand-text-dim uppercase">Range (Max - Min)</div>
               <div id="stat-range" class="text-lg font-bold font-mono text-brand-text truncate">0</div>
             </div>
           </div>
@@ -260,7 +251,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             <h3 class="text-xs font-semibold uppercase tracking-wider text-brand-text-muted font-mono flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span> Variance, Dispersion & Moments
             </h3>
-            <span class="text-[10px] font-mono text-brand-text-dim">Bessel's correction (n - 1)</span>
+            <span class="text-xs font-mono text-brand-text-dim">Bessel's correction (n - 1)</span>
           </div>
           
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
@@ -333,7 +324,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             Wolfram Mathematical Derivations & Decompositions
           </h3>
         </div>
-        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-brand-black/50 text-brand-blue-neon border border-brand-border/50">
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-brand-black/50 text-brand-blue-neon border border-brand-border/50">
           KaTeX Symbolic Engine
         </span>
       </div>
@@ -343,7 +334,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         <div class="p-3.5 bg-brand-black/40 border border-brand-surface-math-border rounded-lg space-y-2">
           <div class="flex items-center justify-between text-brand-orange font-semibold">
             <span>Step 1: Arithmetic Mean Formulation</span>
-            <span class="text-[10px] text-brand-text-dim font-normal">&mu; = (1/n) &sum; x_i</span>
+            <span class="text-xs text-brand-text-dim font-normal">&mu; = (1/n) &sum; x_i</span>
           </div>
           <div id="derivation-mean" class="overflow-x-auto py-1 min-h-[36px] flex items-center">
             <span class="text-brand-text-dim text-[11px]">Awaiting dataset...</span>
@@ -354,7 +345,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         <div class="p-3.5 bg-brand-black/40 border border-brand-surface-math-border rounded-lg space-y-2">
           <div class="flex items-center justify-between text-brand-blue-neon font-semibold">
             <span>Step 2: Sum of Squared Deviations & Bessel's Sample Variance</span>
-            <span class="text-[10px] text-brand-text-dim font-normal">s&sup2; = SS / (n - 1)</span>
+            <span class="text-xs text-brand-text-dim font-normal">s&sup2; = SS / (n - 1)</span>
           </div>
           <div id="derivation-variance" class="overflow-x-auto py-1 min-h-[36px] flex items-center">
             <span class="text-brand-text-dim text-[11px]">Awaiting dataset...</span>
@@ -365,7 +356,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         <div class="p-3.5 bg-brand-black/40 border border-brand-surface-math-border rounded-lg space-y-2">
           <div class="flex items-center justify-between text-brand-text font-semibold">
             <span>Step 3: Quartiles & Tukey Outlier Fences</span>
-            <span class="text-[10px] text-brand-text-dim font-normal">IQR = Q_3 - Q_1</span>
+            <span class="text-xs text-brand-text-dim font-normal">IQR = Q_3 - Q_1</span>
           </div>
           <div id="derivation-quartiles" class="overflow-x-auto py-1 min-h-[36px] flex items-center">
             <span class="text-brand-text-dim text-[11px]">Awaiting dataset...</span>
@@ -375,6 +366,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     </div>
 
     <!-- Localized Technical Handbook -->
+    <section class="text-sm sm:text-base text-brand-text-muted leading-relaxed space-y-2 max-w-prose border-t border-brand-border/30 pt-4">
+      <p>
+        {t('statistics.intro.p1')}
+      </p>
+      <p>
+        {t('statistics.intro.p2')}
+      </p>
+    </section>
+
     <HandbookSection handbook={handbook} lang={lang} />
 
     <!-- Deep Mathematical & Technical Documentation Block -->
@@ -382,6 +382,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="statistics" lang={lang} />
   </div>
 
   <script>
@@ -750,7 +751,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       outliers.forEach(outlier => {
         const ox = scaleX(outlier);
         outlierDotsSvg += `
-          <circle cx="${ox}" cy="${centerY}" r="5" fill="#f23645" stroke="#ffffff" stroke-width="1.5" opacity="0.9">
+          <circle cx="${ox}" cy="${centerY}" r="5" fill="var(--color-brand-red)" stroke="var(--color-brand-black)" stroke-width="1.5" opacity="0.9">
             <title>Outlier: ${round(outlier, 3)}</title>
           </circle>
         `;
@@ -759,30 +760,30 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       chartSvgWrapper.innerHTML = `
         <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto" preserveAspectRatio="xMidYMid meet">
           <!-- Background Axis Line -->
-          <line x1="${padX}" y1="${centerY + 45}" x2="${width - padX}" y2="${centerY + 45}" stroke="#20242c" stroke-width="1.5" />
+          <line x1="${padX}" y1="${centerY + 45}" x2="${width - padX}" y2="${centerY + 45}" stroke="var(--color-brand-border)" stroke-width="1.5" />
           
           <!-- Axis Ticks & Labels -->
-          <line x1="${minX}" y1="${centerY + 40}" x2="${minX}" y2="${centerY + 50}" stroke="#5c6474" stroke-width="1" />
-          <text x="${minX}" y="${centerY + 62}" fill="#8890a0" font-size="10" font-family="monospace" text-anchor="middle">${round(min, 2)}</text>
+          <line x1="${minX}" y1="${centerY + 40}" x2="${minX}" y2="${centerY + 50}" stroke="var(--color-brand-border-strong)" stroke-width="1" />
+          <text x="${minX}" y="${centerY + 62}" fill="var(--color-brand-text-dim)" font-size="11" font-family="monospace" text-anchor="middle">${round(min, 2)}</text>
 
-          <line x1="${medX}" y1="${centerY + 40}" x2="${medX}" y2="${centerY + 50}" stroke="#ff6c00" stroke-width="1.5" />
-          <text x="${medX}" y="${centerY + 62}" fill="#ff6c00" font-size="10" font-family="monospace" text-anchor="middle" font-weight="bold">${round(median, 2)}</text>
+          <line x1="${medX}" y1="${centerY + 40}" x2="${medX}" y2="${centerY + 50}" stroke="var(--color-brand-orange)" stroke-width="1.5" />
+          <text x="${medX}" y="${centerY + 62}" fill="var(--color-brand-orange)" font-size="11" font-family="monospace" text-anchor="middle" font-weight="bold">${round(median, 2)}</text>
 
-          <line x1="${maxX}" y1="${centerY + 40}" x2="${maxX}" y2="${centerY + 50}" stroke="#5c6474" stroke-width="1" />
-          <text x="${maxX}" y="${centerY + 62}" fill="#8890a0" font-size="10" font-family="monospace" text-anchor="middle">${round(max, 2)}</text>
+          <line x1="${maxX}" y1="${centerY + 40}" x2="${maxX}" y2="${centerY + 50}" stroke="var(--color-brand-border-strong)" stroke-width="1" />
+          <text x="${maxX}" y="${centerY + 62}" fill="var(--color-brand-text-dim)" font-size="11" font-family="monospace" text-anchor="middle">${round(max, 2)}</text>
 
           <!-- Whiskers -->
-          <line x1="${whiskerMinX}" y1="${centerY}" x2="${q1X}" y2="${centerY}" stroke="#5b9cf6" stroke-width="2" stroke-dasharray="3,3" />
-          <line x1="${whiskerMinX}" y1="${centerY - 12}" x2="${whiskerMinX}" y2="${centerY + 12}" stroke="#5b9cf6" stroke-width="2" />
+          <line x1="${whiskerMinX}" y1="${centerY}" x2="${q1X}" y2="${centerY}" stroke="var(--color-brand-blue)" stroke-width="2" stroke-dasharray="3,3" />
+          <line x1="${whiskerMinX}" y1="${centerY - 12}" x2="${whiskerMinX}" y2="${centerY + 12}" stroke="var(--color-brand-blue)" stroke-width="2" />
 
-          <line x1="${q3X}" y1="${centerY}" x2="${whiskerMaxX}" y2="${centerY}" stroke="#5b9cf6" stroke-width="2" stroke-dasharray="3,3" />
-          <line x1="${whiskerMaxX}" y1="${centerY - 12}" x2="${whiskerMaxX}" y2="${centerY + 12}" stroke="#5b9cf6" stroke-width="2" />
+          <line x1="${q3X}" y1="${centerY}" x2="${whiskerMaxX}" y2="${centerY}" stroke="var(--color-brand-blue)" stroke-width="2" stroke-dasharray="3,3" />
+          <line x1="${whiskerMaxX}" y1="${centerY - 12}" x2="${whiskerMaxX}" y2="${centerY + 12}" stroke="var(--color-brand-blue)" stroke-width="2" />
 
           <!-- Interquartile Box (Q1 to Q3) -->
-          <rect x="${q1X}" y="${centerY - boxHeight / 2}" width="${Math.max(2, q3X - q1X)}" height="${boxHeight}" fill="rgba(91, 156, 246, 0.15)" stroke="#5b9cf6" stroke-width="2" rx="4" />
+          <rect x="${q1X}" y="${centerY - boxHeight / 2}" width="${Math.max(2, q3X - q1X)}" height="${boxHeight}" fill="var(--color-brand-blue)" fill-opacity="0.15" stroke="var(--color-brand-blue)" stroke-width="2" rx="4" />
 
           <!-- Median Line -->
-          <line x1="${medX}" y1="${centerY - boxHeight / 2}" x2="${medX}" y2="${centerY + boxHeight / 2}" stroke="#ff6c00" stroke-width="3" />
+          <line x1="${medX}" y1="${centerY - boxHeight / 2}" x2="${medX}" y2="${centerY + boxHeight / 2}" stroke="var(--color-brand-orange)" stroke-width="3" />
 
           <!-- Outliers -->
           ${outlierDotsSvg}
@@ -824,11 +825,11 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
         barsHtml += `
           <g class="transition-opacity hover:opacity-80">
-            <rect x="${x + 2}" y="${y}" width="${Math.max(2, barSvgWidth - 4)}" height="${barHeight}" fill="rgba(91, 156, 246, 0.35)" stroke="#5b9cf6" stroke-width="1.2" rx="2">
+            <rect x="${x + 2}" y="${y}" width="${Math.max(2, barSvgWidth - 4)}" height="${barHeight}" fill="var(--color-brand-blue)" fill-opacity="0.35" stroke="var(--color-brand-blue)" stroke-width="1.2" rx="2">
               <title>Bin [${round(binStart, 2)}, ${round(binStart + binWidth, 2)}): ${count} items</title>
             </rect>
             ${count > 0 ? `
-              <text x="${x + barSvgWidth / 2}" y="${y - 4}" fill="#60a5fa" font-size="9" font-family="monospace" text-anchor="middle">${count}</text>
+              <text x="${x + barSvgWidth / 2}" y="${y - 4}" fill="var(--color-brand-blue-neon)" font-size="11" font-family="monospace" text-anchor="middle">${count}</text>
             ` : ''}
           </g>
         `;
@@ -837,11 +838,11 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       chartSvgWrapper.innerHTML = `
         <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto" preserveAspectRatio="xMidYMid meet">
           <!-- Baseline -->
-          <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#20242c" stroke-width="1.5" />
+          <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="var(--color-brand-border)" stroke-width="1.5" />
           
           <!-- Axis Bounds -->
-          <text x="${padX}" y="${height - 8}" fill="#8890a0" font-size="10" font-family="monospace" text-anchor="start">${round(min, 2)}</text>
-          <text x="${width - padX}" y="${height - 8}" fill="#8890a0" font-size="10" font-family="monospace" text-anchor="end">${round(max, 2)}</text>
+          <text x="${padX}" y="${height - 8}" fill="var(--color-brand-text-dim)" font-size="11" font-family="monospace" text-anchor="start">${round(min, 2)}</text>
+          <text x="${width - padX}" y="${height - 8}" fill="var(--color-brand-text-dim)" font-size="11" font-family="monospace" text-anchor="end">${round(max, 2)}</text>
 
           <!-- Frequency Bars -->
           ${barsHtml}
@@ -1035,7 +1036,20 @@ ${iqr} \\\\ \\hline
     // Live listener
     dataInput.addEventListener('input', calculateStats);
 
-    // Initial run with default sample
-    btnPresetSample.click();
+    // Initial run with default sample, or pre-fill from ?data=
+    const statsParams = new URLSearchParams(window.location.search);
+    const sharedData = statsParams.get('data');
+    if (typeof sharedData === 'string') {
+      if (sharedData.length > 0 && sharedData.length <= 200 && /^[a-zA-Z0-9+\-*/^().,; ]+$/.test(sharedData)) {
+        dataInput.value = sharedData;
+        calculateStats();
+      } else {
+        btnPresetSample.click();
+      }
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl || '/statistics/');
+    } else {
+      btnPresetSample.click();
+    }
   </script>
 </Layout>

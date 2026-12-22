@@ -1,7 +1,7 @@
 ---
-title: "La Complexité Temporelle Expliquée : La Notation Grand O pour Débutants"
+title: "Complexité Temporelle et Notation Grand O"
 seoTitle: "Complexité Temporelle : la Notation Grand O Expliquée"
-description: "Démystifiez l'efficacité algorithmique. Apprenez à calculer la complexité temporelle Grand O avec des exemples pratiques en C++."
+description: "Comprenez la notation Grand O (Big-O) et analysez la vitesse des algorithmes avec des exemples concrets et progressifs."
 pubDate: "2026-07-22"
 author: "SciCalcX"
 updatedDate: "2026-09-21"

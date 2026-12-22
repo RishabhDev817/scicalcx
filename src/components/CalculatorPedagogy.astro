@@ -244,7 +244,7 @@ const labels = {
   <!-- 1. What is Concept & Mathematical Foundation -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl backdrop-blur-sm">
     <div class="border-b border-brand-border/40 pb-3">
-      <span class="text-brand-blue-neon font-mono text-[10px] uppercase tracking-widest block">{conceptBadge}</span>
+      <span class="text-brand-blue-neon font-mono text-xs uppercase tracking-widest block">{conceptBadge}</span>
       <h2 class="text-lg sm:text-xl font-bold text-brand-text tracking-tight mt-1">{conceptTitle}</h2>
     </div>
     <div class="space-y-3 leading-relaxed">
@@ -257,7 +257,7 @@ const labels = {
   <!-- 2. Step-by-Step How-To Guide -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
     <div class="border-b border-brand-border/40 pb-3">
-      <span class="text-emerald-400 font-mono text-[10px] uppercase tracking-widest block">{labels.howToBadge}</span>
+      <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest block">{labels.howToBadge}</span>
       <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{labels.howToTitle}</h2>
     </div>
     <ol class="space-y-3 pl-2">
@@ -275,7 +275,7 @@ const labels = {
   <!-- 3. Mathematical Formulas & Notation -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-5 shadow-xl">
     <div class="border-b border-brand-border/40 pb-3">
-      <span class="text-brand-blue-neon font-mono text-[10px] uppercase tracking-widest block">{labels.formulaBadge}</span>
+      <span class="text-brand-blue-neon font-mono text-xs uppercase tracking-widest block">{labels.formulaBadge}</span>
       <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{labels.formulaTitle}</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -294,7 +294,7 @@ const labels = {
   <!-- 4. Worked Numerical Example -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
     <div class="border-b border-brand-border/40 pb-3">
-      <span class="text-amber-400 font-mono text-[10px] uppercase tracking-widest block">{labels.exampleBadge}</span>
+      <span class="text-amber-400 font-mono text-xs uppercase tracking-widest block">{labels.exampleBadge}</span>
       <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{workedExample.title}</h2>
     </div>
     <div class="space-y-4">
@@ -325,7 +325,7 @@ const labels = {
   <!-- 5. How the Calculation Works in SciCalcX -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
     <div class="border-b border-brand-border/40 pb-3">
-      <span class="text-brand-blue-neon font-mono text-[10px] uppercase tracking-widest block">{labels.mechanicsBadge}</span>
+      <span class="text-brand-blue-neon font-mono text-xs uppercase tracking-widest block">{labels.mechanicsBadge}</span>
       <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{howItWorks.title}</h2>
     </div>
     <div class="space-y-3 leading-relaxed">
@@ -372,7 +372,7 @@ const labels = {
   <!-- 7. Real-World Engineering & Academic Use Cases -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
     <div class="border-b border-brand-border/40 pb-3">
-      <span class="text-brand-blue-neon font-mono text-[10px] uppercase tracking-widest block">{labels.useCasesBadge}</span>
+      <span class="text-brand-blue-neon font-mono text-xs uppercase tracking-widest block">{labels.useCasesBadge}</span>
       <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{labels.useCasesTitle}</h2>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -388,7 +388,7 @@ const labels = {
   <!-- 8. Connected SciCalcX Ecosystem Tools -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
     <div class="border-b border-brand-border/40 pb-3">
-      <span class="text-brand-blue font-mono text-[10px] uppercase tracking-widest block">{labels.toolsBadge}</span>
+      <span class="text-brand-blue font-mono text-xs uppercase tracking-widest block">{labels.toolsBadge}</span>
       <h2 class="text-lg font-bold text-brand-text tracking-tight mt-1">{labels.toolsTitle}</h2>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -397,7 +397,7 @@ const labels = {
           href={translatePath(tool.href)} 
           class="border border-brand-border bg-brand-black/50 hover:bg-brand-gray-hover/60 hover:border-brand-border-hover rounded-xl p-4 space-y-2 transition-all block group"
         >
-          <span class="text-[10px] font-mono text-brand-blue-neon uppercase tracking-wider block">{tool.badge}</span>
+          <span class="text-xs font-mono text-brand-blue-neon uppercase tracking-wider block">{tool.badge}</span>
           <h3 class="text-sm font-semibold text-brand-text group-hover:text-brand-blue-neon transition-colors">{tool.title}</h3>
           <p class="text-xs text-brand-text-dim line-clamp-2 leading-relaxed">{tool.desc}</p>
           <span class="text-[11px] font-mono text-brand-blue-neon pt-1 block font-semibold">{tool.cta ?? labels.openTool} &rarr;</span>

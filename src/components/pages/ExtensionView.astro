@@ -1,0 +1,216 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations, useTranslatedPath } from '../../i18n/utils';
+import type { SupportedLanguage } from '../../i18n/ui';
+import { EXTENSION, isExtensionLive } from '../../data/extension';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const live = isExtensionLive();
+const liveBrowsers = [
+  EXTENSION.edgeUrl.startsWith('https://') ? 'Edge' : null,
+  EXTENSION.firefoxUrl.startsWith('https://') ? 'Firefox' : null,
+  EXTENSION.chromeUrl.startsWith('https://') ? 'Chrome' : null,
+].filter(Boolean);
+
+const faqs = [
+  { q: t('extension.faq1.q'), a: t('extension.faq1.a') },
+  { q: t('extension.faq2.q'), a: t('extension.faq2.a') },
+  { q: t('extension.faq3.q'), a: t('extension.faq3.a') },
+  { q: t('extension.faq4.q'), a: t('extension.faq4.a') },
+  { q: t('extension.faq5.q'), a: t('extension.faq5.a') },
+];
+---
+
+<Layout
+  title={t('meta.extension.title')}
+  description={t('meta.extension.desc')}
+  keywords={t('meta.extension.keywords')}
+  activeTab="extension"
+  lang={lang}
+  robots={live ? undefined : 'noindex, nofollow'}
+>
+  <div class="w-full max-w-4xl mx-auto space-y-8 animate-fade-in">
+    <!-- Hero -->
+    <section class="text-center md:text-left space-y-4">
+      {live && (
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 border border-brand-blue/25 text-xs font-mono text-brand-blue-neon">
+          v{EXTENSION.version} · {liveBrowsers.join(' · ')}
+        </div>
+      )}
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-text">
+        {t('extension.heading')}
+      </h1>
+      <p class="text-sm sm:text-base text-brand-text-muted max-w-prose mx-auto md:mx-0 leading-relaxed">
+        {t('extension.subtitle')}
+      </p>
+
+      {live ? (
+        <div
+          id="ext-install-controls"
+          data-edge-url={EXTENSION.edgeUrl}
+          data-firefox-url={EXTENSION.firefoxUrl}
+          data-chrome-url={EXTENSION.chromeUrl}
+          data-add-edge={t('extension.addEdge')}
+          data-add-firefox={t('extension.addFirefox')}
+          data-add-chrome={t('extension.addChrome')}
+          class="pt-2 space-y-3"
+        >
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <a
+              id="ext-primary-btn"
+              href={EXTENSION.edgeUrl || EXTENSION.firefoxUrl || EXTENSION.chromeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white font-semibold text-sm shadow-md transition-colors"
+            >
+              <span id="ext-primary-label">{t('extension.addChrome')}</span>
+            </a>
+          </div>
+          <div id="ext-secondary-row" class="hidden flex-wrap items-center justify-center md:justify-start gap-3 text-xs text-brand-text-muted">
+            <span>{t('extension.alsoAvailable')}</span>
+            <span id="ext-secondary-links" class="flex flex-wrap items-center gap-3 font-mono"></span>
+          </div>
+        </div>
+      ) : (
+        <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <p class="text-sm text-brand-text-muted">SciCalcX Quick Calc is almost ready.</p>
+          <a href={translatePath('/')} class="text-sm font-medium text-brand-blue-neon hover:underline">
+            &larr; {t('nav.scientific')}
+          </a>
+        </div>
+      )}
+    </section>
+
+    <!-- CSS-only Animated Demo -->
+    <section class="rounded-2xl border border-brand-border bg-brand-gray-dark p-5 sm:p-6 space-y-3">
+      <div class="text-xs font-mono text-brand-text-dim uppercase tracking-wider">Preview</div>
+      <div class="rounded-xl border border-brand-border bg-brand-black p-4 sm:p-6 relative overflow-hidden">
+        <p class="text-sm sm:text-base text-brand-text-muted leading-relaxed">
+          Total invoice: <mark class="ext-demo-sel px-1.5 py-0.5 rounded bg-brand-blue/25 text-brand-text font-mono">12*(3+4)</mark> before shipping.
+        </p>
+        <div class="ext-demo-bubble mt-3 sm:mt-0 sm:absolute sm:right-6 sm:top-4 max-w-[260px] rounded-xl border border-brand-border bg-brand-gray-dark p-3 shadow-xl">
+          <div class="text-xs font-mono text-brand-text-muted">12*(3+4)</div>
+          <div class="text-xl font-mono font-bold text-brand-blue-neon">84</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-brand-text">{t('extension.howTitle')}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-xl border border-brand-border bg-brand-gray-dark p-4 space-y-2">
+          <svg class="w-6 h-6 text-brand-blue-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h7" />
+          </svg>
+          <div class="text-sm font-semibold text-brand-text">1. {t('extension.step1')}</div>
+        </div>
+        <div class="rounded-xl border border-brand-border bg-brand-gray-dark p-4 space-y-2">
+          <svg class="w-6 h-6 text-brand-blue-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <div class="text-sm font-semibold text-brand-text">2. {t('extension.step2')}</div>
+        </div>
+        <div class="rounded-xl border border-brand-border bg-brand-gray-dark p-4 space-y-2">
+          <svg class="w-6 h-6 text-brand-blue-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="text-sm font-semibold text-brand-text">3. {t('extension.step3')}</div>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-brand-text-muted font-mono">{t('extension.shortcutNote')}</p>
+    </section>
+
+    <!-- Privacy Box -->
+    <section class="rounded-2xl border border-brand-border bg-brand-gray-dark p-5 sm:p-6 space-y-3">
+      <h2 class="text-lg font-bold text-brand-text">{t('extension.privacyTitle')}</h2>
+      <p class="text-sm text-brand-text-muted leading-relaxed">{t('extension.privacyBody')}</p>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-brand-text-muted">
+        <li>{t('extension.perm1')}</li>
+        <li>{t('extension.perm2')}</li>
+        <li>{t('extension.perm3')}</li>
+      </ul>
+      <p class="text-xs text-brand-text-dim">
+        <a href={translatePath('/privacy')} class="text-brand-blue-neon hover:underline">{t('footer.privacy')}</a>
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-brand-text">{t('extension.faqTitle')}</h2>
+      <div class="space-y-2.5">
+        {faqs.map((item) => (
+          <details class="rounded-xl border border-brand-border bg-brand-gray-dark p-4">
+            <summary class="font-semibold text-sm text-brand-text cursor-pointer">{item.q}</summary>
+            <p class="mt-2 text-sm text-brand-text-muted leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  @keyframes extBubbleFade {
+    0%, 20% { opacity: 0; transform: translateY(6px); }
+    40%, 85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(6px); }
+  }
+  .ext-demo-bubble {
+    animation: extBubbleFade 4s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ext-demo-bubble {
+      animation: none !important;
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const wrap = document.getElementById('ext-install-controls');
+    const primaryBtn = document.getElementById('ext-primary-btn') as HTMLAnchorElement | null;
+    const primaryLabel = document.getElementById('ext-primary-label');
+    const secondaryRow = document.getElementById('ext-secondary-row');
+    const secondaryWrap = document.getElementById('ext-secondary-links');
+    if (!wrap || !primaryBtn || !primaryLabel || !secondaryWrap) return;
+
+    const ua = navigator.userAgent;
+    const detected = ua.includes('Edg/') ? 'edge' : ua.includes('Firefox/') ? 'firefox' : 'chrome';
+
+    const browsers = [
+      { id: 'edge', label: wrap.getAttribute('data-add-edge') || 'Add to Edge', url: wrap.getAttribute('data-edge-url') || '' },
+      { id: 'firefox', label: wrap.getAttribute('data-add-firefox') || 'Add to Firefox', url: wrap.getAttribute('data-firefox-url') || '' },
+      { id: 'chrome', label: wrap.getAttribute('data-add-chrome') || 'Add to Chrome', url: wrap.getAttribute('data-chrome-url') || '' },
+    ].filter((b) => b.url.startsWith('https://'));
+
+    if (browsers.length === 0) return;
+
+    const main = browsers.find((b) => b.id === detected) || browsers[0];
+    primaryLabel.textContent = main.label;
+    primaryBtn.href = main.url;
+
+    secondaryWrap.textContent = '';
+    const others = browsers.filter((b) => b.id !== main.id);
+    if (others.length > 0 && secondaryRow) {
+      secondaryRow.classList.remove('hidden');
+      secondaryRow.classList.add('flex');
+      others.forEach((b) => {
+        const a = document.createElement('a');
+        a.href = b.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'text-brand-blue-neon hover:underline';
+        a.textContent = b.label;
+        secondaryWrap.appendChild(a);
+      });
+    }
+  })();
+</script>

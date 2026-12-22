@@ -28,7 +28,7 @@ const toolHrefs = [
   <section class="space-y-6">
     <div class="border-b border-brand-border/60 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
       <div>
-        <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">{t('nav.scientific')} · SciCalcX</div>
+        <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">{t('nav.scientific')} · SciCalcX</div>
         <h2 class="text-2xl font-bold tracking-tight text-brand-text">{content.toolsTitle}</h2>
       </div>
       <p class="text-xs text-brand-text-muted font-mono">{content.toolsSubtitle}</p>
@@ -50,7 +50,7 @@ const toolHrefs = [
                   {tool.title}
                 </h3>
               </div>
-              <span class={`text-[9px] font-mono px-2 py-0.5 rounded-full border ${tool.badgeColor}`}>
+              <span class={`text-xs font-mono px-2 py-0.5 rounded-full border ${tool.badgeColor}`}>
                 {tool.badge}
               </span>
             </div>
@@ -69,7 +69,7 @@ const toolHrefs = [
   <!-- What is SciCalcX? (Comprehensive Architectural Overview) -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-2xl p-6 sm:p-8 space-y-6">
     <div class="space-y-2">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">{content.aboutBadge}</div>
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">{content.aboutBadge}</div>
       <h2 class="text-2xl font-bold tracking-tight text-brand-text">{content.aboutTitle}</h2>
     </div>
     
@@ -89,7 +89,7 @@ const toolHrefs = [
   <!-- Who Can Use SciCalcX? -->
   <section class="space-y-6">
     <div class="space-y-1">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">{content.audiencesBadge}</div>
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">{content.audiencesBadge}</div>
       <h2 class="text-2xl font-bold tracking-tight text-brand-text">{content.audiencesTitle}</h2>
       <p class="text-xs text-brand-text-muted">{content.audiencesSubtitle}</p>
     </div>
@@ -108,7 +108,7 @@ const toolHrefs = [
   <!-- How SciCalcX Works (Execution Pipeline) -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-2xl p-6 sm:p-8 space-y-6">
     <div class="space-y-1">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">{content.pipelineBadge}</div>
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">{content.pipelineBadge}</div>
       <h2 class="text-2xl font-bold tracking-tight text-brand-text">{content.pipelineTitle}</h2>
       <p class="text-xs text-brand-text-muted">{content.pipelineSubtitle}</p>
     </div>
@@ -117,7 +117,7 @@ const toolHrefs = [
       {content.stages.map((st) => (
         <div class="border border-brand-border bg-brand-black/60 rounded-xl p-4 space-y-2">
           <div class="text-xs font-mono font-bold text-brand-blue-neon">{st.stage}</div>
-          <h4 class="text-sm font-semibold text-brand-text">{st.title}</h4>
+          <h3 class="text-sm font-semibold text-brand-text">{st.title}</h3>
           <p class="text-xs text-brand-text-muted leading-relaxed">
             {st.desc}
           </p>
@@ -129,7 +129,7 @@ const toolHrefs = [
   <!-- Recommended Practice & Typing Fluency -->
   <section class="border border-brand-border bg-brand-gray-dark/30 rounded-2xl p-6 sm:p-8 space-y-4">
     <div class="space-y-1">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">Learning Resources &amp; Typing Fluency</div>
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">Learning Resources &amp; Typing Fluency</div>
       <h2 class="text-xl font-bold tracking-tight text-brand-text">Sharpen Input Speed &amp; Code Syntax Muscle Memory</h2>
       <p class="text-xs text-brand-text-muted">Fast computational problem-solving and coding require rapid, accurate keyboard entry for mathematical operators, brackets, and language syntax.</p>
     </div>
@@ -137,7 +137,7 @@ const toolHrefs = [
       <div class="space-y-1 text-xs">
         <div class="flex items-center gap-2">
           <span class="font-semibold text-brand-text text-sm">TypingBull</span>
-          <span class="text-[9px] font-mono px-2 py-0.5 rounded-full border border-emerald-500/30 text-emerald-400 bg-emerald-500/10">Free Typing Tutor</span>
+          <span class="text-xs font-mono px-2 py-0.5 rounded-full border border-emerald-500/30 text-emerald-400 bg-emerald-500/10">Free Typing Tutor</span>
         </div>
         <p class="text-brand-text-muted leading-relaxed">
           Improve your keystroke accuracy, typing speed, and coding cadence. Practice gamified touch-typing speed drills, live multiplayer races, and syntax tests for programming languages on <a href="https://typingbull.com" class="text-brand-blue-neon hover:underline font-semibold">TypingBull</a>.

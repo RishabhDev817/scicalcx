@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { useTranslations } from '../../i18n/utils';
+import { useTranslations, useTranslatedPath } from '../../i18n/utils';
 import type { SupportedLanguage } from '../../i18n/ui';
 import { getInfoContent } from '../../i18n/content/infoPages';
 
@@ -10,7 +10,166 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 const content = getInfoContent('contact', lang);
+
+const contactExtras: Record<SupportedLanguage, {
+  feedbackBtn: string;
+  topicsTitle: string;
+  topics: { title: string; body: string }[];
+  checkFirstTitle: string;
+  checkFirstIntro: string;
+  faqLink: string;
+  correctionsLink: string;
+  privacyLink: string;
+}> = {
+  en: {
+    feedbackBtn: 'Open Feedback Form →',
+    topicsTitle: 'What to Include When You Write',
+    topics: [
+      { title: 'Report a calculation error', body: 'Tell us which tool you used, the exact input you entered, the result you got, the result you expected, and your browser name so we can reproduce it and publish a fix.' },
+      { title: 'Suggest a guide topic', body: 'Let us know which math, statistics, or programming concept would help your coursework next, and we will consider it for an upcoming step-by-step article.' },
+      { title: 'Privacy or data requests', body: 'Email scicalcx@gmail.com for questions about local storage, cookies, or any message you previously sent through the contact form or feedback widget.' },
+      { title: 'Report a broken page', body: 'Include the full page address, your screen size or device type, and what failed to load or respond on your device.' },
+      { title: 'Business or advertising questions', body: 'For partnership or sponsorship inquiries, write directly to scicalcx@gmail.com with clear details about your request.' },
+    ],
+    checkFirstTitle: 'Check These First',
+    checkFirstIntro: 'SciCalcX is maintained by Rishabh and Riya, and we read every message sent to scicalcx@gmail.com. Before sending a message, you may find an immediate answer on these pages:',
+    faqLink: 'Scientific Calculator & Tool FAQs',
+    correctionsLink: 'Corrections Policy (Editorial Integrity)',
+    privacyLink: 'Privacy & Cookie Policy',
+  },
+  es: {
+    feedbackBtn: 'Abrir formulario de comentarios →',
+    topicsTitle: 'Qué incluir al escribirnos',
+    topics: [
+      { title: 'Informar de un error de cálculo', body: 'Indícanos qué herramienta usaste, la entrada exacta, el resultado obtenido, el resultado esperado y tu navegador para poder reproducirlo y corregirlo.' },
+      { title: 'Sugerir un tema de guía', body: 'Cuéntanos qué tema de matemáticas, estadística o programación te gustaría ver explicado paso a paso en una próxima guía.' },
+      { title: 'Consultas de privacidad o datos', body: 'Escribe a scicalcx@gmail.com si tienes dudas sobre almacenamiento local, cookies o mensajes enviados anteriormente por el formulario.' },
+      { title: 'Informar de una página rota', body: 'Incluye la dirección web completa, tu dispositivo y qué elemento no cargó o dejó de responder.' },
+      { title: 'Consultas comerciales o de publicidad', body: 'Para colaboraciones o consultas sobre publicidad, escribe directamente a scicalcx@gmail.com con todos los detalles.' },
+    ],
+    checkFirstTitle: 'Consulta esto primero',
+    checkFirstIntro: 'SciCalcX está mantenido por Rishabh y Riya, y leemos cada mensaje enviado a scicalcx@gmail.com. Antes de escribirnos, consulta estas páginas:',
+    faqLink: 'Preguntas frecuentes de la calculadora',
+    correctionsLink: 'Política de correcciones (Integridad editorial)',
+    privacyLink: 'Política de privacidad y cookies',
+  },
+  fr: {
+    feedbackBtn: 'Ouvrir le formulaire d’avis →',
+    topicsTitle: 'Informations utiles à inclure',
+    topics: [
+      { title: 'Signaler une erreur de calcul', body: 'Précisez l’outil utilisé, la saisie exacte, le résultat affiché, le résultat attendu et votre navigateur afin que nous puissions reproduire et corriger le cas.' },
+      { title: 'Suggérer un sujet de guide', body: 'Dites-nous quel thème de mathématiques, statistiques ou programmation serait utile pour vos cours et prochains articles.' },
+      { title: 'Questions sur la confidentialité ou les données', body: 'Écrivez à scicalcx@gmail.com pour toute demande concernant le stockage local, les cookies ou un message envoyé précédemment.' },
+      { title: 'Signaler une page défectueuse', body: 'Indiquez l’URL complète, votre appareil et ce qui ne s’affiche pas ou ne répond pas.' },
+      { title: 'Questions commerciales ou publicitaires', body: 'Pour toute demande de partenariat ou de publicité, contactez directement scicalcx@gmail.com avec les détails.' },
+    ],
+    checkFirstTitle: 'À consulter en premier',
+    checkFirstIntro: 'SciCalcX est géré par Rishabh et Riya, et nous lisons chaque message envoyé à scicalcx@gmail.com. Avant d’écrire, vérifiez ces pages :',
+    faqLink: 'FAQ des calculatrices et outils',
+    correctionsLink: 'Politique de corrections (Intégrité éditoriale)',
+    privacyLink: 'Politique de confidentialité et cookies',
+  },
+  de: {
+    feedbackBtn: 'Feedback-Formular öffnen →',
+    topicsTitle: 'Was Ihre Nachricht enthalten sollte',
+    topics: [
+      { title: 'Rechenfehler melden', body: 'Nennen Sie das verwendete Werkzeug, die genaue Eingabe, das erhaltene Ergebnis, das erwartete Ergebnis und Ihren Browser zur schnellen Prüfung.' },
+      { title: 'Thema für einen Leitfaden vorschlagen', body: 'Schreiben Sie uns, welches Thema aus Mathematik, Statistik oder Programmierung Ihnen beim Lernen als Nächstes helfen würde.' },
+      { title: 'Datenschutz- oder Datenanfragen', body: 'Schreiben Sie an scicalcx@gmail.com bei Fragen zu lokalem Speicher, Cookies oder früheren Nachrichten über das Formular.' },
+      { title: 'Defekte Seite melden', body: 'Geben Sie die vollständige URL, Ihr Gerät und eine kurze Beschreibung an, was nicht geladen oder reagiert hat.' },
+      { title: 'Geschäftliche oder Werbeanfragen', body: 'Für geschäftliche Anfragen wenden Sie sich direkt per E-Mail mit allen Details an scicalcx@gmail.com.' },
+    ],
+    checkFirstTitle: 'Bitte zuerst prüfen',
+    checkFirstIntro: 'SciCalcX wird von Rishabh und Riya gepflegt, und wir lesen jede E-Mail an scicalcx@gmail.com. Oft finden Sie auf diesen Seiten direkt eine Antwort:',
+    faqLink: 'Häufige Fragen zum Rechner',
+    correctionsLink: 'Korrekturrichtlinie (Redaktionelle Integrität)',
+    privacyLink: 'Datenschutz- & Cookie-Richtlinie',
+  },
+  ja: {
+    feedbackBtn: 'フィードバックフォームを開く →',
+    topicsTitle: 'お問い合わせ時にご記載いただきたい内容',
+    topics: [
+      { title: '計算エラーの報告', body: '再現確認と修正のため、使用したツール名、入力した式、表示された結果、期待した正しい結果、ご使用のブラウザをお知らせください。' },
+      { title: '解説記事のテーマ提案', body: '数学・統計・プログラミングの学習に役立つ新しい解説テーマのご要望をお寄せください。' },
+      { title: 'プライバシー・データに関するお問い合わせ', body: 'ローカルストレージやCookie、過去に送信した内容については scicalcx@gmail.com までご連絡ください。' },
+      { title: 'ページの不具合報告', body: '問題のページのURLとご利用端末、表示や動作に支障が出た箇所をお知らせください。' },
+      { title: 'ビジネス・広告に関するお問い合わせ', body: '提携や広告掲載に関するご連絡は、詳細を添えて scicalcx@gmail.com までお送りください。' },
+    ],
+    checkFirstTitle: 'お問い合わせ前の確認事項',
+    checkFirstIntro: 'SciCalcXはRishabhとRiyaが運営しており、scicalcx@gmail.com 宛のメッセージはすべて確認しています。ご連絡前に以下のページもご確認ください：',
+    faqLink: '電卓・ツールのよくある質問',
+    correctionsLink: '訂正ポリシー（編集方針）',
+    privacyLink: 'プライバシーとCookieポリシー',
+  },
+  nl: {
+    feedbackBtn: 'Feedbackformulier openen →',
+    topicsTitle: 'Wat u kunt vermelden in uw bericht',
+    topics: [
+      { title: 'Een rekenfout melden', body: 'Vermeld welk hulpmiddel u gebruikte, de exacte invoer, het verkregen resultaat, het verwachte resultaat en uw browser zodat wij het kunnen oplossen.' },
+      { title: 'Een onderwerp voor een gids voorstellen', body: 'Laat ons weten welk onderwerp uit wiskunde, statistiek of programmeren u graag uitgelegd ziet in een volgende gids.' },
+      { title: 'Privacy- of gegevensverzoeken', body: 'Mail naar scicalcx@gmail.com voor vragen over lokale opslag, cookies of eerder verzonden berichten via het formulier.' },
+      { title: 'Een defecte pagina melden', body: 'Geef het volledige webadres en uw apparaat door en beschrijf wat er niet goed laadt.' },
+      { title: 'Zakelijke of advertentievragen', body: 'Voor zakelijke vragen of advertenties kunt u rechtstreeks met duidelijke details mailen naar scicalcx@gmail.com.' },
+    ],
+    checkFirstTitle: 'Bekijk dit eerst',
+    checkFirstIntro: 'SciCalcX wordt onderhouden door Rishabh en Riya en wij lezen elk bericht aan scicalcx@gmail.com. Bekijk eerst deze pagina’s:',
+    faqLink: 'Veelgestelde vragen over de rekenmachine',
+    correctionsLink: 'Correctiebeleid (Redactionele integriteit)',
+    privacyLink: 'Privacy- en cookiebeleid',
+  },
+  pt: {
+    feedbackBtn: 'Abrir formulário de feedback →',
+    topicsTitle: 'O que incluir ao entrar em contato',
+    topics: [
+      { title: 'Relatar um erro de cálculo', body: 'Informe qual ferramenta usou, a entrada exata, o resultado obtido, o resultado esperado e o navegador utilizado para podermos corrigir.' },
+      { title: 'Sugerir um tema de guia', body: 'Diga-nos qual tópico de matemática, estatística ou programação ajudaria nos seus estudos em um próximo artigo.' },
+      { title: 'Privacidade ou solicitações de dados', body: 'Envie um e-mail para scicalcx@gmail.com para dúvidas sobre armazenamento local, cookies ou mensagens anteriores.' },
+      { title: 'Relatar uma página com defeito', body: 'Inclua o endereço completo da página, seu dispositivo e o que falhou ao carregar.' },
+      { title: 'Assuntos comerciais ou publicidade', body: 'Para parcerias ou anúncios, escreva diretamente para scicalcx@gmail.com com os detalhes.' },
+    ],
+    checkFirstTitle: 'Confira isto primeiro',
+    checkFirstIntro: 'O SciCalcX é mantido por Rishabh e Riya, e lemos todas as mensagens enviadas para scicalcx@gmail.com. Antes de escrever, confira estas páginas:',
+    faqLink: 'Perguntas frequentes da calculadora',
+    correctionsLink: 'Política de correções (Integridade editorial)',
+    privacyLink: 'Política de privacidade e cookies',
+  },
+  ko: {
+    feedbackBtn: '피드백 양식 열기 →',
+    topicsTitle: '문의 시 함께 적어 주실 내용',
+    topics: [
+      { title: '계산 오류 제보', body: '문제를 재현하고 수정할 수 있도록 사용한 도구, 정확한 입력값, 출력된 결과, 예상한 결과, 브라우저 이름을 함께 보내 주세요.' },
+      { title: '가이드 주제 제안', body: '수학, 통계, 프로그래밍 학습에 도움이 될 새로운 설명 주제를 제안해 주세요.' },
+      { title: '개인정보 및 데이터 문의', body: '로컬 저장소, 쿠키 또는 이전에 보낸 메시지에 대한 문의는 scicalcx@gmail.com 으로 연락해 주세요.' },
+      { title: '오작동 페이지 신고', body: '문제가 발생한 페이지 주소와 사용 기기, 작동하지 않은 부분을 알려 주세요.' },
+      { title: '비즈니스 및 광고 문의', body: '제휴 또는 광고 관련 문의는 자세한 내용과 함께 scicalcx@gmail.com 으로 직접 연락해 주세요.' },
+    ],
+    checkFirstTitle: '문의 전 먼저 확인하세요',
+    checkFirstIntro: 'SciCalcX는 Rishabh과 Riya가 운영하며 scicalcx@gmail.com 으로 오는 모든 메일을 확인합니다. 아래 페이지에서 먼저 답을 확인해 보세요:',
+    faqLink: '계산기 및 도구 자주 묻는 질문',
+    correctionsLink: '정정 정책 (편집 원칙)',
+    privacyLink: '개인정보 및 쿠키 정책',
+  },
+  it: {
+    feedbackBtn: 'Apri modulo di feedback →',
+    topicsTitle: 'Cosa includere nel messaggio',
+    topics: [
+      { title: 'Segnalare un errore di calcolo', body: 'Indica quale strumento hai usato, i dati inseriti esattamente, il risultato ottenuto, quello atteso e il browser utilizzato per consentire la correzione.' },
+      { title: 'Suggerire un argomento per una guida', body: 'Facci sapere quale tema di matematica, statistica o programmazione ti sarebbe utile in un prossimo articolo.' },
+      { title: 'Richieste su privacy o dati', body: 'Scrivi a scicalcx@gmail.com per domande su archiviazione locale, cookie o messaggi inviati in precedenza.' },
+      { title: 'Segnalare una pagina non funzionante', body: 'Includi l’indirizzo completo della pagina, il tuo dispositivo e cosa non si carica.' },
+      { title: 'Richieste commerciali o pubblicitarie', body: 'Per collaborazioni o informazioni pubblicitarie, scrivi direttamente a scicalcx@gmail.com con tutti i dettagli.' },
+    ],
+    checkFirstTitle: 'Controlla prima qui',
+    checkFirstIntro: 'SciCalcX è gestito da Rishabh e Riya e leggiamo ogni messaggio inviato a scicalcx@gmail.com. Prima di scrivere, consulta queste pagine:',
+    faqLink: 'Domande frequenti sulla calcolatrice',
+    correctionsLink: 'Politica di correzione (Integrità editoriale)',
+    privacyLink: 'Informativa su privacy e cookie',
+  },
+};
+
+const ex = contactExtras[lang] || contactExtras.en;
 ---
 
 <Layout 
@@ -21,7 +180,7 @@ const content = getInfoContent('contact', lang);
   <div class="w-full max-w-3xl mx-auto space-y-6 sm:space-y-8 font-sans">
     <!-- Page Header -->
     <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {content.badge}
       </div>
       <h1 class="text-3xl font-bold tracking-tight text-brand-text">
@@ -40,20 +199,23 @@ const content = getInfoContent('contact', lang);
         <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text">{content.directTitle}</h2>
         <div class="space-y-4">
           <div>
-            <span class="text-brand-text-dim block uppercase text-[9px] tracking-wider mb-1">{content.emailLabel}</span>
-            <a href="mailto:support@scicalcx.com" class="text-brand-blue-neon hover:underline font-semibold break-all">
-              support@scicalcx.com
+            <span class="text-brand-text-dim block uppercase text-xs tracking-wider mb-1">{content.emailLabel}</span>
+            <a href="mailto:scicalcx@gmail.com" class="text-brand-blue-neon hover:underline font-semibold break-all">
+              scicalcx@gmail.com
             </a>
           </div>
           <div>
-            <span class="text-brand-text-dim block uppercase text-[9px] tracking-wider mb-1">{content.repoLabel}</span>
-            <a href="https://github.com/RishabhDev817/scicalcx" target="_blank" rel="noopener noreferrer" class="text-brand-blue-neon hover:underline font-semibold block">
-              GitHub Repository
-            </a>
-          </div>
-          <div>
-            <span class="text-brand-text-dim block uppercase text-[9px] tracking-wider mb-1">{content.responseLabel}</span>
+            <span class="text-brand-text-dim block uppercase text-xs tracking-wider mb-1">{content.responseLabel}</span>
             <span class="text-brand-text block font-sans text-xs">{content.responseTime}</span>
+          </div>
+          <div>
+            <button
+              type="button"
+              onclick="document.getElementById('fb-open-btn')?.click()"
+              class="text-brand-blue-neon hover:underline font-semibold text-left cursor-pointer"
+            >
+              {ex.feedbackBtn}
+            </button>
           </div>
         </div>
       </div>
@@ -66,7 +228,7 @@ const content = getInfoContent('contact', lang);
 
         <form id="contact-form" class="space-y-5 font-mono text-xs">
           <div class="flex flex-col gap-1.5">
-            <label for="sender-name" class="text-brand-text-muted uppercase text-[10px] tracking-wider font-semibold">{content.nameLabel}</label>
+            <label for="sender-name" class="text-brand-text-muted uppercase text-xs tracking-wider font-semibold">{content.nameLabel}</label>
             <input 
               type="text" 
               id="sender-name"
@@ -78,7 +240,7 @@ const content = getInfoContent('contact', lang);
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="sender-email" class="text-brand-text-muted uppercase text-[10px] tracking-wider font-semibold">{content.emailInputLabel}</label>
+            <label for="sender-email" class="text-brand-text-muted uppercase text-xs tracking-wider font-semibold">{content.emailInputLabel}</label>
             <input 
               type="email" 
               id="sender-email"
@@ -90,7 +252,7 @@ const content = getInfoContent('contact', lang);
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="sender-subject" class="text-brand-text-muted uppercase text-[10px] tracking-wider font-semibold">{content.subjectLabel}</label>
+            <label for="sender-subject" class="text-brand-text-muted uppercase text-xs tracking-wider font-semibold">{content.subjectLabel}</label>
             <input 
               type="text" 
               id="sender-subject"
@@ -102,7 +264,7 @@ const content = getInfoContent('contact', lang);
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="sender-message" class="text-brand-text-muted uppercase text-[10px] tracking-wider font-semibold">{content.messageLabel}</label>
+            <label for="sender-message" class="text-brand-text-muted uppercase text-xs tracking-wider font-semibold">{content.messageLabel}</label>
             <textarea 
               id="sender-message"
               name="message"
@@ -115,7 +277,7 @@ const content = getInfoContent('contact', lang);
 
           <button 
             type="submit"
-            class="w-full h-11 rounded-md bg-brand-blue border border-brand-blue-hover text-white font-medium hover:bg-brand-blue-hover hover:shadow-[0_0_12px_rgba(0,112,243,0.3)] active:bg-brand-blue/80 transition-all cursor-pointer flex items-center justify-center text-sm font-sans"
+            class="w-full h-11 rounded-md bg-brand-blue border border-brand-blue-hover text-brand-black font-semibold hover:bg-brand-blue-hover transition-colors cursor-pointer flex items-center justify-center text-sm font-sans"
           >
             {content.submitBtn}
           </button>
@@ -126,6 +288,37 @@ const content = getInfoContent('contact', lang);
         </div>
       </div>
       
+    </div>
+
+    <!-- Guidance & Check-First Links -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+      <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 sm:p-6 space-y-3">
+        <h2 class="text-base font-semibold text-brand-text">{ex.topicsTitle}</h2>
+        <div class="space-y-3 text-sm text-brand-text-muted leading-relaxed">
+          {ex.topics.map((item) => (
+            <div>
+              <h3 class="text-sm font-medium text-brand-text">{item.title}</h3>
+              <p class="text-xs sm:text-sm leading-relaxed">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 sm:p-6 space-y-3 h-fit">
+        <h2 class="text-base font-semibold text-brand-text">{ex.checkFirstTitle}</h2>
+        <p class="text-sm text-brand-text-muted leading-relaxed">{ex.checkFirstIntro}</p>
+        <ul class="list-disc pl-5 space-y-2 text-sm">
+          <li>
+            <a href={translatePath('/')} class="text-brand-blue-neon hover:underline">{ex.faqLink}</a>
+          </li>
+          <li>
+            <a href={translatePath('/editorial-integrity')} class="text-brand-blue-neon hover:underline">{ex.correctionsLink}</a>
+          </li>
+          <li>
+            <a href={translatePath('/privacy')} class="text-brand-blue-neon hover:underline">{ex.privacyLink}</a>
+          </li>
+        </ul>
+      </section>
     </div>
   </div>
 
@@ -140,7 +333,7 @@ const content = getInfoContent('contact', lang);
       const subject = (document.getElementById('sender-subject') as HTMLInputElement).value;
       const message = (document.getElementById('sender-message') as HTMLTextAreaElement).value;
 
-      const mailtoUrl = `mailto:support@scicalcx.com?subject=${encodeURIComponent(`[SciCalcX] ${subject}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+      const mailtoUrl = `mailto:scicalcx@gmail.com?subject=${encodeURIComponent(`[SciCalcX] ${subject}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
       
       window.location.href = mailtoUrl;
       successMsg.classList.remove('hidden');

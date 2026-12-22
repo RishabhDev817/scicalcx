@@ -1,0 +1,11 @@
+[
+  { "expression": "60*pi/180", "expected": 1.0471975511965976 },
+  { "expression": "(5*pi/4)*180/pi", "expected": 225 },
+  { "expression": "2*180/pi", "expected": 114.59155902616465 },
+  { "expression": "sin(30)", "expected": 0.5, "angleMode": "DEG" },
+  { "expression": "sin(30)", "expected": -0.9880316240928618, "angleMode": "RAD" },
+  { "expression": "(7*pi/6)*180/pi", "expected": 210 },
+  { "expression": "3*180/pi", "expected": 171.88733853924697 },
+  { "expression": "cos(60)", "expected": 0.5, "angleMode": "DEG" },
+  { "expression": "cos(pi/3)", "expected": 0.5, "angleMode": "RAD" }
+]

@@ -2,9 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import { useTranslations, useTranslatedPath } from '../../i18n/utils';
 import type { SupportedLanguage } from '../../i18n/ui';
+import { isExtensionLive } from '../../data/extension';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import HomepageDirectory from '../HomepageDirectory.astro';
 import HandbookSection from '../HandbookSection.astro';
@@ -42,44 +44,36 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
   keywords={t('meta.scientific.keywords')}
 >
   <div class="w-full max-w-2xl mx-auto space-y-4 sm:space-y-6">
-    <!-- Page Header and Eyebrow -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-3 sm:pb-4">
-      <div class="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">
+    <!-- Page Header -->
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('scientific.eyebrow')}
       </div>
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
-          {t('scientific.heading')}<span class="text-brand-blue">.</span>
-        </h1>
-        <div class="hidden sm:flex items-center gap-2.5 text-[10px] font-mono text-brand-text-dim">
-          <a href={translatePath('/about')} class="hover:text-brand-text transition-colors">{t('footer.aboutUs')}</a>
-          <span>·</span>
-          <a href={translatePath('/contact')} class="hover:text-brand-text transition-colors">{t('footer.contactSupport')}</a>
-          <span>·</span>
-          <a href={translatePath('/privacy')} class="hover:text-brand-text transition-colors">{t('footer.privacy')}</a>
-        </div>
-      </div>
-      <div class="text-xs sm:text-sm text-brand-text-muted leading-relaxed space-y-2 pt-2 border-t border-brand-border/30">
-        <p>
-          {t('scientific.intro.p1')}
-        </p>
-        <p>
-          {t('scientific.intro.p2')}
-        </p>
-      </div>
+      <h1 class="text-3xl font-bold tracking-tight text-brand-text">
+        {t('scientific.heading')}<span class="text-brand-blue">.</span>
+      </h1>
+      <p class="text-sm sm:text-base text-brand-text-muted max-w-prose">
+        {t('scientific.subtitle')}
+      </p>
     </div>
 
-    <!-- Live Engine Status Bar -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 px-3 py-1.5 bg-brand-gray-dark/80 border border-brand-border rounded-lg text-[9px] sm:text-[10px] font-mono text-brand-text-muted">
-      <div class="flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span>
-        <span class="tracking-wide">{t('engine.status')}</span>
-        <span id="memory-indicator" class="hidden ml-2 px-1.5 py-0.5 bg-brand-blue/10 border border-brand-blue/30 text-brand-blue-neon rounded text-[8px] font-bold tracking-wider animate-pulse">
+    <!-- Calculator Controls & Precision Note -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-brand-gray-dark/80 border border-brand-border rounded-lg text-xs font-mono text-brand-text-muted">
+      <div class="flex items-center gap-2">
+        <span>{t('scientific.precision')}</span>
+        <span id="memory-indicator" class="hidden px-1.5 py-0.5 bg-brand-blue/10 border border-brand-blue/30 text-brand-blue-neon rounded text-xs font-bold tracking-wider">
           M
         </span>
       </div>
-      <div class="flex items-center gap-2 sm:gap-4">
-        <span class="hidden sm:inline opacity-80">PRECISION: FLOAT64 (12-DEC)</span>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="btn-share-calc"
+          type="button"
+          data-copied-label={t('scientific.copied')}
+          class="px-2 py-0.5 rounded border border-brand-border bg-brand-gray-light/60 text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors cursor-pointer"
+        >
+          {t('scientific.share')}
+        </button>
         <!-- Sleek DEG/RAD slider toggle capsule -->
         <div class="relative flex items-center bg-brand-gray-light dark:bg-brand-black border border-brand-border rounded-full p-0.5 select-none w-24 h-6">
           <div 
@@ -90,14 +84,14 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           <button 
             id="toggle-deg" 
             type="button"
-            class="relative z-10 flex-1 text-center text-[9px] font-bold font-mono tracking-wider transition-colors duration-200 focus:outline-none cursor-pointer text-brand-text-muted"
+            class="relative z-10 flex-1 text-center text-xs font-bold font-mono tracking-wider transition-colors duration-200 focus:outline-none cursor-pointer text-brand-text-muted"
           >
             DEG
           </button>
           <button 
             id="toggle-rad" 
             type="button"
-            class="relative z-10 flex-1 text-center text-[9px] font-bold font-mono tracking-wider transition-colors duration-200 focus:outline-none cursor-pointer text-white font-bold"
+            class="relative z-10 flex-1 text-center text-xs font-bold font-mono tracking-wider transition-colors duration-200 focus:outline-none cursor-pointer text-white font-bold"
           >
             RAD
           </button>
@@ -146,14 +140,20 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             0
           </div>
         </div>
+        <div
+          id="calc-error-hint"
+          data-math-hint={t('calc.hintMath')}
+          data-syntax-hint={t('calc.hintSyntax')}
+          class="hidden text-[11px] font-mono text-slate-600 dark:text-brand-text-muted text-right mt-1 leading-snug"
+        ></div>
       </div>
 
       <!-- Middle Scientific Functions Block (6-Col Precision Grid) -->
       <div class="grid grid-cols-6 gap-1 sm:gap-1.5 md:gap-2">
         <!-- Row 1 -->
-        <button class="key-sci font-bold text-[10px] min-[380px]:text-xs sm:text-sm" data-key="shift" id="btn-shift">SHIFT</button>
+        <button class="key-sci font-bold text-xs min-[380px]:text-xs sm:text-sm" data-key="shift" id="btn-shift">SHIFT</button>
         <button class="key-sci font-semibold text-[11px] min-[380px]:text-xs sm:text-sm" data-key="/">a/b</button>
-        <button class="key-sci font-semibold text-[10px] min-[380px]:text-xs sm:text-xs" data-key="logBase">log_b</button>
+        <button class="key-sci font-semibold text-xs min-[380px]:text-xs sm:text-xs" data-key="logBase">log_b</button>
         <button class="key-sci font-semibold text-[11px] min-[380px]:text-xs sm:text-sm" data-key="sqrt">√x</button>
         <button class="key-sci font-semibold text-[11px] min-[380px]:text-xs sm:text-sm" data-key="sqr">x²</button>
         <button class="key-sci font-semibold text-[11px] min-[380px]:text-xs sm:text-sm" data-key="^">xʸ</button>
@@ -169,8 +169,8 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         <!-- Row 3 -->
         <button class="key-sci text-[11px] min-[380px]:text-xs sm:text-sm" data-key="(">(</button>
         <button class="key-sci text-[11px] min-[380px]:text-xs sm:text-sm" data-key=")" id="btn-paren-close">)</button>
-        <button class="key-sci font-semibold text-[10px] min-[380px]:text-xs sm:text-xs" data-key="DMS">DMS</button>
-        <button class="key-sci font-semibold text-[10px] min-[380px]:text-xs sm:text-xs" data-key="SD">S⇔D</button>
+        <button class="key-sci font-semibold text-xs min-[380px]:text-xs sm:text-xs" data-key="DMS">DMS</button>
+        <button class="key-sci font-semibold text-xs min-[380px]:text-xs sm:text-xs" data-key="SD">S⇔D</button>
         <button class="key-sci text-[11px] min-[380px]:text-xs sm:text-sm" data-key="pi">π</button>
         <button class="key-sci text-[11px] min-[380px]:text-xs sm:text-sm" data-key="e">e</button>
       </div>
@@ -209,11 +209,98 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         <!-- Row 4: 0, Dot, Exp, Ans, Equals -->
         <button class="key-num" data-key="0">0</button>
         <button class="key-num" data-key=".">.</button>
-        <button class="key-sci font-sans text-[10px] min-[380px]:text-xs sm:text-xs" data-key="×10ˣ">×10ˣ</button>
+        <button class="key-sci font-sans text-xs min-[380px]:text-xs sm:text-xs" data-key="×10ˣ">×10ˣ</button>
         <button class="key-sci text-xs sm:text-sm" data-key="ans" id="btn-ans">Ans</button>
         <button class="key-action" data-key="equals">=</button>
       </div>
     </div>
+
+    <!-- Trust Strip -->
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-1 text-[11px] font-mono text-brand-text-muted">
+      <span class="inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-brand-blue-neon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        <span>{t('home.trust1')}</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-brand-blue-neon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+        <span>{t('home.trust2')}</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-brand-blue-neon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+        <span>{t('home.trust3')}</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-brand-blue-neon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <span>{t('home.trust4')}</span>
+      </span>
+    </div>
+
+    <!-- What Can I Do Here Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href={translatePath('/calculus')} class="group min-w-0 rounded-xl border border-brand-border bg-brand-gray-dark/60 p-4 hover:border-brand-blue transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-brand-blue-neon shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15c2-6 4-9 6-9s3 5 4 9" /></svg>
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-brand-text group-hover:text-brand-blue-neon transition-colors break-words">{t('home.card1.title')}</h2>
+            <p class="text-xs text-brand-text-muted mt-1 leading-relaxed break-words">{t('home.card1.text')}</p>
+          </div>
+        </div>
+      </a>
+      <a href={translatePath('/graphing')} class="group min-w-0 rounded-xl border border-brand-border bg-brand-gray-dark/60 p-4 hover:border-brand-blue transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-brand-blue-neon shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 15l4-4 3 3 5-7" /></svg>
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-brand-text group-hover:text-brand-blue-neon transition-colors break-words">{t('home.card2.title')}</h2>
+            <p class="text-xs text-brand-text-muted mt-1 leading-relaxed break-words">{t('home.card2.text')}</p>
+          </div>
+        </div>
+      </a>
+      <a href={translatePath('/matrix')} class="group min-w-0 rounded-xl border border-brand-border bg-brand-gray-dark/60 p-4 hover:border-brand-blue transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-brand-blue-neon shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4H5v16h2M17 4h2v16h-2M9 9h2v2H9V9zm4 0h2v2h-2V9zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z" /></svg>
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-brand-text group-hover:text-brand-blue-neon transition-colors break-words">{t('home.card3.title')}</h2>
+            <p class="text-xs text-brand-text-muted mt-1 leading-relaxed break-words">{t('home.card3.text')}</p>
+          </div>
+        </div>
+      </a>
+      <a href={translatePath('/compiler')} class="group min-w-0 rounded-xl border border-brand-border bg-brand-gray-dark/60 p-4 hover:border-brand-blue transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-brand-blue-neon shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-brand-text group-hover:text-brand-blue-neon transition-colors break-words">{t('home.card4.title')}</h2>
+            <p class="text-xs text-brand-text-muted mt-1 leading-relaxed break-words">{t('home.card4.text')}</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <section class="text-sm sm:text-base text-brand-text-muted leading-relaxed space-y-2 max-w-prose border-t border-brand-border/30 pt-4">
+      <p>
+        {t('scientific.intro.p1')}
+      </p>
+      <p>
+        {t('scientific.intro.p2')}
+      </p>
+    </section>
+
+    <!-- Slim Desktop-Only Extension Promo Banner -->
+    {isExtensionLive() && (
+      <aside id="ext-promo-banner" class="hidden md:items-center md:justify-between gap-4 rounded-xl border border-brand-border bg-brand-gray-dark/70 px-4 py-2.5 text-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-blue/15 text-brand-blue-neon border border-brand-blue/30 font-mono text-xs font-bold" aria-hidden="true">=</span>
+          <p class="text-brand-text-muted truncate">{t('extension.bannerText')}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href={translatePath('/extension')} class="px-3 py-1 rounded-lg bg-brand-blue hover:bg-brand-blue-hover text-brand-black font-medium text-xs transition-colors">
+            {t('extension.bannerInstall')}
+          </a>
+          <button id="ext-promo-dismiss" type="button" aria-label="Dismiss" class="p-1 rounded-md text-brand-text-dim hover:text-brand-text hover:bg-brand-gray-hover/60 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </aside>
+    )}
 
     <!-- Localized Technical Handbook -->
     <HandbookSection handbook={handbook} lang={lang} />
@@ -226,6 +313,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="scientific" lang={lang} />
   </div>
 
   <style>
@@ -235,6 +323,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       min-height: 0 !important;
       border-radius: 9999px;
     }
+    #btn-share-calc {
+      height: auto !important;
+      min-height: 24px !important;
+    }
     #toggle-deg.text-white, #toggle-rad.text-white {
       color: #ffffff !important;
       font-weight: 700;
@@ -242,10 +334,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     button {
       font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 500;
-      height: 40px;
-      min-height: 40px;
+      height: 44px;
+      min-height: 44px;
       border-radius: 6px;
       transition: all 0.1s ease-out;
       cursor: pointer;
@@ -285,8 +377,8 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       color: #f4f5f8;
       font-size: 1.15rem;
       font-weight: 600;
-      height: 42px;
-      min-height: 42px;
+      height: 44px;
+      min-height: 44px;
     }
     @media (min-width: 640px) {
       .key-num {
@@ -862,6 +954,38 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     const displayContainer = document.getElementById('display-container')!;
     const displayTokens = document.getElementById('display-tokens')!;
     const displayResult = document.getElementById('display-result')!;
+    const calcErrorHint = document.getElementById('calc-error-hint') as HTMLElement | null;
+
+    function errorText(err: unknown): 'Math Error' | 'Syntax Error' {
+      const msg = err instanceof Error ? err.message : String(err ?? '');
+      if (
+        msg.includes('Divide by zero') ||
+        msg.includes('Math error') ||
+        msg.includes('Factorial') ||
+        msg.includes('non-integer') ||
+        msg.includes('Invalid output')
+      ) {
+        return 'Math Error';
+      }
+      return 'Syntax Error';
+    }
+
+    function showErrorHint(kind: 'Math Error' | 'Syntax Error') {
+      if (!calcErrorHint) return;
+      const hint = kind === 'Math Error' ? calcErrorHint.dataset.mathHint : calcErrorHint.dataset.syntaxHint;
+      calcErrorHint.textContent = hint || '';
+      if (hint) {
+        calcErrorHint.classList.remove('hidden');
+      } else {
+        calcErrorHint.classList.add('hidden');
+      }
+    }
+
+    function hideErrorHint() {
+      if (!calcErrorHint) return;
+      calcErrorHint.textContent = '';
+      calcErrorHint.classList.add('hidden');
+    }
     const bracketValidation = document.getElementById('bracket-validation')!;
     const btnAns = document.getElementById('btn-ans')!;
     const memoryIndicator = document.getElementById('memory-indicator')!;
@@ -995,11 +1119,20 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         const rpn = parse(tokens);
         const rawRes = evaluateRPN(rpn);
         const clean = cleanResult(rawRes);
-        displayResult.textContent = isNaN(clean) ? 'Error' : String(clean);
-        displayResult.classList.remove('text-red-600', 'dark:text-red-500');
+        if (isNaN(clean)) {
+          displayResult.textContent = 'Math Error';
+          displayResult.classList.add('text-red-600', 'dark:text-red-500');
+          showErrorHint('Math Error');
+        } else {
+          displayResult.textContent = String(clean);
+          displayResult.classList.remove('text-red-600', 'dark:text-red-500');
+          hideErrorHint();
+        }
       } catch (err: any) {
+        const kind = errorText(err);
         displayResult.textContent = '...';
         displayResult.classList.remove('text-red-600', 'dark:text-red-500');
+        showErrorHint(kind);
       }
     }
 
@@ -1162,8 +1295,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           localStorage.setItem('scicalcx_memory', String(memoryValue));
           updateMemoryIndicator();
         } catch (err) {
-          displayResult.textContent = 'Syntax Error';
+          const kind = errorText(err);
+          displayResult.textContent = kind;
           displayResult.classList.add('text-red-600', 'dark:text-red-500');
+          showErrorHint(kind);
         }
         return;
       } else if (key === 'M-') {
@@ -1177,8 +1312,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           localStorage.setItem('scicalcx_memory', String(memoryValue));
           updateMemoryIndicator();
         } catch (err) {
-          displayResult.textContent = 'Syntax Error';
+          const kind = errorText(err);
+          displayResult.textContent = kind;
           displayResult.classList.add('text-red-600', 'dark:text-red-500');
+          showErrorHint(kind);
         }
         return;
       } else if (key === 'SD') {
@@ -1217,10 +1354,17 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           expression = finalResult;
           displayResult.textContent = finalResult;
           displayResult.classList.remove('text-red-600', 'dark:text-red-500');
+          if (finalResult === 'Error') {
+            showErrorHint('Math Error');
+          } else {
+            hideErrorHint();
+          }
         } catch (err: any) {
           numericResult = null;
-          displayResult.textContent = 'Syntax Error';
+          const kind = errorText(err);
+          displayResult.textContent = kind;
           displayResult.classList.add('text-red-600', 'dark:text-red-500');
+          showErrorHint(kind);
         }
         return;
       } else if (key === 'ans') {
@@ -1345,7 +1489,69 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       }
     });
 
+    const shareBtn = document.getElementById('btn-share-calc') as HTMLButtonElement | null;
+    if (shareBtn) {
+      const shareDefaultLabel = shareBtn.textContent?.trim() || 'Share';
+      const shareCopiedLabel = shareBtn.dataset.copiedLabel || 'Link copied';
+      shareBtn.addEventListener('click', async () => {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const shareUrl = expression ? `${baseUrl}?e=${encodeURIComponent(expression)}` : baseUrl;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          shareBtn.textContent = shareCopiedLabel;
+          setTimeout(() => {
+            shareBtn.textContent = shareDefaultLabel;
+          }, 1500);
+        } catch {
+          // Clipboard unavailable
+        }
+      });
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedExpr = urlParams.get('d') || urlParams.get('e');
+    if (typeof sharedExpr === 'string') {
+      if (sharedExpr.length > 0 && sharedExpr.length <= 200 && /^[0-9a-zA-Z+\-*/^%()!,.°'π ]+$/.test(sharedExpr)) {
+        try {
+          const val = evaluateRPN(parse(tokenize(sharedExpr)));
+          if (Number.isFinite(val)) {
+            expression = sharedExpr;
+          }
+        } catch {
+          // Ignore unparseable expression
+        }
+      }
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl || '/');
+    }
+
     updateMemoryIndicator();
     updateDisplay();
+
+    // Slim desktop-only extension banner
+    const extBanner = document.getElementById('ext-promo-banner');
+    const extDismiss = document.getElementById('ext-promo-dismiss');
+    if (extBanner) {
+      try {
+        const consent = localStorage.getItem('scicalcx_cookie_consent');
+        const dismissed = Number(localStorage.getItem('scicalcx_ext_dismissed') || '0');
+        const expired = !dismissed || Date.now() - dismissed > 30 * 86400000;
+        if (consent && expired) {
+          extBanner.classList.remove('hidden');
+          extBanner.classList.add('md:flex');
+        }
+      } catch {
+        // Storage unavailable
+      }
+      extDismiss?.addEventListener('click', () => {
+        extBanner.classList.add('hidden');
+        extBanner.classList.remove('md:flex');
+        try {
+          localStorage.setItem('scicalcx_ext_dismissed', String(Date.now()));
+        } catch {
+          // Storage unavailable
+        }
+      });
+    }
   </script>
 </Layout>

@@ -1,0 +1,11 @@
+[
+  { "expression": "4*6-7*2", "expected": 10 },
+  { "expression": "4*0.6+7*(-0.2)", "expected": 1 },
+  { "expression": "3*2-(-5)*(-1)", "expected": 1 },
+  { "expression": "(-1)*2+2*1", "expected": 0 },
+  { "expression": "1*2.5+2*(-1.5)+1*0.5", "expected": 0 },
+  { "expression": "6*2-3*4", "expected": 0 },
+  { "expression": "5*3-2*7", "expected": 1 },
+  { "expression": "2*2-4*1", "expected": 0 },
+  { "expression": "2*(-0.25)+1*0.5", "expected": 0 }
+]

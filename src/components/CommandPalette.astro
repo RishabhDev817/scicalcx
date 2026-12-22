@@ -2,6 +2,7 @@
 // CommandPalette.astro - Universal Raycast-style ⌘K Command Palette & Constants Library
 import { useTranslatedPath, getLangFromUrl } from '../i18n/utils';
 import type { SupportedLanguage } from '../i18n/ui';
+import { isExtensionLive } from '../data/extension';
 
 interface Props {
   lang?: SupportedLanguage;
@@ -39,7 +40,7 @@ const translatePath = useTranslatedPath(currentLang);
         autocomplete="off" 
         spellcheck="false"
       />
-      <kbd class="kbd-shortcut hidden sm:inline-flex text-[9px] px-1.5 py-0.5">ESC</kbd>
+      <kbd class="kbd-shortcut hidden sm:inline-flex text-xs px-1.5 py-0.5">ESC</kbd>
       <button 
         id="cmd-palette-close-btn"
         type="button" 
@@ -56,7 +57,7 @@ const translatePath = useTranslatedPath(currentLang);
     </div>
 
     <!-- Footer HUD Navigation Hint -->
-    <div class="px-4 py-2 border-t border-brand-border bg-brand-black/40 flex items-center justify-between text-[10px] font-mono text-brand-text-dim select-none">
+    <div class="px-4 py-2 border-t border-brand-border bg-brand-black/40 flex items-center justify-between text-xs font-mono text-brand-text-dim select-none">
       <div class="flex items-center gap-3">
         <span class="flex items-center gap-1">
           <kbd class="kbd-shortcut px-1">↑</kbd><kbd class="kbd-shortcut px-1">↓</kbd> Navigate
@@ -113,7 +114,10 @@ const translatePath = useTranslatedPath(currentLang);
   graphingUrl: translatePath('/graphing'),
   programmingUrl: translatePath('/programming'),
   statisticsUrl: translatePath('/statistics'),
+  converterUrl: translatePath('/converter'),
   compilerUrl: translatePath('/compiler'),
+  extensionUrl: isExtensionLive() ? translatePath('/extension') : '',
+  showExtension: isExtensionLive(),
   blogUrl: translatePath('/blog')
 }}>
   (function() {
@@ -136,7 +140,9 @@ const translatePath = useTranslatedPath(currentLang);
       { id: 'tool-graph', type: 'tool', title: 'Graphing Engine', desc: '2D multi-function coordinate canvas & traces', url: graphingUrl, icon: '📈', tags: 'graph plot curve canvas coordinate' },
       { id: 'tool-prog', type: 'tool', title: 'Programmer Calculator', desc: 'Hex, binary, octal, decimal & bitwise logic', url: programmingUrl, icon: '💻', tags: 'bitwise binary hex bit programmer logic' },
       { id: 'tool-stats', type: 'tool', title: 'Statistics Suite', desc: 'Mean, median, mode, variance, standard deviation', url: statisticsUrl, icon: '📊', tags: 'statistics mean median stddev variance distribution' },
-      { id: 'tool-comp', type: 'tool', title: 'AI Code Tutor & Compiler', desc: 'C++, Python & JS in-browser sandbox runner', url: compilerUrl, icon: '⚡', tags: 'compiler code python cpp execution tutor' },
+      { id: 'tool-conv', type: 'tool', title: 'Unit Converter', desc: 'Length, mass, temperature, speed, area, volume, time, data', url: converterUrl, icon: '📏', tags: 'unit converter length mass temperature convert km miles kg lb celsius fahrenheit' },
+      { id: 'tool-comp', type: 'tool', title: 'Code Tutor & Compiler', desc: 'C++, Python & C in-browser sandbox runner', url: compilerUrl, icon: '⚡', tags: 'compiler code python cpp execution tutor' },
+      ...(showExtension ? [{ id: 'tool-ext', type: 'tool', title: 'Quick Calc Extension', desc: 'Right-click or press Alt+S to calculate on any webpage', url: extensionUrl, icon: '🧩', tags: 'extension browser edge firefox chrome quick calc' }] : []),
       { id: 'tool-blog', type: 'tool', title: 'Handbooks & Engineering Blog', desc: 'Pedagogical guides and math articles', url: blogUrl, icon: '📚', tags: 'blog articles guide documentation' },
 
       // --- PHYSICAL CONSTANTS ---
@@ -196,12 +202,12 @@ const translatePath = useTranslatedPath(currentLang);
         const groupName = it.type === 'tool' ? 'TOOLS & ENGINES' : (it.type === 'const' ? 'PHYSICAL & MATH CONSTANTS' : 'QUICK ACTIONS');
         if (groupName !== currentGroup) {
           currentGroup = groupName;
-          html += '<div class="text-[9px] font-mono tracking-widest text-brand-text-dim uppercase px-3 pt-3 pb-1">' + currentGroup + '</div>';
+          html += '<div class="text-xs font-mono tracking-widest text-brand-text-dim uppercase px-3 pt-3 pb-1">' + currentGroup + '</div>';
         }
 
         const isSelected = idx === selectedIndex;
         const iconOrBadge = it.symbol ? '<span class="w-6 h-6 rounded flex items-center justify-center font-bold bg-brand-blue/10 text-brand-blue border border-brand-blue/30 text-[11px]">' + it.symbol + '</span>' : '<span class="text-sm">' + (it.icon || '•') + '</span>';
-        const rightBadge = it.unit ? '<span class="text-[10px] text-brand-text-dim font-mono">' + it.desc + '</span>' : (it.type === 'tool' ? '<span class="text-[10px] text-brand-blue">Open →</span>' : '');
+        const rightBadge = it.unit ? '<span class="text-xs text-brand-text-dim font-mono">' + it.desc + '</span>' : (it.type === 'tool' ? '<span class="text-xs text-brand-blue">Open →</span>' : '');
 
         html += `
           <div class="cmd-item ${isSelected ? 'selected' : ''}" data-index="${idx}">
@@ -209,7 +215,7 @@ const translatePath = useTranslatedPath(currentLang);
               ${iconOrBadge}
               <div class="flex flex-col min-w-0">
                 <span class="cmd-title text-brand-text font-medium truncate">${it.title}</span>
-                <span class="text-[10px] text-brand-text-dim truncate">${it.desc}</span>
+                <span class="text-xs text-brand-text-dim truncate">${it.desc}</span>
               </div>
             </div>
             <div class="shrink-0 ml-3">
