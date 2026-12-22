@@ -1,0 +1,96 @@
+---
+import type { SupportedLanguage } from '../i18n/ui';
+import { TOOL_EXAMPLES, type ToolId } from '../data/examples';
+import { TOOL_LEARNING } from '../data/toolLearning';
+
+interface Props {
+  tool: ToolId;
+  lang: SupportedLanguage;
+}
+
+const { tool, lang } = Astro.props;
+const content = TOOL_LEARNING[tool]?.[lang];
+const examples = content ? TOOL_EXAMPLES.filter((ex) => ex.tool === tool) : [];
+---
+
+{content && (
+  <section class="w-full max-w-4xl mx-auto mt-8 pt-6 border-t border-brand-border/50 space-y-8 text-sm text-brand-text-muted leading-relaxed">
+    <!-- How it works -->
+    <div class="space-y-3">
+      <h2 class="text-lg font-bold text-brand-text">How it works</h2>
+      {content.howItWorks.map((p) => (
+        <p class="max-w-prose">{p}</p>
+      ))}
+      <div class="rounded-xl border border-brand-border bg-brand-gray-dark/40 p-4 text-xs sm:text-sm">
+        <strong class="text-brand-text">Engine limits:</strong> {content.limitations}
+      </div>
+    </div>
+
+    <!-- Worked examples -->
+    {examples.length > 0 && (
+      <div class="space-y-4">
+        <h2 class="text-lg font-bold text-brand-text">Worked examples</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {examples.map((ex) => (
+            <article class="rounded-xl border border-brand-border bg-brand-gray-dark/40 p-4 space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <h3 class="text-sm font-semibold text-brand-text">{ex.title}</h3>
+                <div class="font-mono text-xs bg-brand-black/60 border border-brand-border/70 rounded px-2.5 py-1.5 text-brand-blue-neon break-words">
+                  Input: {ex.input}
+                </div>
+                <ol class="list-decimal pl-4 space-y-1 text-xs">
+                  {ex.steps.map((step) => (
+                    <li>{step}</li>
+                  ))}
+                </ol>
+              </div>
+              <div class="pt-2 border-t border-brand-border/50 space-y-1">
+                <div class="font-mono text-xs font-semibold text-emerald-400">
+                  Answer: {ex.expectedAnswer}
+                </div>
+                <p class="text-xs text-brand-text-dim">{ex.explanation}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- Common mistakes -->
+    <div class="space-y-3">
+      <h2 class="text-lg font-bold text-brand-text">Common mistakes</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {content.commonMistakes.map((m) => (
+          <div class="rounded-xl border border-brand-border bg-brand-gray-dark/30 p-4 space-y-1">
+            <h3 class="text-sm font-semibold text-brand-text">{m.title}</h3>
+            <p class="text-xs leading-relaxed">{m.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- When to use it -->
+    <div class="space-y-2">
+      <h2 class="text-lg font-bold text-brand-text">When to use it</h2>
+      <ul class="list-disc pl-5 space-y-1.5 max-w-prose">
+        {content.whenToUse.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Extended FAQ -->
+    <div class="space-y-3">
+      <h2 class="text-lg font-bold text-brand-text">Additional questions</h2>
+      <div class="space-y-2.5">
+        {content.faqs.map((f) => (
+          <div class="rounded-xl border border-brand-border bg-brand-gray-dark/30 p-4 space-y-1">
+            <h3 class="text-sm font-semibold text-brand-text">{f.q}</h3>
+            <p class="text-xs sm:text-sm leading-relaxed">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+

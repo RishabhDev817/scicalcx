@@ -5,6 +5,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import HandbookSection from '../HandbookSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import { getCalculatorPedagogy } from '../../data/calculatorData';
@@ -41,28 +42,20 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 >
   <div class="w-full max-w-4xl mx-auto space-y-6">
     <!-- Page Header -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('matrix.eyebrow')}
       </div>
       <h1 class="text-3xl font-bold tracking-tight text-brand-text">
         {t('matrix.heading')}<span class="text-brand-blue">.</span>
       </h1>
-      <p class="text-xs text-brand-text-muted">
+      <p class="text-sm sm:text-base text-brand-text-muted max-w-prose">
         {t('matrix.subheading')}
       </p>
-      <div class="text-xs sm:text-sm text-brand-text-muted leading-relaxed space-y-2 pt-2 border-t border-brand-border/30">
-        <p>
-          {t('matrix.intro.p1')}
-        </p>
-        <p>
-          {t('matrix.intro.p2')}
-        </p>
-      </div>
     </div>
 
     <!-- Live Status -->
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-2 px-3.5 py-2 bg-brand-surface-math border border-brand-surface-math-border rounded-lg text-[10px] font-mono text-brand-text-muted">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-2 px-3.5 py-2 bg-brand-surface-math border border-brand-surface-math-border rounded-lg text-xs font-mono text-brand-text-muted">
       <div class="flex items-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-brand-blue-neon"></span>
         <span>{t('matrix.dimA')}: <strong id="dim-a-display" class="text-brand-text">3×3</strong></span>
@@ -83,24 +76,26 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text font-mono">{t('matrix.matrixA')}</h2>
           </div>
           <div class="flex space-x-1">
-            <button type="button" aria-label="Set Matrix A dimension 2x2" class="dim-btn-a px-2.5 py-1 text-[10px] border border-brand-border rounded font-mono hover:bg-brand-gray-hover min-h-[32px] cursor-pointer" data-dim="2">2×2</button>
-            <button type="button" aria-label="Set Matrix A dimension 3x3" class="dim-btn-a px-2.5 py-1 text-[10px] border border-brand-blue bg-brand-gray-hover text-brand-text rounded font-mono min-h-[32px] cursor-pointer" data-dim="3">3×3</button>
+            <button type="button" aria-label="Set Matrix A dimension 2x2" class="dim-btn-a px-2.5 py-1 text-xs border border-brand-border rounded font-mono hover:bg-brand-gray-hover min-h-[32px] cursor-pointer" data-dim="2">2×2</button>
+            <button type="button" aria-label="Set Matrix A dimension 3x3" class="dim-btn-a px-2.5 py-1 text-xs border border-brand-blue bg-brand-gray-hover text-brand-text rounded font-mono min-h-[32px] cursor-pointer" data-dim="3">3×3</button>
           </div>
         </div>
 
         <!-- Quick Presets Toolbar for A -->
-        <div class="flex items-center justify-between text-[10px] font-mono gap-1">
-          <span class="text-brand-text-dim text-[9px] uppercase tracking-wider">Presets:</span>
+        <div class="flex items-center justify-between text-xs font-mono gap-1">
+          <span class="text-brand-text-dim text-xs uppercase tracking-wider">Presets:</span>
           <div class="flex gap-1">
-            <button type="button" aria-label="Fill Matrix A with identity matrix" class="preset-matrix-a keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer text-[10px]" data-preset="identity">Identity</button>
-            <button type="button" aria-label="Fill Matrix A with zeros" class="preset-matrix-a keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer text-[10px]" data-preset="zeros">Zeros</button>
-            <button type="button" aria-label="Fill Matrix A with random values" class="preset-matrix-a keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer text-[10px]" data-preset="random">Random</button>
+            <button type="button" aria-label="Fill Matrix A with identity matrix" class="preset-matrix-a keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer text-xs" data-preset="identity">Identity</button>
+            <button type="button" aria-label="Fill Matrix A with zeros" class="preset-matrix-a keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer text-xs" data-preset="zeros">Zeros</button>
+            <button type="button" aria-label="Fill Matrix A with random values" class="preset-matrix-a keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer text-xs" data-preset="random">Random</button>
           </div>
         </div>
 
         <!-- Matrix A Grid (TradingView Hairline Data Grid) -->
-        <div id="grid-a" class="grid gap-1 py-1">
-          <!-- Dynamic Input Cells -->
+        <div class="overflow-x-auto">
+          <div id="grid-a" class="grid gap-1 py-1">
+            <!-- Dynamic Input Cells -->
+          </div>
         </div>
 
         <!-- A Operations Grid -->
@@ -120,24 +115,26 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text font-mono">{t('matrix.matrixB')}</h2>
           </div>
           <div class="flex space-x-1">
-            <button type="button" aria-label="Set Matrix B dimension 2x2" class="dim-btn-b px-2.5 py-1 text-[10px] border border-brand-border rounded font-mono hover:bg-brand-gray-hover min-h-[32px] cursor-pointer" data-dim="2">2×2</button>
-            <button type="button" aria-label="Set Matrix B dimension 3x3" class="dim-btn-b px-2.5 py-1 text-[10px] border border-brand-blue bg-brand-gray-hover text-brand-text rounded font-mono min-h-[32px] cursor-pointer" data-dim="3">3×3</button>
+            <button type="button" aria-label="Set Matrix B dimension 2x2" class="dim-btn-b px-2.5 py-1 text-xs border border-brand-border rounded font-mono hover:bg-brand-gray-hover min-h-[32px] cursor-pointer" data-dim="2">2×2</button>
+            <button type="button" aria-label="Set Matrix B dimension 3x3" class="dim-btn-b px-2.5 py-1 text-xs border border-brand-blue bg-brand-gray-hover text-brand-text rounded font-mono min-h-[32px] cursor-pointer" data-dim="3">3×3</button>
           </div>
         </div>
 
         <!-- Quick Presets Toolbar for B -->
-        <div class="flex items-center justify-between text-[10px] font-mono gap-1">
-          <span class="text-brand-text-dim text-[9px] uppercase tracking-wider">Presets:</span>
+        <div class="flex items-center justify-between text-xs font-mono gap-1">
+          <span class="text-brand-text-dim text-xs uppercase tracking-wider">Presets:</span>
           <div class="flex gap-1">
-            <button type="button" aria-label="Fill Matrix B with identity matrix" class="preset-matrix-b keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer text-[10px]" data-preset="identity">Identity</button>
-            <button type="button" aria-label="Fill Matrix B with zeros" class="preset-matrix-b keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer text-[10px]" data-preset="zeros">Zeros</button>
-            <button type="button" aria-label="Fill Matrix B with random values" class="preset-matrix-b keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer text-[10px]" data-preset="random">Random</button>
+            <button type="button" aria-label="Fill Matrix B with identity matrix" class="preset-matrix-b keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer text-xs" data-preset="identity">Identity</button>
+            <button type="button" aria-label="Fill Matrix B with zeros" class="preset-matrix-b keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer text-xs" data-preset="zeros">Zeros</button>
+            <button type="button" aria-label="Fill Matrix B with random values" class="preset-matrix-b keycap-tactile px-2.5 py-1 rounded text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer text-xs" data-preset="random">Random</button>
           </div>
         </div>
 
         <!-- Matrix B Grid (TradingView Hairline Data Grid) -->
-        <div id="grid-b" class="grid gap-1 py-1">
-          <!-- Dynamic Input Cells -->
+        <div class="overflow-x-auto">
+          <div id="grid-b" class="grid gap-1 py-1">
+            <!-- Dynamic Input Cells -->
+          </div>
         </div>
 
         <!-- B Operations Grid -->
@@ -165,7 +162,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         <h3 class="text-xs font-semibold uppercase tracking-wider text-brand-text font-mono flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(255,108,0,0.6)]"></span> {t('matrix.console')}
         </h3>
-        <div id="output-operation" class="text-[10px] font-mono text-brand-blue-neon uppercase px-2 py-0.5 rounded bg-brand-black/60 border border-brand-border/60">{t('matrix.ready')}</div>
+        <div id="output-operation" class="text-xs font-mono text-brand-blue-neon uppercase px-2 py-0.5 rounded bg-brand-black/60 border border-brand-border/60">{t('matrix.ready')}</div>
       </div>
 
       <!-- Result Display Area (KaTeX 2D Brackets) -->
@@ -180,6 +177,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     </div>
 
     <!-- Localized Technical Handbook -->
+    <section class="text-sm sm:text-base text-brand-text-muted leading-relaxed space-y-2 max-w-prose border-t border-brand-border/30 pt-4">
+      <p>
+        {t('matrix.intro.p1')}
+      </p>
+      <p>
+        {t('matrix.intro.p2')}
+      </p>
+    </section>
+
     <HandbookSection handbook={handbook} lang={lang} />
 
     <!-- Comprehensive Educational Pedagogy & Architecture -->
@@ -187,6 +193,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="matrix" lang={lang} />
   </div>
 
   <style>
@@ -231,7 +238,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     .cell-a, .cell-b {
       min-height: 42px;
-      font-size: 0.875rem;
+      font-size: 1rem;
       font-family: var(--font-mono, monospace);
       font-variant-numeric: tabular-nums;
       text-align: center;
@@ -240,6 +247,11 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       border: 1px solid #1c202a;
       border-radius: 4px;
       color: #f4f5f8;
+    }
+    @media (min-width: 640px) {
+      .cell-a, .cell-b {
+        font-size: 0.875rem;
+      }
     }
     .cell-a:focus, .cell-b:focus {
       outline: none;
@@ -511,7 +523,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           outputOperation.textContent = `det(${name})`;
           consoleDisplay.innerHTML = `
             <div class="space-y-2 py-2">
-              <div class="text-[10px] text-brand-text-dim uppercase tracking-wider font-mono">Scalar Value</div>
+              <div class="text-xs text-brand-text-dim uppercase tracking-wider font-mono">Scalar Value</div>
               <div class="text-2xl sm:text-3xl font-bold font-mono text-brand-orange">det(${name}) = ${cleanVal}</div>
               <div class="text-xs text-brand-text-muted font-mono">${Math.abs(val) > 1e-12 ? 'Invertible (Non-Singular)' : 'Singular (Non-Invertible)'}</div>
             </div>
@@ -523,10 +535,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             stepHtml = `
               <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2 text-xs font-mono">
                 <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                  <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                     Step 1: 2×2 Determinant Formula
                   </span>
-                  <span class="text-[9px] text-brand-text-dim">Cross-Multiplication</span>
+                  <span class="text-xs text-brand-text-dim">Cross-Multiplication</span>
                 </div>
                 <div class="text-brand-text leading-relaxed py-1">
                   Formula: $\\det(${name}) = a_{11}a_{22} - a_{12}a_{21}$<br/>
@@ -542,10 +554,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             stepHtml = `
               <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2 text-xs font-mono">
                 <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                  <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                     Step 1: Laplace Cofactor Expansion (Row 1)
                   </span>
-                  <span class="text-[9px] text-brand-text-dim">3×3 Expansion</span>
+                  <span class="text-xs text-brand-text-dim">3×3 Expansion</span>
                 </div>
                 <div class="text-brand-text space-y-1 py-1">
                   <div>Minor $M_{11} = (${m[1][1]})(${m[2][2]}) - (${m[1][2]})(${m[2][1]}) = ${clean(m11)}$</div>
@@ -556,7 +568,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
               <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5 text-xs font-mono">
                 <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                  <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                     Step 2: Linear Combination
                   </span>
                 </div>
@@ -581,10 +593,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           matrixStepsContainer.innerHTML = `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5 text-xs font-mono">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Transposition Rule
                 </span>
-                <span class="text-[9px] text-brand-text-dim">Main Diagonal Reflection</span>
+                <span class="text-xs text-brand-text-dim">Main Diagonal Reflection</span>
               </div>
               <div class="text-brand-text-muted pt-1">
                 Reflect all elements across the main diagonal: $[${name}^T]_{ij} = [${name}]_{ji}$.
@@ -603,7 +615,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           outputOperation.textContent = `tr(${name})`;
           consoleDisplay.innerHTML = `
             <div class="space-y-2 py-2">
-              <div class="text-[10px] text-brand-text-dim uppercase tracking-wider font-mono">Matrix Trace</div>
+              <div class="text-xs text-brand-text-dim uppercase tracking-wider font-mono">Matrix Trace</div>
               <div class="text-2xl sm:text-3xl font-bold font-mono text-brand-blue-neon">tr(${name}) = ${cleanTr}</div>
               <div class="text-xs text-brand-text-muted font-mono">Sum of diagonal elements</div>
             </div>
@@ -613,7 +625,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           matrixStepsContainer.innerHTML = `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5 text-xs font-mono">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Diagonal Summation
                 </span>
               </div>
@@ -646,10 +658,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             matrixStepsContainer.innerHTML = `
               <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5 text-xs font-mono">
                 <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                  <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                  <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                     Inversion via Adjugate Formula
                   </span>
-                  <span class="text-[9px] text-brand-text-dim">det = ${clean(det)}</span>
+                  <span class="text-xs text-brand-text-dim">det = ${clean(det)}</span>
                 </div>
                 <div class="text-brand-text pt-1">
                   Formula: $${name}^{-1} = \\frac{1}{\\det(${name})} \\text{adj}(${name}) = \\frac{1}{${clean(det)}} C^T$
@@ -674,7 +686,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           matrixStepsContainer.innerHTML = `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5 text-xs font-mono">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Element-Wise ${isAdd ? 'Addition' : 'Subtraction'}
                 </span>
               </div>
@@ -714,10 +726,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           matrixStepsContainer.innerHTML = `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5 text-xs font-mono">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Matrix Product (Row × Column Dot Products)
                 </span>
-                <span class="text-[9px] text-brand-text-dim">C_{ij} = \\sum A_{ik}B_{kj}</span>
+                <span class="text-xs text-brand-text-dim">C_{ij} = \\sum A_{ik}B_{kj}</span>
               </div>
               <div class="text-brand-text pt-1">
                 Sample Element $C_{11} = ${dotFormula} = $ <strong class="text-brand-orange">${clean(res[0][0])}</strong>
@@ -833,8 +845,45 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     });
 
     // Build initial grids
-    buildGrid('a', 3);
+    let initialMatrixRows: number[][] | undefined;
+    const matrixParams = new URLSearchParams(window.location.search);
+    const paramMatrixData = matrixParams.get('data');
+    if (typeof paramMatrixData === 'string') {
+      if (paramMatrixData.length > 0 && paramMatrixData.length <= 200 && /^[0-9+\-.,;\s]+$/.test(paramMatrixData)) {
+        const rawRows = paramMatrixData
+          .split(/[;\n]+/)
+          .map(r => r.trim())
+          .filter(Boolean)
+          .map(r => r.split(/[\s,]+/).filter(Boolean).map(Number));
+        const n = rawRows.length;
+        if (
+          n >= 2 &&
+          n <= 5 &&
+          rawRows.every(r => r.length === n && r.every(v => Number.isFinite(v)))
+        ) {
+          dimA = n;
+          initialMatrixRows = rawRows;
+          const dimDisplay = document.getElementById('dim-a-display');
+          if (dimDisplay) dimDisplay.textContent = `${dimA}×${dimA}`;
+          document.querySelectorAll('.dim-btn-a').forEach(b => {
+            const isMatch = b.getAttribute('data-dim') === String(dimA);
+            b.classList.toggle('border-brand-blue', isMatch);
+            b.classList.toggle('bg-brand-gray-hover', isMatch);
+            b.classList.toggle('text-brand-text', isMatch);
+            b.classList.toggle('border-brand-border', !isMatch);
+            b.classList.toggle('text-brand-text-muted', !isMatch);
+          });
+        }
+      }
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl || '/matrix/');
+    }
+
+    buildGrid('a', dimA, initialMatrixRows);
     buildGrid('b', 3);
     initMatrixWorkspace();
+    if (initialMatrixRows) {
+      handleMatrixOp('det-a');
+    }
   </script>
 </Layout>

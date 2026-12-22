@@ -1,0 +1,348 @@
+import type { Problem } from './types';
+
+export const LEVEL07_LISTS: Problem[] = [
+  {
+    id: 'l7-sum-and-average',
+    title: 'Sum and Average',
+    difficulty: 'easy',
+    topic: 'Arrays & Lists',
+    statement:
+      'Given an integer n followed by n integers, compute their sum and their average rounded to 2 decimal places. If n is 0, print 0 0.00.',
+    inputFormat: 'First line: integer n (0 <= n <= 100). Second line (if n > 0): n space-separated integers.',
+    outputFormat: 'Two space-separated numbers: integer sum and average with 2 decimal places.',
+    examples: [
+      { input: '4\n10 20 30 40', output: '100 25.00', note: 'Sum is 100 and 100 / 4 = 25.00.' },
+    ],
+    hints: [
+      'Handle n == 0 first so you never divide by zero.',
+      'Accumulate the sum in a 64-bit integer, then divide by (double)n for the average.',
+      'if n == 0: print 0 0.00 else: s = sum(arr); print(s, f"{s / n:.2f}")',
+    ],
+    tests: [
+      { stdin: '4\n10 20 30 40\n', expected: '100 25.00', mode: 'float', eps: 1e-2 },
+      { stdin: '3\n1 2 4\n', expected: '7 2.33', mode: 'float', eps: 1e-2 },
+      { stdin: '0\n', expected: '0 0.00', mode: 'float', eps: 1e-2 },
+      { stdin: '1\n-5\n', expected: '-5 -5.00', mode: 'float', eps: 1e-2 },
+      { stdin: '5\n-10 -20 30 0 5\n', expected: '5 1.00', mode: 'float', eps: 1e-2, hidden: true },
+      { stdin: '2\n1000000 1000001\n', expected: '2000001 1000000.50', mode: 'float', eps: 1e-2, hidden: true },
+    ],
+    starter: {
+      python: `def sum_and_avg(arr):\n    # your code here\n    return 0, 0.0\n\nn = int(input().strip())\narr = list(map(int, input().split())) if n > 0 else []\ns, avg = sum_and_avg(arr)\nprint(f"{s} {avg:.2f}")\n`,
+      c: `#include <stdio.h>\n\nvoid sum_and_avg(const long long *arr, int n, long long *out_sum, double *out_avg) {\n    // your code here\n    *out_sum = 0;\n    *out_avg = 0.0;\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    long long s = 0;\n    double avg = 0.0;\n    sum_and_avg(arr, n, &s, &avg);\n    printf("%lld %.2f\\n", s, avg);\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n#include <iomanip>\n\nvoid sum_and_avg(const std::vector<long long> &arr, long long &out_sum, double &out_avg) {\n    // your code here\n    out_sum = 0;\n    out_avg = 0.0;\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    long long s = 0;\n    double avg = 0.0;\n    sum_and_avg(arr, s, avg);\n    std::cout << s << " " << std::fixed << std::setprecision(2) << avg << "\\n";\n    return 0;\n}\n`,
+    },
+    solution: {
+      python: `def sum_and_avg(arr):\n    if not arr:\n        return 0, 0.0\n    s = sum(arr)\n    return s, s / len(arr)\n\nn = int(input().strip())\narr = list(map(int, input().split())) if n > 0 else []\ns, avg = sum_and_avg(arr)\nprint(f"{s} {avg:.2f}")\n`,
+      c: `#include <stdio.h>\n\nvoid sum_and_avg(const long long *arr, int n, long long *out_sum, double *out_avg) {\n    if (n <= 0) { *out_sum = 0; *out_avg = 0.0; return; }\n    long long s = 0;\n    for (int i = 0; i < n; i++) s += arr[i];\n    *out_sum = s;\n    *out_avg = (double)s / n;\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    long long s = 0;\n    double avg = 0.0;\n    sum_and_avg(arr, n, &s, &avg);\n    printf("%lld %.2f\\n", s, avg);\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n#include <iomanip>\n\nvoid sum_and_avg(const std::vector<long long> &arr, long long &out_sum, double &out_avg) {\n    if (arr.empty()) { out_sum = 0; out_avg = 0.0; return; }\n    long long s = 0;\n    for (long long x : arr) s += x;\n    out_sum = s;\n    out_avg = static_cast<double>(s) / arr.size();\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    long long s = 0;\n    double avg = 0.0;\n    sum_and_avg(arr, s, avg);\n    std::cout << s << " " << std::fixed << std::setprecision(2) << avg << "\\n";\n    return 0;\n}\n`,
+    },
+    explanation: 'Sum all elements in one loop and divide by n using floating-point division when n > 0.',
+    breakdown: {
+      python: 'In Python 3, / always performs floating-point division and f"{avg:.2f}" formats to 2 decimals.',
+      c: 'Cast s to double before dividing by n so C does not perform truncating integer division.',
+      cpp: 'std::fixed and std::setprecision(2) ensure trailing zeros are printed.',
+    },
+    analogy: 'Adding up all test scores in a class and dividing by the number of students.',
+  },
+  {
+    id: 'l7-largest-and-smallest',
+    title: 'Largest and Smallest',
+    difficulty: 'easy',
+    topic: 'Arrays & Lists',
+    statement:
+      'Given a non-empty list of n integers, find both the largest and the smallest value in the list.',
+    inputFormat: 'First line: integer n (1 <= n <= 100). Second line: n space-separated integers.',
+    outputFormat: 'Two space-separated integers: largest smallest.',
+    examples: [
+      { input: '5\n3 9 -2 7 1', output: '9 -2', note: '9 is the maximum and -2 is the minimum.' },
+    ],
+    hints: [
+      'Initialize both max_val and min_val to the first element arr[0], not 0 (because all elements might be negative).',
+      'Loop from index 1 to n - 1, updating max_val and min_val whenever a more extreme value is found.',
+      'mx = mn = arr[0]; for x in arr: mx = max(mx, x); mn = min(mn, x)',
+    ],
+    tests: [
+      { stdin: '5\n3 9 -2 7 1\n', expected: '9 -2' },
+      { stdin: '1\n42\n', expected: '42 42' },
+      { stdin: '4\n-10 -5 -20 -1\n', expected: '-1 -20' },
+      { stdin: '3\n7 7 7\n', expected: '7 7' },
+      { stdin: '5\n0 100 -100 50 -50\n', expected: '100 -100', hidden: true },
+      { stdin: '2\n1000000 -1000000\n', expected: '1000000 -1000000', hidden: true },
+    ],
+    starter: {
+      python: `def min_max(arr):\n    # your code here\n    return arr[0], arr[0]\n\nn = int(input().strip())\narr = list(map(int, input().split()))\nmx, mn = min_max(arr)\nprint(mx, mn)\n`,
+      c: `#include <stdio.h>\n\nvoid min_max(const long long *arr, int n, long long *out_max, long long *out_min) {\n    // your code here\n    *out_max = arr[0];\n    *out_min = arr[0];\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1 || n <= 0) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    long long mx, mn;\n    min_max(arr, n, &mx, &mn);\n    printf("%lld %lld\\n", mx, mn);\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n\nvoid min_max(const std::vector<long long> &arr, long long &out_max, long long &out_min) {\n    // your code here\n    out_max = arr[0];\n    out_min = arr[0];\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    long long mx, mn;\n    min_max(arr, mx, mn);\n    std::cout << mx << " " << mn << "\\n";\n    return 0;\n}\n`,
+    },
+    solution: {
+      python: `def min_max(arr):\n    return max(arr), min(arr)\n\nn = int(input().strip())\narr = list(map(int, input().split()))\nmx, mn = min_max(arr)\nprint(mx, mn)\n`,
+      c: `#include <stdio.h>\n\nvoid min_max(const long long *arr, int n, long long *out_max, long long *out_min) {\n    long long mx = arr[0], mn = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] > mx) mx = arr[i];\n        if (arr[i] < mn) mn = arr[i];\n    }\n    *out_max = mx;\n    *out_min = mn;\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1 || n <= 0) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    long long mx, mn;\n    min_max(arr, n, &mx, &mn);\n    printf("%lld %lld\\n", mx, mn);\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n\nvoid min_max(const std::vector<long long> &arr, long long &out_max, long long &out_min) {\n    long long mx = arr[0], mn = arr[0];\n    for (size_t i = 1; i < arr.size(); i++) {\n        if (arr[i] > mx) mx = arr[i];\n        if (arr[i] < mn) mn = arr[i];\n    }\n    out_max = mx;\n    out_min = mn;\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    long long mx, mn;\n    min_max(arr, mx, mn);\n    std::cout << mx << " " << mn << "\\n";\n    return 0;\n}\n`,
+    },
+    explanation: 'Start both extremes at arr[0] and update them in a single pass through the array.',
+    breakdown: {
+      python: 'Built-in max(arr) and min(arr) scan the list in O(n) time.',
+      c: 'Initializing mx and mn to arr[0] avoids sentinel bugs with negative numbers.',
+      cpp: 'Passing out_max and out_min by reference lets the function return two values cleanly.',
+    },
+    analogy: 'Checking daily temperatures for a month and noting the single hottest and coldest days.',
+  },
+  {
+    id: 'l7-second-largest',
+    title: 'Second Largest',
+    difficulty: 'easy',
+    topic: 'Arrays & Lists',
+    statement:
+      'Given n integers containing at least two distinct values, find the second largest distinct integer in the list.',
+    inputFormat: 'First line: integer n (2 <= n <= 100). Second line: n space-separated integers.',
+    outputFormat: 'A single integer, the second largest distinct value.',
+    examples: [
+      { input: '5\n4 9 9 2 7', output: '7', note: 'Largest is 9; the next distinct value is 7.' },
+    ],
+    hints: [
+      'Be careful when the largest number appears more than once — the second largest must be strictly smaller than the largest.',
+      'Track first and second in one pass: when x > first, demote first to second; when first > x > second, update second.',
+      'first = second = None; update on each x skipping duplicates of first',
+    ],
+    tests: [
+      { stdin: '5\n4 9 9 2 7\n', expected: '7' },
+      { stdin: '2\n1 2\n', expected: '1' },
+      { stdin: '4\n-1 -5 -2 -10\n', expected: '-2' },
+      { stdin: '4\n10 10 10 3\n', expected: '3' },
+      { stdin: '5\n5 4 3 2 1\n', expected: '4', hidden: true },
+      { stdin: '3\n-1000000 0 1000000\n', expected: '0', hidden: true },
+    ],
+    starter: {
+      python: `def second_largest(arr):\n    # your code here\n    return arr[0]\n\nn = int(input().strip())\narr = list(map(int, input().split()))\nprint(second_largest(arr))\n`,
+      c: `#include <stdio.h>\n\nlong long second_largest(const long long *arr, int n) {\n    // your code here\n    return arr[0];\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1 || n < 2) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    printf("%lld\\n", second_largest(arr, n));\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n\nlong long second_largest(const std::vector<long long> &arr) {\n    // your code here\n    return arr[0];\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 2) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    std::cout << second_largest(arr) << "\\n";\n    return 0;\n}\n`,
+    },
+    solution: {
+      python: `def second_largest(arr):\n    first = second = None\n    for x in arr:\n        if first is None or x > first:\n            if first is not None and x != first:\n                second = first\n            first = x\n        elif x != first and (second is None or x > second):\n            second = x\n    return second\n\nn = int(input().strip())\narr = list(map(int, input().split()))\nprint(second_largest(arr))\n`,
+      c: `#include <stdio.h>\n#include <limits.h>\n\nlong long second_largest(const long long *arr, int n) {\n    long long first = LLONG_MIN, second = LLONG_MIN;\n    int has_first = 0, has_second = 0;\n    for (int i = 0; i < n; i++) {\n        long long x = arr[i];\n        if (!has_first || x > first) {\n            if (has_first && x != first) {\n                second = first;\n                has_second = 1;\n            }\n            first = x;\n            has_first = 1;\n        } else if (x != first && (!has_second || x > second)) {\n            second = x;\n            has_second = 1;\n        }\n    }\n    return second;\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1 || n < 2) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    printf("%lld\\n", second_largest(arr, n));\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n\nlong long second_largest(const std::vector<long long> &arr) {\n    long long first = 0, second = 0;\n    bool has_first = false, has_second = false;\n    for (long long x : arr) {\n        if (!has_first || x > first) {\n            if (has_first && x != first) {\n                second = first;\n                has_second = true;\n            }\n            first = x;\n            has_first = true;\n        } else if (x != first && (!has_second || x > second)) {\n            second = x;\n            has_second = true;\n        }\n    }\n    return second;\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 2) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    std::cout << second_largest(arr) << "\\n";\n    return 0;\n}\n`,
+    },
+    explanation: 'Track the largest and second-largest distinct values in a single O(n) scan.',
+    breakdown: {
+      python: 'Using None as an unset marker handles any negative number cleanly without magic constants.',
+      c: 'Boolean flags has_first and has_second guarantee correctness even if elements equal LLONG_MIN.',
+      cpp: 'Skipping x == first ensures duplicate maximums do not overwrite the runner-up.',
+    },
+    analogy: 'Awarding the silver medal to the fastest runner who did not tie for gold.',
+  },
+  {
+    id: 'l7-reverse-list',
+    title: 'Reverse a List',
+    difficulty: 'easy',
+    topic: 'Arrays & Lists',
+    statement:
+      'Complete reverse_list(arr) to reverse the order of elements in a list of n integers. If n is 0, print nothing.',
+    inputFormat: 'First line: integer n (0 <= n <= 100). Second line (if n > 0): n space-separated integers.',
+    outputFormat: 'The n integers in reverse order separated by spaces (empty output if n == 0).',
+    examples: [
+      { input: '4\n1 2 3 4', output: '4 3 2 1', note: 'Elements are reversed.' },
+    ],
+    hints: [
+      'Swap index i with index n - 1 - i for i from 0 up to n / 2.',
+      'Be sure not to swap past the midpoint or you will swap everything back!',
+      'for i in range(n // 2): swap(arr[i], arr[n - 1 - i])',
+    ],
+    tests: [
+      { stdin: '4\n1 2 3 4\n', expected: '4 3 2 1' },
+      { stdin: '1\n99\n', expected: '99' },
+      { stdin: '0\n', expected: '' },
+      { stdin: '5\n-1 0 5 10 -3\n', expected: '-3 10 5 0 -1' },
+      { stdin: '2\n10 20\n', expected: '20 10', hidden: true },
+      { stdin: '6\n1 1 2 3 5 8\n', expected: '8 5 3 2 1 1', hidden: true },
+    ],
+    starter: {
+      python: `def reverse_list(arr):\n    # your code here\n    return arr\n\nn = int(input().strip())\narr = list(map(int, input().split())) if n > 0 else []\nres = reverse_list(arr)\nif res:\n    print(*res)\n`,
+      c: `#include <stdio.h>\n\nvoid reverse_list(long long *arr, int n) {\n    // your code here\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    reverse_list(arr, n);\n    for (int i = 0; i < n; i++) {\n        if (i) printf(" ");\n        printf("%lld", arr[i]);\n    }\n    if (n > 0) printf("\\n");\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n\nvoid reverse_list(std::vector<long long> &arr) {\n    // your code here\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    reverse_list(arr);\n    for (int i = 0; i < n; i++) {\n        if (i) std::cout << " ";\n        std::cout << arr[i];\n    }\n    if (n > 0) std::cout << "\\n";\n    return 0;\n}\n`,
+    },
+    solution: {
+      python: `def reverse_list(arr):\n    return arr[::-1]\n\nn = int(input().strip())\narr = list(map(int, input().split())) if n > 0 else []\nres = reverse_list(arr)\nif res:\n    print(*res)\n`,
+      c: `#include <stdio.h>\n\nvoid reverse_list(long long *arr, int n) {\n    for (int i = 0; i < n / 2; i++) {\n        long long tmp = arr[i];\n        arr[i] = arr[n - 1 - i];\n        arr[n - 1 - i] = tmp;\n    }\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    reverse_list(arr, n);\n    for (int i = 0; i < n; i++) {\n        if (i) printf(" ");\n        printf("%lld", arr[i]);\n    }\n    if (n > 0) printf("\\n");\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n\nvoid reverse_list(std::vector<long long> &arr) {\n    for (size_t i = 0; i < arr.size() / 2; i++) {\n        long long tmp = arr[i];\n        arr[i] = arr[arr.size() - 1 - i];\n        arr[arr.size() - 1 - i] = tmp;\n    }\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    reverse_list(arr);\n    for (int i = 0; i < n; i++) {\n        if (i) std::cout << " ";\n        std::cout << arr[i];\n    }\n    if (n > 0) std::cout << "\\n";\n    return 0;\n}\n`,
+    },
+    explanation: 'Swap symmetric elements from both ends inward.',
+    breakdown: {
+      python: 'arr[::-1] returns a reversed list and print(*res) unpacks it space-separated.',
+      c: 'In-place swapping modifies the array directly in O(1) extra space.',
+      cpp: 'Passing std::vector by reference lets you reverse it in place.',
+    },
+    analogy: 'Reversing a train by swapping the first car with the last, second with second-to-last, and so on.',
+  },
+  {
+    id: 'l7-remove-duplicates',
+    title: 'Remove Duplicates Keeping Order',
+    difficulty: 'medium',
+    topic: 'Arrays & Lists',
+    statement:
+      'Given n integers, remove duplicate values while keeping the first occurrence of each number in its original relative order.',
+    inputFormat: 'First line: integer n (0 <= n <= 100). Second line (if n > 0): n space-separated integers.',
+    outputFormat: 'The unique integers in order of first appearance, separated by spaces.',
+    examples: [
+      { input: '6\n3 1 3 2 1 4', output: '3 1 2 4', note: 'Second 3 and second 1 are removed.' },
+    ],
+    hints: [
+      'Maintain a list (or set) of numbers you have already kept.',
+      'For each number in the input, add it to the output only if it has not appeared earlier.',
+      'seen = set(); out = []; for x in arr: if x not in seen: seen.add(x); out.append(x)',
+    ],
+    tests: [
+      { stdin: '6\n3 1 3 2 1 4\n', expected: '3 1 2 4' },
+      { stdin: '4\n5 5 5 5\n', expected: '5' },
+      { stdin: '0\n', expected: '' },
+      { stdin: '1\n-7\n', expected: '-7' },
+      { stdin: '5\n10 -1 10 2 -1\n', expected: '10 -1 2', hidden: true },
+      { stdin: '4\n1 2 3 4\n', expected: '1 2 3 4', hidden: true },
+    ],
+    starter: {
+      python: `def unique_ordered(arr):\n    # your code here\n    return arr\n\nn = int(input().strip())\narr = list(map(int, input().split())) if n > 0 else []\nres = unique_ordered(arr)\nif res:\n    print(*res)\n`,
+      c: `#include <stdio.h>\n\nint unique_ordered(const long long *arr, int n, long long *out) {\n    // your code here (return number of unique elements)\n    return 0;\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1) return 0;\n    long long arr[105], out[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    int m = unique_ordered(arr, n, out);\n    for (int i = 0; i < m; i++) {\n        if (i) printf(" ");\n        printf("%lld", out[i]);\n    }\n    if (m > 0) printf("\\n");\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n\nstd::vector<long long> unique_ordered(const std::vector<long long> &arr) {\n    // your code here\n    return {};\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    auto res = unique_ordered(arr);\n    for (size_t i = 0; i < res.size(); i++) {\n        if (i) std::cout << " ";\n        std::cout << res[i];\n    }\n    if (!res.empty()) std::cout << "\\n";\n    return 0;\n}\n`,
+    },
+    solution: {
+      python: `def unique_ordered(arr):\n    seen = set()\n    out = []\n    for x in arr:\n        if x not in seen:\n            seen.add(x)\n            out.append(x)\n    return out\n\nn = int(input().strip())\narr = list(map(int, input().split())) if n > 0 else []\nres = unique_ordered(arr)\nif res:\n    print(*res)\n`,
+      c: `#include <stdio.h>\n\nint unique_ordered(const long long *arr, int n, long long *out) {\n    int m = 0;\n    for (int i = 0; i < n; i++) {\n        int found = 0;\n        for (int j = 0; j < m; j++) {\n            if (out[j] == arr[i]) { found = 1; break; }\n        }\n        if (!found) out[m++] = arr[i];\n    }\n    return m;\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1) return 0;\n    long long arr[105], out[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    int m = unique_ordered(arr, n, out);\n    for (int i = 0; i < m; i++) {\n        if (i) printf(" ");\n        printf("%lld", out[i]);\n    }\n    if (m > 0) printf("\\n");\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n#include <unordered_set>\n\nstd::vector<long long> unique_ordered(const std::vector<long long> &arr) {\n    std::unordered_set<long long> seen;\n    std::vector<long long> out;\n    for (long long x : arr) {\n        if (seen.insert(x).second) out.push_back(x);\n    }\n    return out;\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    auto res = unique_ordered(arr);\n    for (size_t i = 0; i < res.size(); i++) {\n        if (i) std::cout << " ";\n        std::cout << res[i];\n    }\n    if (!res.empty()) std::cout << "\\n";\n    return 0;\n}\n`,
+    },
+    explanation: 'Track seen elements so only the first appearance of each number is appended to the result.',
+    breakdown: {
+      python: 'A set provides O(1) membership checks while a list preserves insertion order.',
+      c: 'For n <= 100, checking previously stored elements in out[0..m-1] is fast and needs no hash table.',
+      cpp: 'std::unordered_set::insert(x).second is true only the first time x is seen.',
+    },
+    analogy: 'Making a guest list by crossing off anyone who already signed in earlier.',
+  },
+  {
+    id: 'l7-frequency-sorted',
+    title: 'Frequency Count (Sorted)',
+    difficulty: 'medium',
+    topic: 'Arrays & Lists',
+    statement:
+      'Given n integers, count how many times each distinct integer appears and print each "value:count" pair sorted in ascending order of value.',
+    inputFormat: 'First line: integer n (0 <= n <= 100). Second line (if n > 0): n space-separated integers.',
+    outputFormat: 'One line per distinct integer in ascending order: value:count.',
+    examples: [
+      { input: '5\n3 1 3 2 1', output: '1:2\n2:1\n3:2', note: 'Sorted by number: 1 appears twice, 2 once, 3 twice.' },
+    ],
+    hints: [
+      'Sorting the array first puts equal numbers next to each other, or you can use a map/dictionary.',
+      'Sort a copy of the array, then count consecutive equal runs.',
+      'sort(arr); count consecutive equal elements and print val:cnt',
+    ],
+    tests: [
+      { stdin: '5\n3 1 3 2 1\n', expected: '1:2\n2:1\n3:2' },
+      { stdin: '1\n7\n', expected: '7:1' },
+      { stdin: '0\n', expected: '' },
+      { stdin: '4\n-2 5 -2 0\n', expected: '-2:2\n0:1\n5:1' },
+      { stdin: '3\n9 9 9\n', expected: '9:3', hidden: true },
+      { stdin: '5\n5 4 3 2 1\n', expected: '1:1\n2:1\n3:1\n4:1\n5:1', hidden: true },
+    ],
+    starter: {
+      python: `def count_sorted(arr):\n    # your code here (return list of (val, count) tuples sorted by val)\n    return []\n\nn = int(input().strip())\narr = list(map(int, input().split())) if n > 0 else []\nfor v, c in count_sorted(arr):\n    print(f"{v}:{c}")\n`,
+      c: `#include <stdio.h>\n\nvoid count_sorted(long long *arr, int n) {\n    // your code here (print each value:count on its own line)\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    count_sorted(arr, n);\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n\nvoid count_sorted(std::vector<long long> &arr) {\n    // your code here (print each value:count on its own line)\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    count_sorted(arr);\n    return 0;\n}\n`,
+    },
+    solution: {
+      python: `def count_sorted(arr):\n    counts = {}\n    for x in arr:\n        counts[x] = counts.get(x, 0) + 1\n    return sorted(counts.items())\n\nn = int(input().strip())\narr = list(map(int, input().split())) if n > 0 else []\nfor v, c in count_sorted(arr):\n    print(f"{v}:{c}")\n`,
+      c: `#include <stdio.h>\n#include <stdlib.h>\n\nstatic int cmp_ll(const void *a, const void *b) {\n    long long x = *(const long long *)a, y = *(const long long *)b;\n    return (x > y) - (x < y);\n}\n\nvoid count_sorted(long long *arr, int n) {\n    if (n <= 0) return;\n    qsort(arr, n, sizeof(long long), cmp_ll);\n    int i = 0;\n    while (i < n) {\n        int j = i;\n        while (j < n && arr[j] == arr[i]) j++;\n        printf("%lld:%d\\n", arr[i], j - i);\n        i = j;\n    }\n}\n\nint main() {\n    int n;\n    if (scanf("%d", &n) != 1) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    count_sorted(arr, n);\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n#include <map>\n\nvoid count_sorted(std::vector<long long> &arr) {\n    std::map<long long, int> freq;\n    for (long long x : arr) freq[x]++;\n    for (const auto &kv : freq) {\n        std::cout << kv.first << ":" << kv.second << "\\n";\n    }\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    count_sorted(arr);\n    return 0;\n}\n`,
+    },
+    explanation: 'Group equal values (via sorting or an ordered map) and output each value with its frequency.',
+    breakdown: {
+      python: 'sorted(counts.items()) sorts dictionary pairs by key automatically.',
+      c: 'Sorting with qsort and a safe (x > y) - (x < y) comparator lets us count runs in one pass.',
+      cpp: 'std::map keeps keys in sorted order automatically.',
+    },
+    analogy: 'Sorting a pile of coins by denomination and counting how many are in each stack.',
+  },
+  {
+    id: 'l7-rotate-right',
+    title: 'Rotate List Right by k',
+    difficulty: 'medium',
+    topic: 'Arrays & Lists',
+    statement:
+      'Given a list of n integers and a non-negative integer k, rotate the list to the right by k positions.',
+    inputFormat: 'First line: n (0 <= n <= 100) and k (0 <= k <= 1000). Second line (if n > 0): n space-separated integers.',
+    outputFormat: 'The rotated list of n integers separated by spaces.',
+    examples: [
+      { input: '5 2\n1 2 3 4 5', output: '4 5 1 2 3', note: 'Last 2 elements move to the front.' },
+    ],
+    hints: [
+      'Rotating right by n brings the list back to where it started, so use k = k % n when n > 0.',
+      'The element at index i moves to index (i + k) % n.',
+      'if n > 0: k %= n; result = arr[-k:] + arr[:-k] (when k > 0)',
+    ],
+    tests: [
+      { stdin: '5 2\n1 2 3 4 5\n', expected: '4 5 1 2 3' },
+      { stdin: '5 7\n1 2 3 4 5\n', expected: '4 5 1 2 3' },
+      { stdin: '4 0\n10 20 30 40\n', expected: '10 20 30 40' },
+      { stdin: '0 3\n', expected: '' },
+      { stdin: '1 5\n99\n', expected: '99', hidden: true },
+      { stdin: '4 4\n1 2 3 4\n', expected: '1 2 3 4', hidden: true },
+    ],
+    starter: {
+      python: `def rotate_right(arr, k):\n    # your code here\n    return arr\n\nn, k = map(int, input().split())\narr = list(map(int, input().split())) if n > 0 else []\nres = rotate_right(arr, k)\nif res:\n    print(*res)\n`,
+      c: `#include <stdio.h>\n\nvoid rotate_right(long long *arr, int n, int k) {\n    // your code here\n}\n\nint main() {\n    int n, k;\n    if (scanf("%d %d", &n, &k) != 2) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    rotate_right(arr, n, k);\n    for (int i = 0; i < n; i++) {\n        if (i) printf(" ");\n        printf("%lld", arr[i]);\n    }\n    if (n > 0) printf("\\n");\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n\nvoid rotate_right(std::vector<long long> &arr, int k) {\n    // your code here\n}\n\nint main() {\n    int n, k;\n    if (!(std::cin >> n >> k)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    rotate_right(arr, k);\n    for (int i = 0; i < n; i++) {\n        if (i) std::cout << " ";\n        std::cout << arr[i];\n    }\n    if (n > 0) std::cout << "\\n";\n    return 0;\n}\n`,
+    },
+    solution: {
+      python: `def rotate_right(arr, k):\n    if not arr:\n        return arr\n    k %= len(arr)\n    if k == 0:\n        return arr\n    return arr[-k:] + arr[:-k]\n\nn, k = map(int, input().split())\narr = list(map(int, input().split())) if n > 0 else []\nres = rotate_right(arr, k)\nif res:\n    print(*res)\n`,
+      c: `#include <stdio.h>\n\nstatic void rev(long long *arr, int l, int r) {\n    while (l < r) {\n        long long tmp = arr[l];\n        arr[l++] = arr[r];\n        arr[r--] = tmp;\n    }\n}\n\nvoid rotate_right(long long *arr, int n, int k) {\n    if (n <= 1) return;\n    k %= n;\n    if (k == 0) return;\n    rev(arr, 0, n - 1);\n    rev(arr, 0, k - 1);\n    rev(arr, k, n - 1);\n}\n\nint main() {\n    int n, k;\n    if (scanf("%d %d", &n, &k) != 2) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    rotate_right(arr, n, k);\n    for (int i = 0; i < n; i++) {\n        if (i) printf(" ");\n        printf("%lld", arr[i]);\n    }\n    if (n > 0) printf("\\n");\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n#include <algorithm>\n\nvoid rotate_right(std::vector<long long> &arr, int k) {\n    if (arr.size() <= 1) return;\n    k %= static_cast<int>(arr.size());\n    if (k == 0) return;\n    std::reverse(arr.begin(), arr.end());\n    std::reverse(arr.begin(), arr.begin() + k);\n    std::reverse(arr.begin() + k, arr.end());\n}\n\nint main() {\n    int n, k;\n    if (!(std::cin >> n >> k)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    rotate_right(arr, k);\n    for (int i = 0; i < n; i++) {\n        if (i) std::cout << " ";\n        std::cout << arr[i];\n    }\n    if (n > 0) std::cout << "\\n";\n    return 0;\n}\n`,
+    },
+    explanation: 'Reduce k modulo n, then reverse the whole array and both split halves (or slice in Python).',
+    breakdown: {
+      python: 'Notice k == 0 must be handled explicitly because arr[-0:] is arr[0:], which would duplicate the list.',
+      c: 'Three in-place reversals rotate the array in O(n) time and O(1) extra memory.',
+      cpp: 'std::reverse on three ranges performs an exact in-place right rotation.',
+    },
+    analogy: 'Shifting people in a circular queue k seats clockwise.',
+  },
+  {
+    id: 'l7-two-sum',
+    title: 'Two Numbers Adding to Target',
+    difficulty: 'medium',
+    topic: 'Arrays & Lists',
+    statement:
+      'Given n integers and a target sum, find two distinct 0-based indices i < j such that arr[i] + arr[j] == target. Guaranteed that exactly one solution exists.',
+    inputFormat: 'First line: n (2 <= n <= 100) and target. Second line: n space-separated integers.',
+    outputFormat: 'Two space-separated 0-based indices i and j (with i < j).',
+    examples: [
+      { input: '4 9\n2 7 11 15', output: '0 1', note: 'arr[0] + arr[1] = 2 + 7 = 9.' },
+    ],
+    hints: [
+      'For each element arr[j], you are looking for target - arr[j] at an earlier index i < j.',
+      'Either check all pairs (i, j) with i < j, or store previously seen values and their indices in a map.',
+      'seen = {}; for j, x in enumerate(arr): if target - x in seen: return seen[target - x], j; seen[x] = j',
+    ],
+    tests: [
+      { stdin: '4 9\n2 7 11 15\n', expected: '0 1' },
+      { stdin: '3 6\n3 2 4\n', expected: '1 2' },
+      { stdin: '2 6\n3 3\n', expected: '0 1' },
+      { stdin: '4 -3\n-5 2 8 -1\n', expected: '0 1' },
+      { stdin: '5 0\n-3 4 3 90 1\n', expected: '0 2', hidden: true },
+      { stdin: '4 10\n1 2 3 7\n', expected: '2 3', hidden: true },
+    ],
+    starter: {
+      python: `def two_sum(arr, target):\n    # your code here\n    return 0, 1\n\nn, target = map(int, input().split())\narr = list(map(int, input().split()))\ni, j = two_sum(arr, target)\nprint(i, j)\n`,
+      c: `#include <stdio.h>\n\nvoid two_sum(const long long *arr, int n, long long target, int *out_i, int *out_j) {\n    // your code here\n    *out_i = 0;\n    *out_j = 1;\n}\n\nint main() {\n    int n;\n    long long target;\n    if (scanf("%d %lld", &n, &target) != 2) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    int a = 0, b = 1;\n    two_sum(arr, n, target, &a, &b);\n    printf("%d %d\\n", a, b);\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n#include <utility>\n\nstd::pair<int, int> two_sum(const std::vector<long long> &arr, long long target) {\n    // your code here\n    return {0, 1};\n}\n\nint main() {\n    int n;\n    long long target;\n    if (!(std::cin >> n >> target)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    auto res = two_sum(arr, target);\n    std::cout << res.first << " " << res.second << "\\n";\n    return 0;\n}\n`,
+    },
+    solution: {
+      python: `def two_sum(arr, target):\n    seen = {}\n    for j, x in enumerate(arr):\n        need = target - x\n        if need in seen:\n            return seen[need], j\n        seen[x] = j\n    return 0, 1\n\nn, target = map(int, input().split())\narr = list(map(int, input().split()))\ni, j = two_sum(arr, target)\nprint(i, j)\n`,
+      c: `#include <stdio.h>\n\nvoid two_sum(const long long *arr, int n, long long target, int *out_i, int *out_j) {\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (arr[i] + arr[j] == target) {\n                *out_i = i;\n                *out_j = j;\n                return;\n            }\n        }\n    }\n}\n\nint main() {\n    int n;\n    long long target;\n    if (scanf("%d %lld", &n, &target) != 2) return 0;\n    long long arr[105];\n    for (int i = 0; i < n; i++) scanf("%lld", &arr[i]);\n    int a = 0, b = 1;\n    two_sum(arr, n, target, &a, &b);\n    printf("%d %d\\n", a, b);\n    return 0;\n}\n`,
+      cpp: `#include <iostream>\n#include <vector>\n#include <unordered_map>\n#include <utility>\n\nstd::pair<int, int> two_sum(const std::vector<long long> &arr, long long target) {\n    std::unordered_map<long long, int> seen;\n    for (int j = 0; j < static_cast<int>(arr.size()); j++) {\n        long long need = target - arr[j];\n        auto it = seen.find(need);\n        if (it != seen.end()) return {it->second, j};\n        seen[arr[j]] = j;\n    }\n    return {0, 1};\n}\n\nint main() {\n    int n;\n    long long target;\n    if (!(std::cin >> n >> target)) return 0;\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; i++) std::cin >> arr[i];\n    auto res = two_sum(arr, target);\n    std::cout << res.first << " " << res.second << "\\n";\n    return 0;\n}\n`,
+    },
+    explanation: 'Look up target - arr[j] in a hash map of previously visited values (or check pairs for small n).',
+    breakdown: {
+      python: 'A dict stores each seen value mapped to its earliest index, solving the problem in O(n) time.',
+      c: 'A nested loop i < j is simple, zero-allocation, and instant for n <= 100.',
+      cpp: 'std::unordered_map gives O(1) average lookup for the complement target - arr[j].',
+    },
+    analogy: 'Looking for a puzzle piece whose shape matches the exact gap needed to reach the target.',
+  },
+];

@@ -1,4 +1,4 @@
-import type { InfoPageContent } from '../infoPages';
+﻿import type { InfoPageContent } from '../infoPages';
 
 export const enInfo: InfoPageContent = {
   about: {
@@ -8,19 +8,19 @@ export const enInfo: InfoPageContent = {
     missionBadge: 'Our Mission',
     missionP1: 'SciCalcX was founded to solve a persistent frustration experienced by computer science and engineering students: the friction of switching between disconnected mathematical calculators, statistical analysis tools, and detached programming IDEs.',
     missionP2: 'Our platform integrates high-precision numeric evaluation, linear algebra, calculus, and bitwise manipulation directly alongside an interactive coding tutor and compiler. Whether verifying matrix determinants for computer graphics or computing sample variance, SciCalcX delivers fast, accessible results directly in your web browser.',
-    teamBadge: 'Engineering & Editorial Team',
-    teamTitle: 'Engineering & Editorial Team',
+    teamBadge: 'Site Maintainer',
+    teamTitle: 'Who Runs SciCalcX',
     standardsBadge: 'Accuracy & Standards',
-    standardsTitle: 'Calculation Accuracy & Editorial Standards',
-    standardsIntro: 'Accuracy is paramount in academic and scientific computing. We adhere to rigorous computational validation standards:',
+    standardsTitle: 'Calculation Accuracy & Automated Verification',
+    standardsIntro: 'Accuracy is paramount in academic and scientific computing. Our calculation engines are covered by automated tests and verified against reference cases:',
     standards: [
       { label: 'Precision Normalization', text: 'SciCalcX applies epsilon-based normalization to reduce common floating-point representation artifacts in displayed results up to 12 decimal places.' },
-      { label: 'Standardized Verification', text: 'Matrix transformations and Simpson\'s numerical quadrature are tested against known reference solutions and linear algebra test cases.' },
+      { label: 'Automated Verification', text: 'Core libraries including unit conversions, localized number formatting, currency rate caching/fallback, and the code-tutor problem grader are covered by automated test suites run before every build.' },
       { label: 'Architectural Separation', text: 'SciCalcX\'s mathematical tools perform their calculations locally in the browser where supported, allowing formula inputs and mathematical processing to remain on the user\'s device. The Code Tutor is separate from the mathematical engines: when a user clicks Run Code, the submitted program is securely transmitted over HTTPS to an isolated external execution service (primary: Judge0 CE at ce.judge0.com, fallback: Wandbox at wandbox.org) without permanent server storage.' },
     ],
-    architectureBadge: 'Web Architecture',
-    architectureTitle: 'High-Performance Web Architecture',
-    architectureDesc: 'SciCalcX is engineered using modern web standards for accessibility, zero-dependency speed, and mobile responsiveness.',
+    architectureBadge: 'Funding & Corrections',
+    architectureTitle: 'How SciCalcX Is Funded & How to Report Errors',
+    architectureDesc: 'SciCalcX is 100% free for students with no accounts or paywalls. Hosting and development costs are supported by non-intrusive advertising (Google AdSense). If you spot a calculation bug, typo, or broken link, please email scicalcx@gmail.com or use the Feedback button on any page.',
   },
   contact: {
     badge: 'Communications',
@@ -37,12 +37,12 @@ export const enInfo: InfoPageContent = {
     subjectLabel: 'Inquiry Subject',
     messageLabel: 'Your Message',
     submitBtn: 'Send Inquiry to Support Team',
-    successNotice: 'Email client initialized! If your mail app did not open automatically, please send your message directly to support@scicalcx.com.',
+    successNotice: 'Email client initialized! If your mail app did not open automatically, please send your message directly to scicalcx@gmail.com.',
   },
   terms: {
     badge: 'Legal Agreements',
     heading: 'Terms & Conditions',
-    subheading: 'Last Updated: September 14, 2026. Review rules and policies for using SciCalcX online services.',
+    subheading: 'Last Updated: December 17, 2026. Review rules and policies for using SciCalcX online services.',
     sections: [
       { 
         title: '1. Acceptance of Terms', 
@@ -72,7 +72,7 @@ export const enInfo: InfoPageContent = {
       { 
         title: '4. Mathematical Accuracy & As-Is Disclaimer', 
         paragraphs: [
-          'SciCalcX implements rigorous mathematical algorithms (including Simpson\'s composite quadrature, central difference numerical derivatives, and Laplace matrix expansions) alongside precision normalization. However, all computational services are provided strictly on an "AS-IS" and "AS-AVAILABLE" basis without warranties of any kind.',
+          'SciCalcX is provided for educational use: results are for learning and may contain errors; verify important calculations. All computational services are provided strictly on an "AS-IS" and "AS-AVAILABLE" basis without warranties of any kind.',
           'Floating-point arithmetic on digital processors carries inherent approximation limits. SciCalcX must not be used as the sole calculation engine for mission-critical engineering, commercial aviation, medical diagnostics, structural safety design, or financial investment decisions where calculation discrepancies could cause physical, environmental, or financial harm.'
         ]
       },
@@ -99,7 +99,7 @@ export const enInfo: InfoPageContent = {
         title: '8. Modifications & Contact', 
         paragraphs: [
           'We reserve the right to revise these terms at any time. Material changes will be noted with an updated "Last Updated" timestamp at the top of this document.',
-          'Questions regarding these terms should be addressed to our legal and support team at support@scicalcx.com.'
+          'Questions regarding these terms should be addressed to scicalcx@gmail.com.'
         ]
       },
     ],
@@ -107,7 +107,7 @@ export const enInfo: InfoPageContent = {
   privacy: {
     badge: 'Legal & Compliance',
     heading: 'Privacy Policy',
-    subheading: 'Last Updated: September 14, 2026. Learn how SciCalcX handles computational privacy, cookies, and data transparency.',
+    subheading: 'Last Updated: December 17, 2026. Learn how SciCalcX handles computational privacy, cookies, and data transparency.',
     sections: [
       { 
         title: '1. Introduction & Scope', 
@@ -120,7 +120,10 @@ export const enInfo: InfoPageContent = {
         title: '2. Client-Side Mathematical Privacy', 
         paragraphs: [
           'The core mathematical tools on SciCalcX—including the Scientific Calculator, Matrix Calculator, Calculus Calculator, Graphing Calculator, Statistics Calculator, and Programmer Bitboard—perform their calculations locally in the browser where supported.',
-          'When you enter expressions like "sin(45)", define a 3x3 matrix, or compute standard deviation on a dataset, the mathematical evaluation is executed locally by your browser\'s JavaScript engine. Your mathematical formulas, variable values, and dataset entries are never sent to our servers, never stored in remote databases, and never inspected by third parties.'
+          'When you enter expressions like "sin(45)", define a 3x3 matrix, or compute standard deviation on a dataset, the mathematical evaluation is executed locally by your browser\'s JavaScript engine. Your mathematical formulas, variable values, and dataset entries are never sent to our servers, never stored in remote databases, and never inspected by third parties.',
+          'The currency converter loads exchange rates from a third-party service (ExchangeRate-API, with a backup provider). Your amount and selections are not sent; the provider can see your IP address as with any web request.',
+          'If you send feedback, your message, chosen category and rating, the page you were on, and basic device details (screen size, browser) are sent by email through Web3Forms. Your email address is only sent if you enter it.',
+          'The SciCalcX Quick Calc browser extension runs calculations locally on your device, collects no personal data, and stores only your last 5 results and cached currency rates in local browser storage. It sends no network requests except an optional public exchange-rate lookup when you open the Currency tab.'
         ]
       },
       { 
@@ -158,14 +161,14 @@ export const enInfo: InfoPageContent = {
           'SciCalcX uses standard web technologies to maintain site stability and support platform hosting:',
           '• Cloudflare: Uses technical security cookies and edge routing to prevent distributed denial-of-service (DDoS) attacks and ensure fast content delivery.',
           '• Google Analytics 4 (Measurement ID: G-XSYVYWTGTS): Collects aggregated, non-personally identifiable statistical traffic metrics (such as page views, device categories, and referrers) to help us understand which calculators are most useful and improve platform performance.',
-          '• Google AdSense: Third-party advertising vendors, including Google, use cookies to serve ads based on a user\'s prior visits to this website or other websites on the internet. Google\'s use of advertising cookies enables it and its partners to serve ads to our users based on their visits to our site and/or other sites on the internet.',
-          'Users may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com/) or by using the Network Advertising Initiative opt-out page (http://www.aboutads.info/choices/).'
+          '• Google AdSense: Third-party advertising vendors, including Google and its partners, use cookies to serve ads based on a user\'s prior visits to this website or other websites on the internet. You can review how Google uses information from partner sites at https://policies.google.com/technologies/partner-sites.',
+          '• Consent & Opt-Out Choices: On your first visit, you can choose Accept or Decline on the cookie consent banner. You may also opt out of personalized advertising at any time via Google Ads Settings (https://www.google.com/settings/ads) or http://www.aboutads.info/choices/.'
         ]
       },
       { 
         title: '7. Contact Inquiries & Direct Email', 
         paragraphs: [
-          'If you submit an inquiry through our Contact page or email us directly at support@scicalcx.com, your email address, name, and message content are used solely to reply to your inquiry, debug reported issues, and provide technical assistance. We do not add contact inquiries to marketing newsletters or sell email lists.'
+          'If you submit an inquiry through our Contact page or email us directly at scicalcx@gmail.com, your email address, name, and message content are used solely to reply to your inquiry, debug reported issues, and provide technical assistance. We do not add contact inquiries to marketing newsletters or sell email lists.'
         ]
       },
       { 
@@ -177,14 +180,14 @@ export const enInfo: InfoPageContent = {
       { 
         title: '9. Children\'s Online Privacy (COPPA)', 
         paragraphs: [
-          'SciCalcX is an educational mathematical calculator designed for students, educators, and professionals. We do not knowingly collect personal identifiable information from children under the age of 13. If you believe a child has provided personal information to us via email, please contact support@scicalcx.com for immediate deletion.'
+          'SciCalcX is an educational mathematical calculator designed for students, educators, and professionals. We do not knowingly collect personal identifiable information from children under the age of 13. If you believe a child has provided personal information to us via email, please contact scicalcx@gmail.com for immediate deletion.'
         ]
       },
       { 
         title: '10. International User Rights (GDPR & CCPA/CPRA)', 
         paragraphs: [
           'Depending on your geographic location, you may have statutory rights regarding personal data, including the right to access, rectify, or request deletion of data held about you. Because SciCalcX does not store user profiles, personal identifiers, or formulas, most operations can be deleted directly on your own device by clearing your browser cache and localStorage.',
-          'For any questions or privacy inquiries, contact our data protection team at support@scicalcx.com.'
+          'For any questions or data requests, contact scicalcx@gmail.com.'
         ]
       },
     ],
@@ -234,7 +237,7 @@ export const enInfo: InfoPageContent = {
         title: 'Error Reporting & Continuous Corrections',
         paragraphs: [
           'Science and mathematics thrive on verification. If you detect any error, ambiguity, or numerical flaw in our tools or articles, we welcome your bug report. We investigate submissions promptly and publish transparent fixes.',
-          'You can report errors directly by emailing support@scicalcx.com or by filing a public issue on our GitHub repository at github.com/RishabhDev817/scicalcx.'
+          'You can report errors or request corrections directly by emailing scicalcx@gmail.com or using the Feedback form on any page.'
         ]
       }
     ]

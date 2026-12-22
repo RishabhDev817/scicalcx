@@ -1,7 +1,7 @@
 ---
-title: "Sorting Algorithms in C++: Bubble Sort, Selection Sort, and Stability Analysis"
+title: "C++ Sorting: Bubble & Selection"
 seoTitle: "Sorting Algorithms in C++: Bubble, Selection & Stability"
-description: "Master foundational sorting algorithms in C++. Compare Bubble Sort and Selection Sort with step-by-step trace tables, inversion count analysis, stability proofs, and Big-O efficiency."
+description: "Compare Bubble Sort, Selection Sort, and Insertion Sort in C++ with code, step-by-step traces, stability, and Big-O analysis."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

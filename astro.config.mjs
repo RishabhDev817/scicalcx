@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import remarkDisplayMath from './src/plugins/remark-display-math.mjs';
 import rehypeKatex from 'rehype-katex';
+import { isIndexable } from './src/data/indexable.ts';
 import { readdirSync, readFileSync, appendFileSync } from 'node:fs';
 
 const LOCALES = ['es', 'ja', 'fr', 'de', 'nl', 'pt', 'ko', 'it'];
@@ -69,12 +70,16 @@ export default defineConfig({
       defaultColor: false,
     },
   },
-  integrations: [permanentSlashRedirects, sitemap({
-    serialize(item) {
-      const lastmod = blogLastmod.get(item.url);
-      return lastmod ? { ...item, lastmod } : item;
-    },
-  })],
+  integrations: [
+    permanentSlashRedirects,
+    sitemap({
+      filter: (page) => isIndexable(new URL(page).pathname),
+      serialize(item) {
+        const lastmod = blogLastmod.get(item.url);
+        return lastmod ? { ...item, lastmod } : item;
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

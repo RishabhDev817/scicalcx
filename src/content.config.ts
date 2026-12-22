@@ -12,6 +12,7 @@ const blogCollection = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     author: z.string().default('SciCalcX'),
+    reviewer: z.string().optional(),
     category: z.string().optional(),
     readTime: z.string().optional(),
     calculatorUrl: z.string().optional(),

@@ -1,7 +1,7 @@
 ---
-title: "Building a Scientific Calculator in C++: Operator Precedence, Parsing, and IEEE 754 Precision"
+title: "Building a Scientific Calculator in C++"
 seoTitle: "Build a Scientific Calculator in C++: Parsing & IEEE 754"
-description: "Build an extensible scientific calculator in C++. Learn mathematical domain validation, IEEE 754 floating-point precision, degree-to-radian conversions, and the Shunting-yard algorithm."
+description: "Build a C++ scientific calculator with Shunting-Yard parsing, operator precedence, and IEEE 754 precision. Includes full code and examples."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

@@ -5,22 +5,22 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-brand-black: #07080a;
-  --color-brand-gray-dark: #0d0e12;
-  --color-brand-gray-light: #13161c;
-  --color-brand-gray-hover: #1a1e27;
-  --color-brand-border: #1e222a;
-  --color-brand-border-hover: #2d3340;
-  --color-brand-border-strong: #3e4658;
+  --color-brand-black: #0f1319;
+  --color-brand-gray-dark: #151a22;
+  --color-brand-gray-light: #1b212b;
+  --color-brand-gray-hover: #232a36;
+  --color-brand-border: #2a3140;
+  --color-brand-border-hover: #384050;
+  --color-brand-border-strong: #4a5468;
   
   /* TradingView Precision Action Blue */
-  --color-brand-blue: #5b9cf6;
-  --color-brand-blue-hover: #3d88f4;
-  --color-brand-blue-neon: #60a5fa;
+  --color-brand-blue: #6aa8f7;
+  --color-brand-blue-hover: #4d94f2;
+  --color-brand-blue-neon: #7db4f8;
 
   /* Wolfram Computational Orange & Teal */
-  --color-brand-orange: #ff6c00;
-  --color-brand-orange-hover: #ff851a;
+  --color-brand-orange: #f0801f;
+  --color-brand-orange-hover: #f59640;
   --color-brand-teal: #2a7eb9;
   --color-brand-teal-hover: #3593d6;
 
@@ -31,14 +31,14 @@
   --color-brand-green-hover: #4ac087;
 
   /* Wolfram Atmospheric Depth */
-  --color-brand-surface-math: #0e1424;
-  --color-brand-surface-math-border: #1e2b48;
+  --color-brand-surface-math: #121a2b;
+  --color-brand-surface-math-border: #26334f;
   --color-brand-formula: #b0ccec;
 
   /* Text & Ink Tokens (High-Contrast Clear Hierarchy) */
-  --color-brand-text: #f8fafc;
-  --color-brand-text-muted: #cbd5e1;
-  --color-brand-text-dim: #94a3b8;
+  --color-brand-text: #e6eaf0;
+  --color-brand-text-muted: #b4bfce;
+  --color-brand-text-dim: #8d99ab;
 
   --font-sans: "Inter", "Geist", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, monospace;
@@ -71,28 +71,28 @@
 
 /* Light Mode overrides */
 html.light {
-  --color-brand-black: #ffffff;
-  --color-brand-gray-dark: #f8f9fa;
-  --color-brand-gray-light: #f1f3f5;
-  --color-brand-gray-hover: #e9ecef;
-  --color-brand-border: #dee2e6;
-  --color-brand-border-hover: #ced4da;
-  --color-brand-border-strong: #adb5bd;
-  --color-brand-blue: #1a73e8;
-  --color-brand-blue-hover: #1557b0;
-  --color-brand-blue-neon: #1a73e8;
-  --color-brand-orange: #e65100;
-  --color-brand-orange-hover: #bf4300;
+  --color-brand-black: #faf8f5;
+  --color-brand-gray-dark: #f3f0ea;
+  --color-brand-gray-light: #ece8e0;
+  --color-brand-gray-hover: #e4dfd5;
+  --color-brand-border: #d9d3c7;
+  --color-brand-border-hover: #c8c0b0;
+  --color-brand-border-strong: #a89f8d;
+  --color-brand-blue: #1a66d1;
+  --color-brand-blue-hover: #1456ae;
+  --color-brand-blue-neon: #1a66d1;
+  --color-brand-orange: #b54f08;
+  --color-brand-orange-hover: #9a4206;
   --color-brand-teal: #2a7eb9;
   --color-brand-teal-hover: #1557b0;
   --color-brand-red: #d32f2f;
   --color-brand-green: #2e7d32;
-  --color-brand-surface-math: #f0f4f8;
-  --color-brand-surface-math-border: #d0dbe5;
+  --color-brand-surface-math: #f1eee7;
+  --color-brand-surface-math-border: #d9d3c7;
   --color-brand-formula: #004085;
-  --color-brand-text: #0f141c;
-  --color-brand-text-muted: #495057;
-  --color-brand-text-dim: #6c757d;
+  --color-brand-text: #1f2430;
+  --color-brand-text-muted: #4a5160;
+  --color-brand-text-dim: #667085;
 }
 
 html.light ::-webkit-scrollbar-track {
@@ -221,4 +221,18 @@ html.light .token-paren-match {
 .hover-glow:hover {
   border-color: #2d3340;
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.04);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

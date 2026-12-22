@@ -6,6 +6,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { compilerContent } from '../../i18n/content/compilerContent';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 
 interface Props {
   lang?: SupportedLanguage;
@@ -41,7 +42,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
   <!-- Educational Reference Guide & Sandbox Architecture -->
   <div class="w-full max-w-6xl mx-auto mt-8 border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 sm:p-6 space-y-6 shadow-xl font-sans text-xs text-brand-text-muted leading-relaxed">
     <div class="border-b border-brand-border/40 pb-3">
-      <span class="text-brand-blue-neon font-mono text-[10px] uppercase tracking-wider block">{content.architectureBadge}</span>
+      <span class="text-brand-blue-neon font-mono text-xs uppercase tracking-wider block">{content.architectureBadge}</span>
       <h2 class="text-lg font-bold text-brand-text tracking-tight mt-0.5">{content.architectureHeading}</h2>
       <p class="text-xs text-brand-text-muted mt-1">{content.architectureSubheading}</p>
     </div>
@@ -82,7 +83,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     <!-- Developer Practice & Keystroke Accuracy Note -->
     <div class="pt-4 border-t border-brand-border/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
       <div class="space-y-0.5">
-        <span class="font-mono text-[10px] uppercase text-brand-blue-neon tracking-wide">Developer Fluency &amp; Syntax Practice</span>
+        <span class="font-mono text-xs uppercase text-brand-blue-neon tracking-wide">Developer Fluency &amp; Syntax Practice</span>
         <p class="text-brand-text-muted">
           Speed up coding throughput and build tactile muscle memory for semicolons, brackets, and keywords with developer-focused typing drills on <a href="https://typingbull.com" class="text-brand-blue-neon hover:underline font-medium">TypingBull</a>.
         </p>
@@ -93,5 +94,6 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
   <!-- Localized FAQ Accordion & JSON-LD Schema -->
   <div class="w-full max-w-6xl mx-auto">
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="compiler" lang={lang} />
   </div>
 </Layout>

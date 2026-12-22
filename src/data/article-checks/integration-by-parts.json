@@ -1,0 +1,5 @@
+[
+  { "expression": "(1*exp(1)-exp(1))-(0-exp(0))", "expected": 1 },
+  { "expression": "(exp(1)*1-exp(1))-(1*ln(1)-1)", "expected": 1 },
+  { "expression": "2*ln(2)-1", "expected": 0.3862943611198906 }
+]

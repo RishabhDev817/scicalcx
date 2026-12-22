@@ -1,7 +1,7 @@
 ---
-title: "Zeiger in C++: Speicherverwaltung, Zeigerarithmetik und Smart Pointer"
+title: "Zeiger in C++: Speicher & Smart Pointer"
 seoTitle: "Zeiger in C++: Speicher, Arithmetik & Smart Pointer"
-description: "Verstehen Sie Zeiger in C++ im Detail: Speicheradressen, Dereferenzierung, Stack vs. Heap, Zeigerarithmetik und moderne Smart Pointer (unique_ptr, shared_ptr)."
+description: "Verstehen Sie Zeiger in C++, Speicheradressen, Zeigerarithmetik und moderne Smart Pointer mit praxisnahen Codebeispielen."
 pubDate: 2026-07-22
 updatedDate: 2026-09-21
 author: "SciCalcX"

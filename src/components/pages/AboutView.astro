@@ -265,7 +265,7 @@ const extra = aboutExtras[lang] || aboutExtras.en;
   <div class="w-full max-w-3xl mx-auto space-y-8 font-sans">
     <!-- Page Header -->
     <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {content.badge}
       </div>
       <h1 class="text-3xl font-bold tracking-tight text-brand-text">
@@ -295,35 +295,27 @@ const extra = aboutExtras[lang] || aboutExtras.en;
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> {content.teamTitle}
       </h2>
       
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold text-brand-text">Rishabh Raj Mahato</span>
-            <span class="text-[10px] font-mono text-brand-blue-neon uppercase">{extra.teamRishabhRole}</span>
-          </div>
-          <p class="text-xs text-brand-text-muted leading-relaxed">
-            {extra.teamRishabhBio}
-          </p>
-          <div class="pt-2 border-t border-brand-border/40 font-mono text-[10px]">
-            <a href="https://github.com/RishabhDev817" target="_blank" rel="noopener noreferrer" class="text-brand-blue-neon hover:underline">
-              {extra.githubProfile}
-            </a>
-          </div>
+      <div class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-mono font-bold text-brand-text">Rishabh Raj and Riya Kumari</span>
         </div>
-
-        <div class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold text-brand-text">Riya</span>
-            <span class="text-[10px] font-mono text-emerald-400 uppercase">{extra.teamRiyaRole}</span>
-          </div>
-          <p class="text-xs text-brand-text-muted leading-relaxed">
-            {extra.teamRiyaBio}
-          </p>
-          <div class="pt-2 border-t border-brand-border/40 font-mono text-[10px] text-brand-text-dim">
-            {extra.curriculumLead}
-          </div>
+        <p class="text-sm text-brand-text-muted leading-relaxed">
+          SciCalcX is built and maintained by Rishabh and Riya, two student developers. We started it to give students free, clear tools for math, statistics, unit conversion and programming practice. We write the guides, test the calculators ourselves, and fix errors when readers report them. You can reach us through the Contact page.
+        </p>
+        <div class="pt-2 border-t border-brand-border/40 font-mono text-xs flex flex-wrap items-center gap-4">
+          <a href="mailto:scicalcx@gmail.com" class="text-brand-blue-neon hover:underline">scicalcx@gmail.com</a>
         </div>
       </div>
+    </div>
+
+    <!-- Funding & Error Reporting -->
+    <div class="border border-brand-border bg-brand-gray-dark/40 rounded-xl p-6 sm:p-8 space-y-3">
+      <h2 class="text-base font-semibold uppercase tracking-wider text-brand-text font-mono flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span> {content.architectureTitle}
+      </h2>
+      <p class="text-sm text-brand-text-muted leading-relaxed">
+        {content.architectureDesc}
+      </p>
     </div>
 
     <!-- Editorial & Numerical Calculation Standards -->
@@ -352,7 +344,7 @@ const extra = aboutExtras[lang] || aboutExtras.en;
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Scientific & Matrix -->
         <a href={translatePath('/matrix')} class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3 hover-glow transition-all block">
-          <div class="text-brand-blue-neon font-mono text-[10px] uppercase">{extra.cardScientificTag}</div>
+          <div class="text-brand-blue-neon font-mono text-xs uppercase">{extra.cardScientificTag}</div>
           <h3 class="text-sm font-semibold text-brand-text">
             {extra.cardScientificTitle}
           </h3>
@@ -363,7 +355,7 @@ const extra = aboutExtras[lang] || aboutExtras.en;
 
         <!-- Calculus & Graphing -->
         <a href={translatePath('/calculus')} class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3 hover-glow transition-all block">
-          <div class="text-brand-blue-neon font-mono text-[10px] uppercase">{extra.cardCalculusTag}</div>
+          <div class="text-brand-blue-neon font-mono text-xs uppercase">{extra.cardCalculusTag}</div>
           <h3 class="text-sm font-semibold text-brand-text">
             {extra.cardCalculusTitle}
           </h3>
@@ -374,7 +366,7 @@ const extra = aboutExtras[lang] || aboutExtras.en;
 
         <!-- Bitboard & Base-N -->
         <a href={translatePath('/programming')} class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3 hover-glow transition-all block">
-          <div class="text-brand-blue-neon font-mono text-[10px] uppercase">{extra.cardBitwiseTag}</div>
+          <div class="text-brand-blue-neon font-mono text-xs uppercase">{extra.cardBitwiseTag}</div>
           <h3 class="text-sm font-semibold text-brand-text">
             {extra.cardBitwiseTitle}
           </h3>
@@ -385,7 +377,7 @@ const extra = aboutExtras[lang] || aboutExtras.en;
 
         <!-- Code Tutor & Compiler -->
         <a href={translatePath('/compiler')} class="border border-brand-border bg-brand-gray-dark/30 rounded-xl p-5 space-y-3 hover-glow transition-all block">
-          <div class="text-amber-400 font-mono text-[10px] uppercase">{extra.cardCompilerTag}</div>
+          <div class="text-amber-400 font-mono text-xs uppercase">{extra.cardCompilerTag}</div>
           <h3 class="text-sm font-semibold text-brand-text">
             {extra.cardCompilerTitle}
           </h3>
@@ -404,7 +396,7 @@ const extra = aboutExtras[lang] || aboutExtras.en;
       <p class="text-xs text-brand-text-muted leading-relaxed">
         {content.architectureDesc}
       </p>
-      <div class="grid grid-cols-3 gap-3 pt-2 font-mono text-[10px] text-center">
+      <div class="grid grid-cols-3 gap-3 pt-2 font-mono text-xs text-center">
         <div class="border border-brand-border bg-brand-black p-2.5 rounded hover-glow transition-all">
           <span class="text-brand-blue-neon block font-bold">Astro 6.x</span>
           {extra.staticFramework}

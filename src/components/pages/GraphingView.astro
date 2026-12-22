@@ -5,6 +5,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import HandbookSection from '../HandbookSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import { getCalculatorPedagogy } from '../../data/calculatorData';
@@ -41,24 +42,16 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 >
   <div class="w-full max-w-6xl mx-auto space-y-6 flex flex-col h-full">
     <!-- Page Header -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('graphing.eyebrow')}
       </div>
       <h1 class="text-3xl font-bold tracking-tight text-brand-text">
         {t('graphing.heading')}<span class="text-brand-blue">.</span>
       </h1>
-      <p class="text-xs text-brand-text-muted">
+      <p class="text-sm sm:text-base text-brand-text-muted max-w-prose">
         {t('graphing.subheading')}
       </p>
-      <div class="text-xs sm:text-sm text-brand-text-muted leading-relaxed space-y-2 pt-2 border-t border-brand-border/30">
-        <p>
-          {t('graphing.intro.p1')}
-        </p>
-        <p>
-          {t('graphing.intro.p2')}
-        </p>
-      </div>
     </div>
 
     <!-- Layout Wrapper -->
@@ -73,35 +66,35 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         <div class="space-y-3 font-mono text-xs">
           <div class="flex flex-col gap-1.5">
             <div class="flex items-center justify-between">
-              <label for="func-f" class="text-brand-text-dim uppercase text-[9px] tracking-wider">f(x) (Precision Blue)</label>
+              <label for="func-f" class="text-brand-text-dim uppercase text-xs tracking-wider">f(x) (Precision Blue)</label>
               <span class="w-2.5 h-2.5 rounded-full bg-brand-blue shadow-[0_0_6px_rgba(91,156,246,0.5)]"></span>
             </div>
             <input 
               type="text" 
               id="func-f" 
               placeholder="e.g. x^2" 
-              class="w-full bg-brand-black border border-brand-border rounded px-3 py-2 text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-blue"
+              class="w-full bg-brand-black border border-brand-border rounded px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-blue"
               value="x^2 - 4"
             />
           </div>
 
           <div class="flex flex-col gap-1.5">
             <div class="flex items-center justify-between">
-              <label for="func-g" class="text-brand-text-dim uppercase text-[9px] tracking-wider">g(x) (Computational Orange)</label>
+              <label for="func-g" class="text-brand-text-dim uppercase text-xs tracking-wider">g(x) (Computational Orange)</label>
               <span class="w-2.5 h-2.5 rounded-full bg-brand-orange shadow-[0_0_6px_rgba(255,108,0,0.5)]"></span>
             </div>
             <input 
               type="text" 
               id="func-g" 
               placeholder="e.g. sin(x)" 
-              class="w-full bg-brand-black border border-brand-border rounded px-3 py-2 text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange"
+              class="w-full bg-brand-black border border-brand-border rounded px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange"
               value="2*sin(x)"
             />
           </div>
 
           <button 
             id="btn-plot"
-            class="w-full h-10 rounded-lg bg-brand-orange text-brand-black font-bold hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
+            class="w-full h-10 rounded-lg bg-brand-orange text-brand-black light:text-white font-medium hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
           >
             Plot Functions
           </button>
@@ -109,8 +102,8 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
         <!-- Preset Curves Selector -->
         <div class="space-y-2 pt-2">
-          <span class="text-brand-text-dim font-mono text-[9px] uppercase tracking-wider block">Quick Presets</span>
-          <div class="grid grid-cols-2 gap-2 font-mono text-[10px]">
+          <span class="text-brand-text-dim font-mono text-xs uppercase tracking-wider block">Quick Presets</span>
+          <div class="grid grid-cols-2 gap-2 font-mono text-xs">
             <button class="preset-btn keycap-tactile text-brand-text-muted hover:text-brand-text rounded py-1.5 px-2 cursor-pointer transition-all" data-f="x^2" data-g="2*x">Parabola / Line</button>
             <button class="preset-btn keycap-tactile text-brand-text-muted hover:text-brand-text rounded py-1.5 px-2 cursor-pointer transition-all" data-f="x^3 - 3*x" data-g="x">Cubic Curves</button>
             <button class="preset-btn keycap-tactile text-brand-text-muted hover:text-brand-text rounded py-1.5 px-2 cursor-pointer transition-all" data-f="sin(x)" data-g="cos(x)">Trig Waves</button>
@@ -127,7 +120,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           <!-- Precision HUD Toolbar -->
           <div class="flex flex-wrap items-center justify-between gap-2 p-2 bg-brand-black/60 border border-brand-border/60 rounded-lg text-xs font-mono">
             <div class="flex items-center gap-1.5 sm:gap-2">
-              <span class="text-brand-text-dim text-[10px] hidden sm:inline uppercase tracking-wider">NAV:</span>
+              <span class="text-brand-text-dim text-xs hidden sm:inline uppercase tracking-wider">NAV:</span>
               <button 
                 id="btn-zoom-in" 
                 type="button" 
@@ -168,7 +161,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3">
-              <span id="bounds-readout" class="text-[10px] text-brand-text-dim hidden md:inline font-mono tracking-tight">
+              <span id="bounds-readout" class="text-xs text-brand-text-dim hidden md:inline font-mono tracking-tight">
                 X: [-10.0, 10.0]  Y: [-6.0, 6.0]
               </span>
               <button 
@@ -196,7 +189,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             <!-- Floating Mouse Coordinate / Math Readout overlay -->
             <div 
               id="coord-overlay" 
-              class="absolute hidden bg-brand-black/95 border border-brand-border rounded px-3 py-2 text-[10px] font-mono text-brand-text shadow-2xl backdrop-blur pointer-events-none space-y-1 z-10"
+              class="absolute hidden bg-brand-black/95 border border-brand-border rounded px-3 py-2 text-xs font-mono text-brand-text shadow-2xl backdrop-blur pointer-events-none space-y-1 z-10"
             >
               <!-- Populated dynamically by mousemove -->
             </div>
@@ -211,15 +204,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
                 f(x) Function Analytics
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <span class="text-brand-text-dim text-[10px]">Y-INTERCEPT:</span>
+                <span class="text-brand-text-dim text-xs">Y-INTERCEPT:</span>
                 <span id="f-y-intercept" class="col-span-2 text-brand-text font-bold text-right">-4</span>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <span class="text-brand-text-dim text-[10px]">X-INTERCEPTS:</span>
+                <span class="text-brand-text-dim text-xs">X-INTERCEPTS:</span>
                 <span id="f-x-intercepts" class="col-span-2 text-brand-blue-neon font-bold text-right">-2.0, 2.0</span>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <span class="text-brand-text-dim text-[10px]">EXTREMA:</span>
+                <span class="text-brand-text-dim text-xs">EXTREMA:</span>
                 <span id="f-extrema" class="col-span-2 text-brand-blue font-bold text-right">(0.0, -4.0) Min</span>
               </div>
             </div>
@@ -231,15 +224,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
                 g(x) Function Analytics
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <span class="text-brand-text-dim text-[10px]">Y-INTERCEPT:</span>
+                <span class="text-brand-text-dim text-xs">Y-INTERCEPT:</span>
                 <span id="g-y-intercept" class="col-span-2 text-brand-text font-bold text-right">0</span>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <span class="text-brand-text-dim text-[10px]">X-INTERCEPTS:</span>
+                <span class="text-brand-text-dim text-xs">X-INTERCEPTS:</span>
                 <span id="g-x-intercepts" class="col-span-2 text-brand-orange font-bold text-right">-3.14, 0.0, 3.14</span>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <span class="text-brand-text-dim text-[10px]">EXTREMA:</span>
+                <span class="text-brand-text-dim text-xs">EXTREMA:</span>
                 <span id="g-extrema" class="col-span-2 text-brand-orange font-bold text-right">(-1.57, -2.0) Min, (1.57, 2.0) Max</span>
               </div>
             </div>
@@ -249,6 +242,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     </div>
 
     <!-- Localized Technical Handbook -->
+    <section class="text-sm sm:text-base text-brand-text-muted leading-relaxed space-y-2 max-w-prose border-t border-brand-border/30 pt-4">
+      <p>
+        {t('graphing.intro.p1')}
+      </p>
+      <p>
+        {t('graphing.intro.p2')}
+      </p>
+    </section>
+
     <HandbookSection handbook={handbook} lang={lang} />
 
     <!-- Comprehensive Educational Pedagogy & Architecture -->
@@ -256,6 +258,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="graphing" lang={lang} />
   </div>
 
   <script>
@@ -451,14 +454,21 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       return step;
     }
 
+    function getThemeColors() {
+      const styles = getComputedStyle(document.documentElement);
+      return {
+        gridColor: styles.getPropertyValue('--color-brand-border').trim() || '#2a3140',
+        axisColor: styles.getPropertyValue('--color-brand-border-strong').trim() || '#4a5468',
+        textColor: styles.getPropertyValue('--color-brand-text-dim').trim() || '#8d99ab',
+        blue: styles.getPropertyValue('--color-brand-blue').trim() || '#6aa8f7',
+        orange: styles.getPropertyValue('--color-brand-orange').trim() || '#f0801f',
+      };
+    }
+
     function drawGrid() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Light/Dark Theme colors check (TradingView coordinate precision)
-      const isLight = document.documentElement.classList.contains('light');
-      const gridColor = isLight ? '#dee2e6' : '#141720';
-      const axisColor = isLight ? '#adb5bd' : '#242938';
-      const textColor = isLight ? '#495057' : '#8890a0';
+      const { gridColor, axisColor, textColor } = getThemeColors();
 
       ctx.lineWidth = 1;
       ctx.strokeStyle = gridColor;
@@ -565,8 +575,9 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     function renderScene() {
       drawGrid();
-      if (rpnF) plotCurve(rpnF, '#5B9CF6'); // TradingView Precision Blue
-      if (rpnG) plotCurve(rpnG, '#FF6C00'); // Wolfram Computational Orange
+      const { blue, orange } = getThemeColors();
+      if (rpnF) plotCurve(rpnF, blue); // TradingView Precision Blue
+      if (rpnG) plotCurve(rpnG, orange); // Wolfram Computational Orange
     }
 
     // Parse and plot formula values
@@ -745,7 +756,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       const mathX = toMathX(px);
       const mathY = toMathY(py);
 
-      let overlayHtml = `<div class="font-bold text-brand-blue-neon uppercase text-[9px] border-b border-brand-border/30 pb-1 mb-1">Grid Cursor</div>`;
+      let overlayHtml = `<div class="font-bold text-brand-blue-neon uppercase text-xs border-b border-brand-border/30 pb-1 mb-1">Grid Cursor</div>`;
       overlayHtml += `<div>X: ${mathX.toFixed(3)}</div>`;
       overlayHtml += `<div>Y: ${mathY.toFixed(3)}</div>`;
 
@@ -757,15 +768,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         if (rpnF) {
           const tInfoF = drawTangent(rpnF, mathX, '#A78BFA'); // Raycast Purple
           if (tInfoF) {
-            overlayHtml += `<div class="mt-1.5 pt-1.5 border-t border-brand-border/20 text-[#A78BFA] font-bold text-[10px]">f'(x) = ${tInfoF.slope.toFixed(3)}</div>`;
-            overlayHtml += `<div class="text-[9px] text-[#A78BFA]/90">y = ${tInfoF.slope.toFixed(2)}x ${tInfoF.intercept >= 0 ? '+' : '-'} ${Math.abs(tInfoF.intercept).toFixed(2)}</div>`;
+            overlayHtml += `<div class="mt-1.5 pt-1.5 border-t border-brand-border/20 text-[#A78BFA] font-bold text-xs">f'(x) = ${tInfoF.slope.toFixed(3)}</div>`;
+            overlayHtml += `<div class="text-xs text-[#A78BFA]/90">y = ${tInfoF.slope.toFixed(2)}x ${tInfoF.intercept >= 0 ? '+' : '-'} ${Math.abs(tInfoF.intercept).toFixed(2)}</div>`;
           }
         }
         if (rpnG) {
           const tInfoG = drawTangent(rpnG, mathX, '#FF9933'); // Warm Amber-Orange
           if (tInfoG) {
-            overlayHtml += `<div class="mt-1 pt-1 border-t border-brand-border/20 text-brand-orange font-bold text-[10px]">g'(x) = ${tInfoG.slope.toFixed(3)}</div>`;
-            overlayHtml += `<div class="text-[9px] text-brand-orange/90">y = ${tInfoG.slope.toFixed(2)}x ${tInfoG.intercept >= 0 ? '+' : '-'} ${Math.abs(tInfoG.intercept).toFixed(2)}</div>`;
+            overlayHtml += `<div class="mt-1 pt-1 border-t border-brand-border/20 text-brand-orange font-bold text-xs">g'(x) = ${tInfoG.slope.toFixed(3)}</div>`;
+            overlayHtml += `<div class="text-xs text-brand-orange/90">y = ${tInfoG.slope.toFixed(2)}x ${tInfoG.intercept >= 0 ? '+' : '-'} ${Math.abs(tInfoG.intercept).toFixed(2)}</div>`;
           }
         }
       } else {
@@ -779,7 +790,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             
             if (!isNaN(yF) && isFinite(yF)) {
               overlayHtml += `<div class="mt-1.5 pt-1.5 border-t border-brand-border/20 text-brand-blue font-bold">f(x): ${yF.toFixed(3)}</div>`;
-              overlayHtml += `<div class="text-[9px] text-brand-text-dim">Slope: ${slopeF.toFixed(3)}</div>`;
+              overlayHtml += `<div class="text-xs text-brand-text-dim">Slope: ${slopeF.toFixed(3)}</div>`;
             }
           } catch(err){}
         }
@@ -793,7 +804,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
             if (!isNaN(yG) && isFinite(yG)) {
               overlayHtml += `<div class="mt-1 pt-1 border-t border-brand-border/20 text-brand-orange font-bold">g(x): ${yG.toFixed(3)}</div>`;
-              overlayHtml += `<div class="text-[9px] text-brand-text-dim">Slope: ${slopeG.toFixed(3)}</div>`;
+              overlayHtml += `<div class="text-xs text-brand-text-dim">Slope: ${slopeG.toFixed(3)}</div>`;
             }
           } catch(err){}
         }
@@ -811,7 +822,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       // Guide lines
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = '#3e3e3e';
+      ctx.strokeStyle = getThemeColors().axisColor;
       
       // vertical crosshair
       ctx.beginPath();
@@ -832,6 +843,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       coordOverlay.classList.add('hidden');
       renderScene();
     });
+
+    new MutationObserver(() => {
+      renderScene();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     // Zoom logic
     function zoom(factor: number, centerX?: number, centerY?: number) {
@@ -902,6 +917,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
       updateBoundsReadout();
       renderScene();
     });
+
+    new MutationObserver(() => {
+      renderScene();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     window.addEventListener('mouseup', () => {
       if (isPanning) {
@@ -990,7 +1009,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
       // Draw subtle watermark branding
       ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fillStyle = getThemeColors().textColor;
       ctx.font = '12px monospace';
       ctx.textAlign = 'right';
       ctx.fillText('SciCalcX.com • Precision Graph Engine', canvas.width - 16, canvas.height - 16);
@@ -1033,6 +1052,21 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     window.addEventListener('theme-changed', () => {
       compileFunctions();
     });
+
+    const graphParams = new URLSearchParams(window.location.search);
+    const paramD = graphParams.get('d');
+    if (typeof paramD === 'string') {
+      if (paramD.length > 0 && paramD.length <= 200 && /^[a-zA-Z0-9+\-*/^()., ]+$/.test(paramD)) {
+        try {
+          parse(tokenize(paramD));
+          inputF.value = paramD;
+        } catch {
+          // Ignore unparseable expression
+        }
+      }
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl || '/graphing/');
+    }
 
     // Initial load
     compileFunctions();

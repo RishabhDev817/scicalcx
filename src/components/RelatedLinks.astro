@@ -1,0 +1,145 @@
+---
+import { useTranslations, useTranslatedPath } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  topic?: string;
+  lang?: SupportedLanguage;
+  showTools?: boolean;
+  showArticles?: boolean;
+}
+
+const {
+  topic = 'scientific',
+  lang = 'en',
+  showTools = true,
+  showArticles = true,
+} = Astro.props;
+
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const ALL_TOOLS = [
+  { id: 'scientific', href: '/', label: t('nav.scientific') },
+  { id: 'calculus', href: '/calculus', label: t('nav.calculus') },
+  { id: 'graphing', href: '/graphing', label: t('nav.graphing') },
+  { id: 'matrix', href: '/matrix', label: t('nav.matrix') },
+  { id: 'statistics', href: '/statistics', label: t('nav.statistics') },
+  { id: 'programming', href: '/programming', label: t('nav.programming') },
+  { id: 'converter', href: '/converter', label: t('nav.converter') },
+  { id: 'compiler', href: '/compiler', label: t('nav.compiler') },
+];
+
+const TOPIC_TOOLS: Record<string, string[]> = {
+  scientific: ['calculus', 'graphing', 'matrix', 'converter'],
+  calculus: ['graphing', 'scientific', 'matrix', 'statistics'],
+  graphing: ['calculus', 'scientific', 'matrix', 'statistics'],
+  matrix: ['calculus', 'graphing', 'scientific', 'statistics'],
+  statistics: ['scientific', 'matrix', 'graphing', 'converter'],
+  programming: ['compiler', 'scientific', 'converter', 'matrix'],
+  converter: ['scientific', 'statistics', 'calculus', 'programming'],
+  compiler: ['programming', 'scientific', 'matrix', 'statistics'],
+};
+
+const TOPIC_ARTICLES: Record<string, { slug: string; title: string }[]> = {
+  calculus: [
+    { slug: '/blog/derivative-rules', title: 'Derivative Rules & Applications' },
+    { slug: '/blog/how-to-differentiate-polynomials', title: 'How to Differentiate Polynomials' },
+    { slug: '/blog/how-to-integrate-basic-functions', title: 'How to Integrate Basic Functions' },
+  ],
+  graphing: [
+    { slug: '/blog/quadratic-formula', title: 'Solving Quadratic Equations' },
+    { slug: '/blog/derivative-rules', title: 'Derivative Rules & Applications' },
+    { slug: '/blog/how-to-differentiate-polynomials', title: 'How to Differentiate Polynomials' },
+  ],
+  matrix: [
+    { slug: '/blog/how-to-find-matrix-determinant-and-inverse', title: 'Matrix Determinant and Inverse' },
+    { slug: '/blog/matrix-multiplication', title: 'Matrix Multiplication Explained' },
+    { slug: '/blog/time-complexity', title: 'Algorithm Time Complexity' },
+  ],
+  statistics: [
+    { slug: '/blog/how-to-calculate-standard-deviation', title: 'How to Calculate Standard Deviation' },
+    { slug: '/blog/standard-deviation', title: 'Understanding Standard Deviation' },
+    { slug: '/blog/python-biomechanics', title: 'Python Data Analysis Basics' },
+  ],
+  programming: [
+    { slug: '/blog/cpp-basics', title: 'C++ Fundamentals Guide' },
+    { slug: '/blog/pointers-cpp', title: 'Pointers in C++' },
+    { slug: '/blog/linked-lists-arrays', title: 'Linked Lists vs Arrays' },
+    { slug: '/blog/sorting-cpp', title: 'Sorting Algorithms in C++' },
+  ],
+  compiler: [
+    { slug: '/blog/calculator-cpp', title: 'Building a Calculator in C++' },
+    { slug: '/blog/debug-cpp', title: 'Debugging C++ Programs' },
+    { slug: '/blog/pointers-cpp', title: 'Pointers in C++' },
+    { slug: '/blog/sorting-cpp', title: 'Sorting Algorithms in C++' },
+  ],
+  scientific: [
+    { slug: '/blog/quadratic-formula', title: 'Solving Quadratic Equations' },
+    { slug: '/blog/how-to-differentiate-polynomials', title: 'How to Differentiate Polynomials' },
+    { slug: '/blog/how-to-calculate-standard-deviation', title: 'How to Calculate Standard Deviation' },
+  ],
+  converter: [
+    { slug: '/blog/how-to-calculate-standard-deviation', title: 'How to Calculate Standard Deviation' },
+    { slug: '/blog/quadratic-formula', title: 'Solving Quadratic Equations' },
+    { slug: '/blog/python-biomechanics', title: 'Python Data Analysis Basics' },
+  ],
+};
+
+const normTopic = topic.toLowerCase();
+const matchedKey =
+  normTopic.includes('calc') || normTopic.includes('deriv') || normTopic.includes('integ') ? 'calculus' :
+  normTopic.includes('matrix') || normTopic.includes('linear') ? 'matrix' :
+  normTopic.includes('stat') || normTopic.includes('data') ? 'statistics' :
+  normTopic.includes('c++') || normTopic.includes('code') || normTopic.includes('algo') || normTopic.includes('comp') ? 'compiler' :
+  normTopic in TOPIC_TOOLS ? normTopic : 'scientific';
+
+const toolIds = TOPIC_TOOLS[matchedKey] || TOPIC_TOOLS.scientific;
+const relatedTools = toolIds
+  .map((id) => ALL_TOOLS.find((tool) => tool.id === id))
+  .filter((x): x is (typeof ALL_TOOLS)[number] => Boolean(x))
+  .slice(0, 4);
+
+const relatedArticles = (TOPIC_ARTICLES[matchedKey] || TOPIC_ARTICLES.scientific).slice(0, 3);
+---
+
+<aside aria-label="Related links" class="w-full max-w-4xl mx-auto mt-8 pt-6 border-t border-brand-border/50 grid grid-cols-1 md:grid-cols-2 gap-6">
+  {showTools && (
+    <div class="space-y-3">
+      <h2 class="text-xs font-mono uppercase tracking-wider text-brand-text-muted font-semibold">
+        Related Tools
+      </h2>
+      <ul class="grid grid-cols-2 gap-2 text-xs font-mono">
+        {relatedTools.map((tool) => (
+          <li>
+            <a
+              href={translatePath(tool.href)}
+              class="block px-3 py-2 rounded-lg border border-brand-border bg-brand-gray-dark/40 text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-colors truncate"
+            >
+              {tool.label} &rarr;
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+  {showArticles && (
+    <div class="space-y-3">
+      <h2 class="text-xs font-mono uppercase tracking-wider text-brand-text-muted font-semibold">
+        {t('blog.relatedArticles')}
+      </h2>
+      <ul class="space-y-2 text-xs">
+        {relatedArticles.map((art) => (
+          <li>
+            <a
+              href={translatePath(art.slug)}
+              class="block px-3 py-2 rounded-lg border border-brand-border bg-brand-gray-dark/40 text-brand-blue-neon hover:text-brand-text hover:border-brand-blue transition-colors truncate"
+            >
+              {art.title} &rarr;
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</aside>

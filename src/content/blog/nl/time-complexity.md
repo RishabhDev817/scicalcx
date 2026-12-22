@@ -1,6 +1,6 @@
 ---
-title: "Tijdcomplexiteit Uitgelegd: De Big-O Notatie voor Beginners"
-description: "Begrijp algoritmische efficiëntie. Bereken de Big-O looptijdcomplexiteit met praktische C++ codevoorbeelden."
+title: "Tijdcomplexiteit en Big-O Notatie"
+description: "Leer de Big-O notatie voor beginners en analyseer hoe snel algoritmen schalen bij grotere invoer met voorbeelden."
 pubDate: "2026-07-22"
 author: "SciCalcX"
 updatedDate: "2026-09-21"

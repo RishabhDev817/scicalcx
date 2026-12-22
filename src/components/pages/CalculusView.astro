@@ -5,6 +5,7 @@ import type { SupportedLanguage } from '../../i18n/ui';
 import { getFaqs } from '../../i18n/content/faq';
 import { getHandbook } from '../../i18n/content/handbooks';
 import FaqSection from '../FaqSection.astro';
+import ToolLearningSection from '../ToolLearningSection.astro';
 import HandbookSection from '../HandbookSection.astro';
 import CalculatorPedagogy from '../CalculatorPedagogy.astro';
 import { getCalculatorPedagogy } from '../../data/calculatorData';
@@ -41,24 +42,16 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 >
   <div class="w-full max-w-4xl mx-auto space-y-6">
     <!-- Page Header -->
-    <div class="text-center md:text-left space-y-1.5 border-b border-brand-border/60 pb-4">
-      <div class="text-[10px] font-mono uppercase tracking-widest text-brand-blue-neon">
+    <div class="text-left space-y-1.5 border-b border-brand-border/60 pb-4">
+      <div class="text-xs font-mono uppercase tracking-widest text-brand-blue-neon">
         {t('calculus.eyebrow')}
       </div>
       <h1 class="text-3xl font-bold tracking-tight text-brand-text">
         {t('calculus.heading')}<span class="text-brand-blue">.</span>
       </h1>
-      <p class="text-xs text-brand-text-muted">
+      <p class="text-sm sm:text-base text-brand-text-muted max-w-prose">
         {t('calculus.subheading')}
       </p>
-      <div class="text-xs sm:text-sm text-brand-text-muted leading-relaxed space-y-2 pt-2 border-t border-brand-border/30">
-        <p>
-          {t('calculus.intro.p1')}
-        </p>
-        <p>
-          {t('calculus.intro.p2')}
-        </p>
-      </div>
     </div>
 
     <!-- Interface Grid -->
@@ -74,41 +67,42 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
               <span class="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(255,108,0,0.6)]"></span>
               Symbolic & Numerical Derivative (d/dx)
             </h2>
-            <div class="flex border border-brand-border/60 rounded overflow-hidden text-[10px] font-mono">
+            <div class="flex border border-brand-border/60 rounded overflow-hidden text-xs font-mono">
               <button id="btn-deriv-order-1" type="button" aria-label="First order derivative" class="px-2.5 py-1 bg-brand-orange text-brand-black font-bold cursor-pointer transition-colors">f'(x)</button>
               <button id="btn-deriv-order-2" type="button" aria-label="Second order derivative" class="px-2.5 py-1 bg-brand-gray-light text-brand-text-muted hover:text-brand-text cursor-pointer border-l border-brand-border/60 transition-colors">f''(x)</button>
             </div>
           </div>
 
           <div class="space-y-3 font-mono text-xs">
+            <!-- Quick Presets -->
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              <span class="text-brand-text-dim text-xs uppercase tracking-wider self-center mr-1">Examples:</span>
+              <button type="button" aria-label="Example: 4*x^3 - 5*x^2 + 2*x - 7" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="4*x^3 - 5*x^2 + 2*x - 7">4x³ - 5x² + 2x - 7</button>
+              <button type="button" aria-label="Example: 3x^2 + 2sin(x)" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="3x^2 + 2sin(x)">3x² + 2sin(x)</button>
+              <button type="button" aria-label="Example: 2e^x + ln(x)" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="2e^x + ln(x)">2eˣ + ln(x)</button>
+              <button type="button" aria-label="Example: x^-2 + 1/x" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="x^-2 + 1/x">x⁻² + 1/x</button>
+            </div>
+
             <div class="flex flex-col gap-1.5">
-              <label for="diff-expr" class="text-brand-text-dim uppercase text-[10px]">Function Expression f(x)</label>
+              <label for="diff-expr" class="text-brand-text-dim uppercase text-xs">Function Expression f(x)</label>
               <input 
                 type="text" 
                 id="diff-expr" 
                 placeholder="e.g. 4*x^3 - 5*x^2 + 2*x - 7" 
-                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/30"
+                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/30"
                 value="4*x^3 - 5*x^2 + 2*x - 7"
               />
-            </div>
-
-            <!-- Quick Presets -->
-            <div class="flex flex-wrap gap-1.5 pt-0.5">
-              <span class="text-brand-text-dim text-[9px] uppercase tracking-wider self-center mr-1">Presets:</span>
-              <button type="button" aria-label="Preset cubic polynomial" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-[10px] text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="3*x^4 - 2*x^2 + 5">3x⁴ - 2x² + 5</button>
-              <button type="button" aria-label="Preset cubic minus linear" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-[10px] text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="x^3 - 3*x">x³ - 3x</button>
-              <button type="button" aria-label="Preset trigonometric sine" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-[10px] text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="sin(x)">sin(x)</button>
-              <button type="button" aria-label="Preset exponential" class="preset-diff-btn keycap-tactile px-2.5 py-1 rounded text-[10px] text-brand-text-muted hover:text-brand-text hover:border-brand-orange transition-all cursor-pointer" data-expr="e^x">eˣ</button>
+              <p class="text-xs text-brand-text-dim">{t('calculus.supportNote')}</p>
             </div>
 
             <!-- Optional Point Evaluation -->
             <div class="flex flex-col gap-1.5">
-              <label for="diff-eval-x" class="text-brand-text-dim uppercase text-[10px]">Evaluate Slope at Point x₀ (Optional)</label>
+              <label for="diff-eval-x" class="text-brand-text-dim uppercase text-xs">Evaluate Slope at Point x₀ (Optional)</label>
               <input 
                 type="number" 
                 id="diff-eval-x" 
                 placeholder="e.g. 2" 
-                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange"
+                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange"
                 value="2"
                 step="any"
               />
@@ -118,7 +112,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
               id="btn-differentiate"
               type="button"
               aria-label="Differentiate function"
-              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black font-bold hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
+              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black light:text-white font-medium hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
             >
               Differentiate Function
             </button>
@@ -126,8 +120,8 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
             <!-- Result Banner -->
             <div class="mt-3 pt-3 border-t border-brand-border/40 flex flex-col gap-1.5 bg-brand-black/60 p-3 rounded-lg border border-brand-border/60">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] text-brand-text-dim uppercase tracking-wider font-bold">Derivative Result</span>
-                <span id="diff-eval-badge" class="text-[10px] text-brand-blue-neon font-mono">Slope at x₀ = 2: 30</span>
+                <span class="text-xs text-brand-text-dim uppercase tracking-wider font-bold">Derivative Result</span>
+                <span id="diff-eval-badge" class="text-xs text-brand-blue-neon font-mono">Slope at x₀ = 2: 30</span>
               </div>
               <div id="diff-result-katex" class="text-sm sm:text-base font-bold font-mono text-brand-formula break-all py-1 overflow-x-auto math-step-formula">
                 <!-- KaTeX rendered formula -->
@@ -151,38 +145,39 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           </div>
 
           <div class="space-y-3 font-mono text-xs">
+            <!-- Quick Presets -->
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              <span class="text-brand-text-dim text-xs uppercase tracking-wider self-center mr-1">Examples:</span>
+              <button type="button" aria-label="Example: 3*x^2 + 2*x - 1" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="3*x^2 + 2*x - 1">3x² + 2x - 1</button>
+              <button type="button" aria-label="Example: 2cos(x) + 1/x" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="2cos(x) + 1/x">2cos(x) + 1/x</button>
+              <button type="button" aria-label="Example: e^x + sin(x)" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="e^x + sin(x)">eˣ + sin(x)</button>
+              <button type="button" aria-label="Example: x^3 - 4x" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-xs text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="x^3 - 4x">x³ - 4x</button>
+            </div>
+
             <div class="flex flex-col gap-1.5">
-              <label for="indef-expr" class="text-brand-text-dim uppercase text-[10px]">Polynomial / Function f(x)</label>
+              <label for="indef-expr" class="text-brand-text-dim uppercase text-xs">Polynomial / Function f(x)</label>
               <input 
                 type="text" 
                 id="indef-expr" 
                 placeholder="e.g. 3*x^2 + 2*x - 1" 
-                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/30"
+                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/30"
                 value="3*x^2 + 2*x - 1"
               />
-            </div>
-
-            <!-- Quick Presets -->
-            <div class="flex flex-wrap gap-1.5 pt-0.5">
-              <span class="text-brand-text-dim text-[9px] uppercase tracking-wider self-center mr-1">Presets:</span>
-              <button type="button" aria-label="Preset polynomial 3x squared" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-[10px] text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="3*x^2 + 2*x - 1">3x² + 2x - 1</button>
-              <button type="button" aria-label="Preset cubic polynomial" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-[10px] text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="4*x^3 - 6*x">4x³ - 6x</button>
-              <button type="button" aria-label="Preset trigonometric cosine" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-[10px] text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="cos(x)">cos(x)</button>
-              <button type="button" aria-label="Preset reciprocal 1 over x" class="preset-integ-btn keycap-tactile px-2.5 py-1 rounded text-[10px] text-brand-text-muted hover:text-brand-text hover:border-brand-blue transition-all cursor-pointer" data-expr="1/x">1/x</button>
+              <p class="text-xs text-brand-text-dim">{t('calculus.supportNote')}</p>
             </div>
 
             <button 
               id="btn-integrate-indefinite"
               type="button"
               aria-label="Calculate indefinite antiderivative"
-              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black font-bold hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
+              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black light:text-white font-medium hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
             >
               Find Anti-Derivative
             </button>
             
             <!-- Result Banner -->
             <div class="mt-3 pt-3 border-t border-brand-border/40 flex flex-col gap-1.5 bg-brand-black/60 p-3 rounded-lg border border-brand-border/60">
-              <span class="text-[10px] text-brand-text-dim uppercase tracking-wider font-bold">Anti-Derivative F(x)</span>
+              <span class="text-xs text-brand-text-dim uppercase tracking-wider font-bold">Anti-Derivative F(x)</span>
               <div id="indefinite-result-katex" class="text-sm sm:text-base font-bold font-mono text-brand-formula break-all py-1 overflow-x-auto math-step-formula">
                 <!-- KaTeX rendered formula -->
               </div>
@@ -207,32 +202,32 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           </h2>
           <div class="space-y-3 font-mono text-xs">
             <div class="flex flex-col gap-1.5">
-              <label for="def-expr" class="text-brand-text-dim uppercase text-[10px]">Integrand f(x)</label>
+              <label for="def-expr" class="text-brand-text-dim uppercase text-xs">Integrand f(x)</label>
               <input 
                 type="text" 
                 id="def-expr" 
                 placeholder="e.g. x^2, sin(x), e^x" 
-                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/30"
+                class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text placeholder-brand-text-dim focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/30"
                 value="x^2"
               />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div class="flex flex-col gap-1.5">
-                <label for="def-limit-a" class="text-brand-text-dim uppercase text-[10px]">Lower Limit (a)</label>
+                <label for="def-limit-a" class="text-brand-text-dim uppercase text-xs">Lower Limit (a)</label>
                 <input 
                   type="number" 
                   id="def-limit-a" 
-                  class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-brand-text focus:outline-none focus:border-brand-orange"
+                  class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text focus:outline-none focus:border-brand-orange"
                   value="0"
                   step="any"
                 />
               </div>
               <div class="flex flex-col gap-1.5">
-                <label for="def-limit-b" class="text-brand-text-dim uppercase text-[10px]">Upper Limit (b)</label>
+                <label for="def-limit-b" class="text-brand-text-dim uppercase text-xs">Upper Limit (b)</label>
                 <input 
                   type="number" 
                   id="def-limit-b" 
-                  class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-brand-text focus:outline-none focus:border-brand-orange"
+                  class="w-full bg-brand-black border border-brand-border rounded-lg px-3 py-2 text-base sm:text-sm text-brand-text focus:outline-none focus:border-brand-orange"
                   value="3"
                   step="any"
                 />
@@ -242,13 +237,13 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
               id="btn-integrate-definite"
               type="button"
               aria-label="Calculate bounded area"
-              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black font-bold hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
+              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black light:text-white font-medium hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
             >
               Calculate Definite Area
             </button>
             
             <div class="mt-3 pt-3 border-t border-brand-border/40 flex justify-between items-center bg-brand-black/60 p-3 rounded-lg border border-brand-border/60">
-              <span class="text-[10px] text-brand-text-dim uppercase tracking-wider font-bold">Bounded Area Result</span>
+              <span class="text-xs text-brand-text-dim uppercase tracking-wider font-bold">Bounded Area Result</span>
               <div id="definite-result-katex" class="text-lg font-bold font-mono text-brand-orange">9</div>
             </div>
 
@@ -266,7 +261,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
               <span class="w-2 h-2 rounded-full bg-brand-blue shadow-[0_0_8px_rgba(91,156,246,0.6)]"></span>
               Polynomial & Algebraic Root Solver
             </h2>
-            <div class="flex border border-brand-border rounded overflow-hidden text-[10px] font-mono">
+            <div class="flex border border-brand-border rounded overflow-hidden text-xs font-mono">
               <button id="btn-deg-2" type="button" aria-label="Quadratic degree solver" class="px-2.5 py-1 bg-brand-gray-light text-brand-text font-medium cursor-pointer transition-colors">Quadratic (x²)</button>
               <button id="btn-deg-3" type="button" aria-label="Cubic degree solver" class="px-2.5 py-1 text-brand-text-muted hover:text-brand-text hover:bg-brand-gray-hover/50 cursor-pointer border-l border-brand-border transition-colors">Cubic (x³)</button>
             </div>
@@ -281,14 +276,14 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
               id="btn-solve-roots"
               type="button"
               aria-label="Solve equation roots"
-              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black font-bold hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
+              class="w-full h-10 rounded-lg bg-brand-orange text-brand-black light:text-white font-medium hover:bg-brand-orange-hover hover:shadow-[0_0_12px_rgba(255,108,0,0.35)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center text-sm"
             >
               Solve Equation Roots
             </button>
 
             <!-- Calculated Roots Output Panel -->
             <div class="border border-brand-border bg-brand-black/60 rounded-lg p-3.5 space-y-3">
-              <div class="text-[10px] text-brand-text-dim uppercase tracking-wider border-b border-brand-border/40 pb-1">
+              <div class="text-xs text-brand-text-dim uppercase tracking-wider border-b border-brand-border/40 pb-1">
                 Equation Form
               </div>
               <div id="equation-display" class="text-sm font-bold text-brand-text tracking-wide overflow-x-auto py-0.5 math-step-formula">
@@ -300,7 +295,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
                 <!-- Populated with discriminant formula -->
               </div>
 
-              <div class="text-[10px] text-brand-text-dim uppercase tracking-wider pt-1 border-b border-brand-border/40 pb-1">
+              <div class="text-xs text-brand-text-dim uppercase tracking-wider pt-1 border-b border-brand-border/40 pb-1">
                 Calculated Roots
               </div>
               <div id="roots-output" class="space-y-2">
@@ -313,6 +308,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
     </div>
 
     <!-- Localized Technical Handbook -->
+    <section class="text-sm sm:text-base text-brand-text-muted leading-relaxed space-y-2 max-w-prose border-t border-brand-border/30 pt-4">
+      <p>
+        {t('calculus.intro.p1')}
+      </p>
+      <p>
+        {t('calculus.intro.p2')}
+      </p>
+    </section>
+
     <HandbookSection handbook={handbook} lang={lang} />
 
     <!-- Comprehensive Educational Pedagogy & Architecture -->
@@ -320,6 +324,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     <!-- FAQ Accordion Section & JSON-LD -->
     <FaqSection faqs={faqs} heading={faqHeadingMap[lang]} />
+    <ToolLearningSection tool="calculus" lang={lang} />
   </div>
 
   <style>
@@ -708,10 +713,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           stepHtml += `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Step 1: Differentiation Rules
                 </span>
-                <span class="text-[9px] text-brand-text-dim">Linearity & Power Rules</span>
+                <span class="text-xs text-brand-text-dim">Linearity & Power Rules</span>
               </div>
               <div class="text-[11px] text-brand-text-muted leading-relaxed">
                 Apply linearity principle: differentiate each component term individually and sum the rates of change.
@@ -722,15 +727,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           stepHtml += `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Step 2: Term-by-Term Derivation
                 </span>
-                <span class="text-[9px] text-brand-text-dim">${order1.terms.length} terms analyzed</span>
+                <span class="text-xs text-brand-text-dim">${order1.terms.length} terms analyzed</span>
               </div>
               <div class="space-y-1.5 text-xs font-mono">
                 ${order1.terms.map((t) => `
                   <div class="flex items-center justify-between py-1 border-b border-brand-border/20 last:border-b-0">
-                    <span class="text-brand-text-dim text-[10px]">${t.ruleName}:</span>
+                    <span class="text-brand-text-dim text-xs">${t.ruleName}:</span>
                     <span class="text-brand-blue-neon font-semibold text-right">${t.stepExplanation}</span>
                   </div>
                 `).join('')}
@@ -741,7 +746,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           stepHtml += `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Step 3: Combined Form
                 </span>
               </div>
@@ -758,10 +763,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           stepHtml += `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Step 1: First Derivative f'(x)
                 </span>
-                <span class="text-[9px] text-brand-text-dim">Intermediate Order</span>
+                <span class="text-xs text-brand-text-dim">Intermediate Order</span>
               </div>
               <div class="text-xs text-brand-text font-mono">
                 Differentiating $f(x)$ yields: <span class="text-brand-blue-neon font-bold">f'(x) = ${order1.combinedLatex}</span>
@@ -770,15 +775,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Step 2: Second Derivative f''(x) = d/dx[f'(x)]
                 </span>
-                <span class="text-[9px] text-brand-text-dim">Order 2</span>
+                <span class="text-xs text-brand-text-dim">Order 2</span>
               </div>
               <div class="space-y-1.5 text-xs font-mono">
                 ${order2.terms.map(t => `
                   <div class="flex items-center justify-between py-1 border-b border-brand-border/20 last:border-b-0">
-                    <span class="text-brand-text-dim text-[10px]">${t.ruleName}:</span>
+                    <span class="text-brand-text-dim text-xs">${t.ruleName}:</span>
                     <span class="text-brand-orange font-semibold text-right">${t.stepExplanation}</span>
                   </div>
                 `).join('')}
@@ -787,7 +792,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
               <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-                <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                   Step 3: Curvature & Inflection Form
                 </span>
               </div>
@@ -841,7 +846,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           renderKaTeX('F(x) = -\\cos(x) + C', outputKatex, true);
           stepsContainer.innerHTML = `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Trigonometric Antiderivative</span>
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Trigonometric Antiderivative</span>
               <div class="text-xs text-brand-text font-mono pt-1">Standard integral: $\\int \\sin(x) dx = -\\cos(x) + C$</div>
             </div>
           `;
@@ -851,7 +856,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           renderKaTeX('F(x) = \\sin(x) + C', outputKatex, true);
           stepsContainer.innerHTML = `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Trigonometric Antiderivative</span>
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Trigonometric Antiderivative</span>
               <div class="text-xs text-brand-text font-mono pt-1">Standard integral: $\\int \\cos(x) dx = \\sin(x) + C$</div>
             </div>
           `;
@@ -861,7 +866,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           renderKaTeX('F(x) = e^x + C', outputKatex, true);
           stepsContainer.innerHTML = `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Exponential Antiderivative</span>
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Exponential Antiderivative</span>
               <div class="text-xs text-brand-text font-mono pt-1">Standard integral: $\\int e^x dx = e^x + C$</div>
             </div>
           `;
@@ -871,7 +876,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
           renderKaTeX('F(x) = \\ln|x| + C', outputKatex, true);
           stepsContainer.innerHTML = `
             <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Reciprocal Antiderivative</span>
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">Reciprocal Antiderivative</span>
               <div class="text-xs text-brand-text font-mono pt-1">Standard integral: $\\int x^{-1} dx = \\ln|x| + C$</div>
             </div>
           `;
@@ -975,10 +980,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         let stepHtml = `
           <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
             <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                 Step 1: Linearity Decomposition
               </span>
-              <span class="text-[9px] text-brand-text-dim">Sum Rule</span>
+              <span class="text-xs text-brand-text-dim">Sum Rule</span>
             </div>
             <div class="text-[11px] text-brand-text-muted leading-relaxed">
               Integrate each component term individually: $\\int [u \\pm v] dx = \\int u dx \\pm \\int v dx$.
@@ -987,15 +992,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
           <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
             <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                 Step 2: Reverse Power Integration
               </span>
-              <span class="text-[9px] text-brand-text-dim">${integratedTerms.length} terms</span>
+              <span class="text-xs text-brand-text-dim">${integratedTerms.length} terms</span>
             </div>
             <div class="space-y-1.5 text-xs font-mono">
               ${integratedTerms.map(t => `
                 <div class="flex items-center justify-between py-1 border-b border-brand-border/20 last:border-b-0">
-                  <span class="text-brand-text-dim text-[10px]">${t.ruleName}:</span>
+                  <span class="text-brand-text-dim text-xs">${t.ruleName}:</span>
                   <span class="text-brand-blue-neon font-semibold text-right">${t.stepLatex}</span>
                 </div>
               `).join('')}
@@ -1004,7 +1009,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
           <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
             <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                 Step 3: Arbitrary Constant (+ C)
               </span>
             </div>
@@ -1054,10 +1059,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         stepsContainer.innerHTML = `
           <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-2">
             <div class="flex items-center justify-between border-b border-brand-border/30 pb-1.5">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                 Step 1: Domain & Discretization
               </span>
-              <span class="text-[9px] text-brand-text-dim">n = 1,000 subintervals</span>
+              <span class="text-xs text-brand-text-dim">n = 1,000 subintervals</span>
             </div>
             <div class="text-[11px] text-brand-text-muted leading-relaxed">
               Integration interval $[a, b] = [${limitA}, ${limitB}]$, step size $h = \\frac{b-a}{n} = \\frac{${limitB}-${limitA}}{1000} = ${cleanResult(h)}$.
@@ -1066,7 +1071,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
           <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
             <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                 Step 2: Boundary Ordinates
               </span>
             </div>
@@ -1078,7 +1083,7 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
           <div class="border border-brand-surface-math-border/90 bg-brand-black/50 rounded-lg p-3 space-y-1.5">
             <div class="flex items-center justify-between border-b border-brand-border/30 pb-1">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded font-semibold">
                 Step 3: Simpson Parabolic Summation
               </span>
             </div>
@@ -1119,15 +1124,15 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         coeffInputs.innerHTML = `
           <div class="grid grid-cols-3 gap-2">
             <div class="flex flex-col gap-1">
-              <label for="coeff-a" class="text-brand-text-dim text-[9px]">A (x²)</label>
+              <label for="coeff-a" class="text-brand-text-dim text-xs">A (x²)</label>
               <input type="number" id="coeff-a" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="1"/>
             </div>
             <div class="flex flex-col gap-1">
-              <label for="coeff-b" class="text-brand-text-dim text-[9px]">B (x)</label>
+              <label for="coeff-b" class="text-brand-text-dim text-xs">B (x)</label>
               <input type="number" id="coeff-b" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="-5"/>
             </div>
             <div class="flex flex-col gap-1">
-              <label for="coeff-c" class="text-brand-text-dim text-[9px]">C (const)</label>
+              <label for="coeff-c" class="text-brand-text-dim text-xs">C (const)</label>
               <input type="number" id="coeff-c" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="6"/>
             </div>
           </div>
@@ -1140,19 +1145,19 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
         coeffInputs.innerHTML = `
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div class="flex flex-col gap-1">
-              <label for="coeff-a" class="text-brand-text-dim text-[9px]">A (x³)</label>
+              <label for="coeff-a" class="text-brand-text-dim text-xs">A (x³)</label>
               <input type="number" id="coeff-a" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="1"/>
             </div>
             <div class="flex flex-col gap-1">
-              <label for="coeff-b" class="text-brand-text-dim text-[9px]">B (x²)</label>
+              <label for="coeff-b" class="text-brand-text-dim text-xs">B (x²)</label>
               <input type="number" id="coeff-b" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="-6"/>
             </div>
             <div class="flex flex-col gap-1">
-              <label for="coeff-a_c" class="text-brand-text-dim text-[9px]">C (x)</label>
+              <label for="coeff-a_c" class="text-brand-text-dim text-xs">C (x)</label>
               <input type="number" id="coeff-a_c" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="11"/>
             </div>
             <div class="flex flex-col gap-1">
-              <label for="coeff-d" class="text-brand-text-dim text-[9px]">D (const)</label>
+              <label for="coeff-d" class="text-brand-text-dim text-xs">D (const)</label>
               <input type="number" id="coeff-d" class="w-full bg-brand-black border border-brand-border rounded px-2 py-1 text-brand-text text-xs focus:outline-none focus:border-brand-blue" value="-6"/>
             </div>
           </div>
@@ -1216,10 +1221,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
         discriminantStep.innerHTML = `
           <div class="flex items-center justify-between border-b border-brand-border/20 pb-1">
-            <span class="text-brand-text-dim text-[10px] font-mono">DISCRIMINANT (Δ = b² - 4ac):</span>
+            <span class="text-brand-text-dim text-xs font-mono">DISCRIMINANT (Δ = b² - 4ac):</span>
             <span class="font-mono font-bold text-brand-text">${cleanResult(disc)}</span>
           </div>
-          <div class="text-[10px] font-mono pt-0.5 flex items-center justify-between">
+          <div class="text-xs font-mono pt-0.5 flex items-center justify-between">
             <span class="text-brand-text-dim">Root Nature:</span>
             ${discBadge}
           </div>
@@ -1286,10 +1291,10 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
         discriminantStep.innerHTML = `
           <div class="flex items-center justify-between border-b border-brand-border/20 pb-1">
-            <span class="text-brand-text-dim text-[10px] font-mono">CARDANO DISCRIMINANT:</span>
+            <span class="text-brand-text-dim text-xs font-mono">CARDANO DISCRIMINANT:</span>
             <span class="font-mono font-bold text-brand-text">${cleanResult(discriminant)}</span>
           </div>
-          <div class="text-[10px] font-mono pt-0.5 flex items-center justify-between">
+          <div class="text-xs font-mono pt-0.5 flex items-center justify-between">
             <span class="text-brand-text-dim">Tschirnhaus Shift:</span>
             <span class="text-brand-blue-neon font-mono">${cleanResult(shift)}</span>
           </div>
@@ -1354,6 +1359,31 @@ const faqHeadingMap: Record<SupportedLanguage, string> = {
 
     // Initial setups
     setupSolverUI(2);
+
+    const calcParams = new URLSearchParams(window.location.search);
+    const paramDiff = calcParams.get('d');
+    const paramInteg = calcParams.get('i');
+    const safeExprPattern = /^[a-zA-Z0-9+\-*/^().,; ]+$/;
+    let hadCalcParam = false;
+
+    if (typeof paramDiff === 'string') {
+      hadCalcParam = true;
+      if (paramDiff.length > 0 && paramDiff.length <= 200 && safeExprPattern.test(paramDiff)) {
+        diffExprInput.value = paramDiff;
+      }
+    }
+    if (typeof paramInteg === 'string') {
+      hadCalcParam = true;
+      const indefInput = document.getElementById('indef-expr') as HTMLInputElement | null;
+      if (indefInput && paramInteg.length > 0 && paramInteg.length <= 200 && safeExprPattern.test(paramInteg)) {
+        indefInput.value = paramInteg;
+      }
+    }
+    if (hadCalcParam) {
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl || '/calculus/');
+    }
+
     differentiateFunction();
     integrateIndefinite();
     integrateDefinite();
