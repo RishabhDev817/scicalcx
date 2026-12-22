@@ -48,7 +48,9 @@ let failures = 0;
 
 for (const file of files) {
   const raw = fs.readFileSync(path.join(BLOG_DIR, file), 'utf8');
-  const { fm, body } = parseFrontmatter(raw);
+  const { fm, body: fullBody } = parseFrontmatter(raw);
+  // Diagram markup is not prose.
+  const body = fullBody.replace(/<figure[\s\S]*?<\/figure>/g, '');
   const isNew = (fm.pubDate || '') >= '2026-12-18';
 
   const words = body.replace(/```[\s\S]*?```/g, ' ').trim().split(/\s+/).filter(Boolean);

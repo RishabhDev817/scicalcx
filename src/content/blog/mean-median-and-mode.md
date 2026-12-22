@@ -2,13 +2,13 @@
 title: "Mean, Median, and Mode: How to Calculate Each"
 description: "Learn how to compute mean, median, and mode step by step, and see when outliers or skewed data make each average mislead."
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Statistics"
 readTime: "7 min read"
 calculatorUrl: "/statistics"
 calculatorLabel: "SciCalcX Statistics Suite"
-related: ["how-to-calculate-standard-deviation", "standard-deviation", "what-is-a-z-score"]
+related: ["standard-deviation", "what-is-a-z-score", "python-biomechanics"]
 tags: ["Statistics", "Mean", "Median", "Mode", "Descriptive Statistics"]
 ---
 
@@ -49,6 +49,8 @@ Find the mean, median, and mode of: $6, 4, 8, 4, 3$.
 2. **Mean**: $\frac{3 + 4 + 4 + 6 + 8}{5} = \frac{25}{5} = 5$.
 3. **Median**: Position $\frac{5 + 1}{2} = 3$, which is $4$.
 4. **Mode**: $4$ appears twice while $3$, $6$, and $8$ appear once, so the mode is $4$.
+
+<figure class="my-6 text-brand-text"><svg viewBox="0 0 400 170" class="w-full max-w-md mx-auto" role="img" aria-label="Dot plot of 3, 4, 4, 6 and 8 with the median and mode at 4 and the mean at 5"><line x1="15.0" y1="110.0" x2="385.0" y2="110.0" stroke="var(--color-brand-text-dim)" stroke-width="1.5"/><text x="20" y="130" text-anchor="middle" fill="currentColor" font-size="13">2</text><text x="71.4" y="130" text-anchor="middle" fill="currentColor" font-size="13">3</text><text x="122.8" y="130" text-anchor="middle" fill="currentColor" font-size="13">4</text><text x="174.2" y="130" text-anchor="middle" fill="currentColor" font-size="13">5</text><text x="225.6" y="130" text-anchor="middle" fill="currentColor" font-size="13">6</text><text x="277" y="130" text-anchor="middle" fill="currentColor" font-size="13">7</text><text x="328.4" y="130" text-anchor="middle" fill="currentColor" font-size="13">8</text><text x="379.8" y="130" text-anchor="middle" fill="currentColor" font-size="13">9</text><circle cx="71.4" cy="97.0" r="8" fill="var(--color-brand-blue)"/><circle cx="122.8" cy="97.0" r="8" fill="var(--color-brand-blue)"/><circle cx="122.8" cy="77.0" r="8" fill="var(--color-brand-blue)"/><circle cx="225.6" cy="97.0" r="8" fill="var(--color-brand-blue)"/><circle cx="328.4" cy="97.0" r="8" fill="var(--color-brand-blue)"/><line x1="122.8" y1="60.0" x2="122.8" y2="36.0" stroke="var(--color-brand-blue)" stroke-width="2"/><text x="122.8" y="28" text-anchor="middle" fill="var(--color-brand-blue)" font-size="12">median = mode = 4</text><line x1="174.2" y1="110.0" x2="174.2" y2="62.0" stroke="var(--color-brand-orange)" stroke-width="2" stroke-dasharray="4 4"/><text x="180.2" y="58" text-anchor="start" fill="var(--color-brand-orange)" font-size="12">mean = 5</text><text x="200" y="155" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="12">value</text></svg><figcaption class="mt-2 text-center text-xs text-brand-text-muted">The high value 8 pulls the mean to the right of the median and mode.</figcaption></figure>
 
 ### Example 2: Even-sized dataset with no unique mode
 
@@ -137,4 +139,10 @@ Yes. A dataset with two tied highest-frequency values is called bimodal (for exa
 **When is the mode the only usable average?**
 For categorical data like shirt sizes or favorite colors, you cannot add or sort categories numerically, so the mode is the only meaningful measure of center.
 
-**Related links:** [How to Calculate Standard Deviation](/blog/how-to-calculate-standard-deviation/) · [What Is a Z-Score?](/blog/what-is-a-z-score/) · [Understanding Standard Deviation](/blog/standard-deviation/)
+## References and further reading
+
+* **OpenStax Introductory Statistics** — [Measures of the Center of the Data (Section 2.5)](https://openstax.org/books/introductory-statistics/pages/2-5-measures-of-the-center-of-the-data): Textbook treatment with exercises.
+* **NIST/SEMATECH e-Handbook of Statistical Methods** — [Measures of Location](https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm): How the mean and median behave for different data.
+* **Wolfram MathWorld** — [Mode](https://mathworld.wolfram.com/Mode.html): Definition of the mode.
+
+**Related links:** [What Is a Z-Score?](/blog/what-is-a-z-score/) · [How to Calculate Standard Deviation](/blog/standard-deviation/)

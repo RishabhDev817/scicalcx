@@ -2,7 +2,7 @@
 title: "How to Solve a System of Two Equations"
 description: "Learn substitution and elimination to solve two-variable linear systems step by step, handle no-solution cases, and check answers."
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Algebra"
 readTime: "7 min read"
@@ -49,6 +49,8 @@ $$3x + (2x - 1) = 14 \implies 5x - 1 = 14 \implies 5x = 15 \implies x = 3$$
 
 2. Plug $x = 3$ back into $y = 2x - 1$: $y = 2(3) - 1 = 5$.
 3. Check both equations: $5 = 2(3) - 1$ and $3(3) + 5 = 14$. Solution: $(3, 5)$.
+
+<figure class="my-6 text-brand-text"><svg viewBox="0 0 400 250" class="w-full max-w-md mx-auto" role="img" aria-label="Lines y equals 2x minus 1 and 3x plus y equals 14 crossing at the point (3, 5)"><line x1="20.0" y1="210.0" x2="390.0" y2="210.0" stroke="var(--color-brand-text-dim)" stroke-width="1.5"/><line x1="60.0" y1="10.0" x2="60.0" y2="235.0" stroke="var(--color-brand-text-dim)" stroke-width="1.5"/><text x="116" y="226" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="11">1</text><text x="172" y="226" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="11">2</text><text x="228" y="226" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="11">3</text><text x="284" y="226" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="11">4</text><text x="340" y="226" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="11">5</text><text x="52" y="166" text-anchor="end" fill="var(--color-brand-text-dim)" font-size="11">2</text><text x="52" y="118" text-anchor="end" fill="var(--color-brand-text-dim)" font-size="11">4</text><text x="52" y="70" text-anchor="end" fill="var(--color-brand-text-dim)" font-size="11">6</text><text x="52" y="22" text-anchor="end" fill="var(--color-brand-text-dim)" font-size="11">8</text><line x1="60.0" y1="234.0" x2="312.0" y2="18.0" stroke="var(--color-brand-blue)" stroke-width="2.5"/><line x1="172.0" y1="18.0" x2="340.0" y2="234.0" stroke="var(--color-brand-orange)" stroke-width="2.5"/><circle cx="228.0" cy="90.0" r="5" fill="currentColor"/><text x="240" y="94" text-anchor="start" fill="currentColor" font-size="13">(3, 5)</text><text x="318" y="22" text-anchor="start" fill="var(--color-brand-blue)" font-size="12">y = 2x − 1</text><text x="166" y="22" text-anchor="end" fill="var(--color-brand-orange)" font-size="12">3x + y = 14</text></svg><figcaption class="mt-2 text-center text-xs text-brand-text-muted">The solution (3, 5) is the point where both lines cross.</figcaption></figure>
 
 ### Example 2: Elimination by scaling both equations
 
@@ -140,5 +142,10 @@ Writing $Ax = b$ lets you compute $x = A^{-1} b$ whenever $\det(A) \neq 0$.
 
 **Can I check a system graphically?**
 Yes. Rewrite both equations as $y = mx + b$ and plot them on the [Graphing Calculator](/graphing/) to see where the lines cross.
+
+## References and further reading
+
+* **OpenStax College Algebra 2e** — [Systems of Linear Equations: Two Variables (Section 7.1)](https://openstax.org/books/college-algebra-2e/pages/7-1-systems-of-linear-equations-two-variables): Graphing, substitution and elimination.
+* **Wolfram MathWorld** — [Cramer's Rule](https://mathworld.wolfram.com/CramersRule.html): A determinant-based alternative.
 
 **Related links:** [Inverse of a 2x2 and 3x3 Matrix](/blog/inverse-of-2x2-and-3x3-matrix/) · [Determinant of a 3x3 Matrix](/blog/determinant-of-3x3-matrix/) · [Completing the Square](/blog/completing-the-square/)

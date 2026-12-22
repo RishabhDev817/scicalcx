@@ -2,7 +2,7 @@
 title: "Integration by Parts: When and How to Use It"
 description: "Learn the integration by parts formula, how to choose u and dv with LIATE, and solve four worked examples with practice problems."
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Calculus"
 readTime: "7 min read"
@@ -166,5 +166,11 @@ For integrals like $\int e^x \sin(x)\,dx$, applying parts twice reproduces $-\in
 
 **Is $dx$ always part of $dv$?**
 Yes. Every differential $dv$ includes $dx$ so that integrating $dv$ produces $v$.
+
+## References and further reading
+
+* **OpenStax Calculus Volume 2** — [Integration by Parts (Section 3.1)](https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts): Textbook treatment with exercises.
+* **NIST Digital Library of Mathematical Functions** — [Calculus of One Variable (Section 1.4)](https://dlmf.nist.gov/1.4): Formal statement of integration by parts.
+* **Wolfram MathWorld** — [Integration by Parts](https://mathworld.wolfram.com/IntegrationbyParts.html): Derivation and repeated application.
 
 **Related links:** [How to Integrate Basic Functions](/blog/how-to-integrate-basic-functions/) · [Chain Rule Explained](/blog/chain-rule-explained/) · [Graphing Calculator](/graphing/)

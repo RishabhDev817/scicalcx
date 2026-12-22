@@ -4,3 +4,9 @@
 
 # Naver Search Advisor ownership file (Workers would strip .html with a 307)
 /naver752e2849953802fbe78b2fe48438cefd.html /naver-site-verification.txt 200
+
+# Overlapping guides merged
+/blog/how-to-calculate-standard-deviation /blog/standard-deviation/ 301
+/blog/how-to-calculate-standard-deviation/ /blog/standard-deviation/ 301
+/blog/how-to-find-matrix-determinant-and-inverse /blog/inverse-of-2x2-and-3x3-matrix/ 301
+/blog/how-to-find-matrix-determinant-and-inverse/ /blog/inverse-of-2x2-and-3x3-matrix/ 301

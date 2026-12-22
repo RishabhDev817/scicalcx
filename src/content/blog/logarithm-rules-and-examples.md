@@ -2,7 +2,7 @@
 title: "Logarithm Rules with Worked Examples"
 description: "Learn the product, quotient, power, and change-of-base logarithm rules with clear proofs, worked examples, and practice problems."
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Algebra"
 readTime: "7 min read"
@@ -156,5 +156,11 @@ Yes. Both $\frac{\log(x)}{\log(b)}$ and $\frac{\ln(x)}{\ln(b)}$ produce the exac
 
 **Why is $\log(0)$ undefined?**
 There is no real exponent $y$ such that $10^y = 0$, since positive bases raised to any real power remain strictly positive.
+
+## References and further reading
+
+* **OpenStax College Algebra 2e** — [Logarithmic Properties (Section 6.5)](https://openstax.org/books/college-algebra-2e/pages/6-5-logarithmic-properties): Product, quotient, power and change-of-base rules.
+* **NIST Digital Library of Mathematical Functions** — [Identities (Section 4.8)](https://dlmf.nist.gov/4.8): Reference identities for logarithms and exponentials.
+* **Wolfram MathWorld** — [Logarithm](https://mathworld.wolfram.com/Logarithm.html): Definition and properties.
 
 **Related links:** [Scientific Calculator](/) · [Completing the Square](/blog/completing-the-square/) · [Chain Rule Explained](/blog/chain-rule-explained/)

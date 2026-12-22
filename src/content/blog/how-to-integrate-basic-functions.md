@@ -2,6 +2,7 @@
 title: "How to Integrate Basic Functions"
 description: "Integrate powers of x, sin(x), cos(x), e^x, and 1/x with the +C constant using the reverse power rule and worked examples."
 pubDate: 2026-12-16
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Calculus & Analysis"
 readTime: "5 min read"
@@ -108,3 +109,10 @@ Because differentiation and integration undo each other, you never have to guess
 Load the first example directly into the step-by-step antiderivative solver and experiment with $\sin(x)$, $\cos(x)$, $e^x$, and $\frac{1}{x}$:
 
 <a href="/calculus/?i=3x%5E2%2B2x-1" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-blue text-white font-mono text-xs font-bold hover:opacity-90 transition-opacity no-underline">Try 3x^2 + 2x - 1 in the Integral Solver →</a>
+
+---
+
+## References and further reading
+
+* **OpenStax Calculus Volume 1** — [Antiderivatives (Section 4.10)](https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives): Explains indefinite integrals and the constant of integration.
+* **Wolfram MathWorld** — [Indefinite Integral](https://mathworld.wolfram.com/IndefiniteIntegral.html): Definition and notation.

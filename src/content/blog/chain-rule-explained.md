@@ -2,7 +2,7 @@
 title: "How to Use the Chain Rule with 5 Worked Examples"
 description: "Learn how to differentiate composite functions using the chain rule. Follow five worked examples, avoid common mistakes, and test your skills with practice."
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Calculus"
 readTime: "7 min read"
@@ -169,5 +169,11 @@ Yes. For a product where one factor is composite, such as $x \cdot e^{3x}$, star
 
 **Why does $\frac{d}{dx}(e^{kx})$ equal $k e^{kx}$?**
 Because $e^u$ is its own derivative, the outer derivative leaves $e^{kx}$ unchanged and the inner derivative of $kx$ contributes the constant factor $k$.
+
+## References and further reading
+
+* **OpenStax Calculus Volume 1** — [The Chain Rule (Section 3.6)](https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule): Textbook treatment with exercises.
+* **NIST Digital Library of Mathematical Functions** — [Calculus of One Variable (Section 1.4)](https://dlmf.nist.gov/1.4): Formal statement of the chain rule.
+* **Wolfram MathWorld** — [Chain Rule](https://mathworld.wolfram.com/ChainRule.html): Definition and related forms.
 
 **Related links:** [Derivative Rules Guide](/blog/derivative-rules/) · [How to Differentiate Polynomials](/blog/how-to-differentiate-polynomials/) · [Integration by Parts](/blog/integration-by-parts/)
