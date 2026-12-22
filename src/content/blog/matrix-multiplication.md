@@ -3,7 +3,7 @@ title: "Matrix Multiplication Explained"
 seoTitle: "Matrix Multiplication Rules: Dimensions, Steps & Examples"
 description: "Learn matrix multiplication dimension rules, dot-product steps, non-commutativity, and worked 2x2 and 3x3 examples."
 pubDate: 2026-07-26
-updatedDate: 2026-09-21
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Linear Algebra"
 readTime: "10 min read"
@@ -76,6 +76,8 @@ $$C = \begin{pmatrix} C_{11} & C_{12} \\ C_{21} & C_{22} \end{pmatrix}$$
 Multiply Row 1 of $A$ $[2, 3]$ by Column 1 of $B$ $\begin{pmatrix} 5 \\ 7 \end{pmatrix}$:
 
 $$C_{11} = (2 \times 5) + (3 \times 7) = 10 + 21 = 31$$
+
+<figure class="my-6 text-brand-text"><svg viewBox="0 0 400 130" class="w-full max-w-md mx-auto" role="img" aria-label="Row 1 of A, which is 2 and 3, combined with column 1 of B, which is 5 and 7, to give entry 31 in the product"><rect x="38" y="28" width="70" height="28" rx="6" fill="var(--color-brand-blue)" fill-opacity="0.18"/><rect x="172" y="26" width="30" height="60" rx="6" fill="var(--color-brand-orange)" fill-opacity="0.18"/><rect x="298" y="28" width="32" height="28" rx="6" fill="var(--color-brand-blue)" fill-opacity="0.18"/><path d="M 39 20 H 33 V 90 H 39 M 107 20 H 113 V 90 H 107" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="55" y="48" text-anchor="middle" fill="var(--color-brand-blue)" font-size="16" font-weight="700">2</text><text x="91" y="48" text-anchor="middle" fill="var(--color-brand-blue)" font-size="16" font-weight="700">3</text><text x="55" y="78" text-anchor="middle" fill="currentColor" font-size="16">1</text><text x="91" y="78" text-anchor="middle" fill="currentColor" font-size="16">4</text><text x="139" y="60" text-anchor="middle" fill="currentColor" font-size="18">×</text><path d="M 171 20 H 165 V 90 H 171 M 239 20 H 245 V 90 H 239" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="187" y="48" text-anchor="middle" fill="var(--color-brand-orange)" font-size="16" font-weight="700">5</text><text x="223" y="48" text-anchor="middle" fill="currentColor" font-size="16">6</text><text x="187" y="78" text-anchor="middle" fill="var(--color-brand-orange)" font-size="16" font-weight="700">7</text><text x="223" y="78" text-anchor="middle" fill="currentColor" font-size="16">8</text><text x="270" y="60" text-anchor="middle" fill="currentColor" font-size="18">=</text><path d="M 298 20 H 292 V 90 H 298 M 366 20 H 372 V 90 H 366" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="314" y="48" text-anchor="middle" fill="var(--color-brand-blue)" font-size="16" font-weight="700">31</text><text x="350" y="48" text-anchor="middle" fill="currentColor" font-size="16">36</text><text x="314" y="78" text-anchor="middle" fill="currentColor" font-size="16">33</text><text x="350" y="78" text-anchor="middle" fill="currentColor" font-size="16">38</text><text x="73" y="112" text-anchor="middle" fill="currentColor" font-size="13">A</text><text x="205" y="112" text-anchor="middle" fill="currentColor" font-size="13">B</text><text x="332" y="112" text-anchor="middle" fill="currentColor" font-size="13">C</text></svg><figcaption class="mt-2 text-center text-xs text-brand-text-muted">Row 1 of A meets column 1 of B: (2 × 5) + (3 × 7) = 31.</figcaption></figure>
 
 ### Step 2: Calculate Entry $C_{12}$ (Row 1 of $A$ $\cdot$ Column 2 of $B$)
 

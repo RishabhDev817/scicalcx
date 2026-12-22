@@ -3,7 +3,7 @@ title: "Solving Quadratic Equations Step by Step"
 seoTitle: "Quadratic Formula: Discriminant, Roots & Examples"
 description: "Solve quadratic equations with the quadratic formula, inspect the discriminant for real or complex roots, and check worked examples."
 pubDate: 2026-07-28
-updatedDate: 2026-09-21
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Algebra & Scientific Computation"
 readTime: "9 min read"
@@ -153,6 +153,8 @@ $$y = ax^2 + bx + c$$
 
 * If $a > 0$, the parabola opens upward (possessing an absolute minimum).
 * If $a < 0$, the parabola opens downward (possessing an absolute maximum).
+
+<figure class="my-6 text-brand-text"><svg viewBox="0 0 400 240" class="w-full max-w-md mx-auto" role="img" aria-label="Parabola y equals 2x squared minus 7x plus 3 crossing the x-axis at 0.5 and 3 with its vertex at (1.75, minus 3.125)"><line x1="15.0" y1="130.0" x2="390.0" y2="130.0" stroke="var(--color-brand-text-dim)" stroke-width="1.5"/><line x1="50.0" y1="10.0" x2="50.0" y2="230.0" stroke="var(--color-brand-text-dim)" stroke-width="1.5"/><polyline fill="none" stroke="var(--color-brand-blue)" stroke-width="2.5" points="41.5,33.3 45.8,42.8 50.0,52.0 54.2,61.0 58.5,69.7 62.8,78.1 67.0,86.3 71.2,94.2 75.5,101.9 79.8,109.3 84.0,116.5 88.2,123.4 92.5,130.0 96.8,136.4 101.0,142.5 105.2,148.3 109.5,153.9 113.8,159.2 118.0,164.3 122.3,169.1 126.5,173.7 130.8,178.0 135.0,182.0 139.2,185.8 143.5,189.3 147.8,192.5 152.0,195.5 156.2,198.2 160.5,200.7 164.8,202.9 169.0,204.9 173.2,206.6 177.5,208.0 181.8,209.2 186.0,210.1 190.2,210.7 194.5,211.1 198.8,211.2 203.0,211.1 207.2,210.7 211.5,210.1 215.8,209.2 220.0,208.0 224.2,206.6 228.5,204.9 232.8,202.9 237.0,200.7 241.2,198.2 245.5,195.5 249.8,192.5 254.0,189.3 258.2,185.8 262.5,182.0 266.8,178.0 271.0,173.7 275.2,169.1 279.5,164.3 283.8,159.2 288.0,153.9 292.2,148.3 296.5,142.5 300.8,136.4 305.0,130.0 309.2,123.4 313.5,116.5 317.8,109.3 322.0,101.9 326.2,94.2 330.5,86.3 334.8,78.1 339.0,69.7 343.2,61.0 347.5,52.0 351.8,42.8 356.0,33.3"/><line x1="198.8" y1="20.0" x2="198.8" y2="211.2" stroke="var(--color-brand-text-dim)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="92.5" cy="130.0" r="5" fill="var(--color-brand-blue)"/><circle cx="305.0" cy="130.0" r="5" fill="var(--color-brand-blue)"/><circle cx="198.8" cy="211.2" r="5" fill="var(--color-brand-orange)"/><text x="100.5" y="122" text-anchor="start" fill="currentColor" font-size="12">x = 0.5</text><text x="297" y="122" text-anchor="end" fill="currentColor" font-size="12">x = 3</text><text x="208.75" y="225.25" text-anchor="start" fill="var(--color-brand-orange)" font-size="12">vertex (1.75, −3.125)</text><text x="204.75" y="32" text-anchor="start" fill="var(--color-brand-text-dim)" font-size="12">x = 1.75</text></svg><figcaption class="mt-2 text-center text-xs text-brand-text-muted">Case 1 as a graph: y = 2x² − 7x + 3. The axis of symmetry sits halfway between the roots.</figcaption></figure>
 
 ### The Vertex Formula
 The highest or lowest turning point of the parabola, known as the **vertex**, occurs on the axis of symmetry:

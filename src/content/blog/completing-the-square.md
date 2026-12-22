@@ -2,7 +2,7 @@
 title: "Completing the Square, Step by Step"
 description: "Learn how to complete the square to solve quadratic equations and rewrite parabolas in vertex form, with worked examples and practice."
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Algebra"
 readTime: "7 min read"
@@ -48,6 +48,8 @@ $$x^2 + 6x + 9 = 7 + 9 = 16$$
 3. Factor the left side: $(x + 3)^2 = 16$.
 4. Take square roots: $x + 3 = \pm 4$.
 5. Solve both branches: $x = -3 + 4 = 1$ or $x = -3 - 4 = -7$.
+
+<figure class="my-6 text-brand-text"><svg viewBox="0 0 400 220" class="w-full max-w-md mx-auto" role="img" aria-label="A square of area x squared with two strips of area 3x and a missing corner of area 9, together forming a square with side x plus 3"><rect x="110" y="30" width="110" height="110" fill="var(--color-brand-blue)" fill-opacity="0.18" stroke="var(--color-brand-blue)" stroke-width="1.5"/><text x="165" y="90" text-anchor="middle" fill="currentColor" font-size="13">x²</text><rect x="220" y="30" width="55" height="110" fill="var(--color-brand-blue)" fill-opacity="0.1" stroke="var(--color-brand-blue)" stroke-width="1.5"/><text x="247.5" y="90" text-anchor="middle" fill="currentColor" font-size="13">3x</text><rect x="110" y="140" width="110" height="55" fill="var(--color-brand-blue)" fill-opacity="0.1" stroke="var(--color-brand-blue)" stroke-width="1.5"/><text x="165" y="172.5" text-anchor="middle" fill="currentColor" font-size="13">3x</text><rect x="220" y="140" width="55" height="55" fill="var(--color-brand-orange)" fill-opacity="0.25" stroke="var(--color-brand-orange)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="247.5" y="172.5" text-anchor="middle" fill="currentColor" font-size="13">9</text><text x="165" y="22" text-anchor="middle" fill="currentColor" font-size="13">x</text><text x="247.5" y="22" text-anchor="middle" fill="currentColor" font-size="13">3</text><text x="98" y="90" text-anchor="middle" fill="currentColor" font-size="13">x</text><text x="98" y="172" text-anchor="middle" fill="currentColor" font-size="13">3</text></svg><figcaption class="mt-2 text-center text-xs text-brand-text-muted">x² + 6x is a square with a corner missing. Adding 3² = 9 completes it to (x + 3)².</figcaption></figure>
 
 ### Example 2: Odd middle coefficient
 
@@ -143,5 +145,11 @@ If $(x + 2)^2 = -5$, there are no real solutions because the square of any real 
 
 **Why use completing the square if factoring is faster?**
 Factoring only works cleanly for rational roots, whereas completing the square works for every quadratic—including irrational roots and vertex-form conversions.
+
+## References and further reading
+
+* **OpenStax College Algebra 2e** — [Quadratic Equations (Section 2.5)](https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations): Compares the main methods for solving quadratics.
+* **NIST Digital Library of Mathematical Functions** — [Zeros of Polynomials (Section 1.11)](https://dlmf.nist.gov/1.11): Reference formulas for quadratic equations.
+* **Wolfram MathWorld** — [Completing the Square](https://mathworld.wolfram.com/CompletingtheSquare.html): The general identity.
 
 **Related links:** [Quadratic Formula Guide](/blog/quadratic-formula/) · [Graphing Calculator](/graphing/) · [System of Two Equations](/blog/system-of-two-equations/)

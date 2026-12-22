@@ -3,7 +3,7 @@ title: "Essential Derivative Rules in Calculus"
 seoTitle: "Derivative Rules: Formulas, Proofs & Examples"
 description: "Master power, product, quotient, and chain rules in calculus with clear formulas, step-by-step proofs, and worked examples."
 pubDate: 2026-07-27
-updatedDate: 2026-09-21
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Calculus & Analysis"
 readTime: "11 min read"
@@ -30,6 +30,8 @@ Where:
 * $h$ = a small incremental change in the input $x$ ($\Delta x$)
 * $\frac{f(x+h) - f(x)}{h}$ = the difference quotient representing the slope of a secant line between $(x, f(x))$ and $(x+h, f(x+h))$
 * $\lim_{h \to 0}$ = the limit as the distance $h$ shrinks toward zero, turning the secant slope into the tangent slope
+
+<figure class="my-6 text-brand-text"><svg viewBox="0 0 400 230" class="w-full max-w-md mx-auto" role="img" aria-label="Parabola y equals x squared with a secant line through (1, 1) and (2, 4) of slope 3 and the tangent line at (1, 1) of slope 2"><line x1="10.0" y1="200.0" x2="390.0" y2="200.0" stroke="var(--color-brand-text-dim)" stroke-width="1.5"/><line x1="80.0" y1="10.0" x2="80.0" y2="220.0" stroke="var(--color-brand-text-dim)" stroke-width="1.5"/><polyline fill="none" stroke="var(--color-brand-blue)" stroke-width="2.5" points="16.0,177.0 20.0,179.8 24.0,182.4 28.0,184.8 32.0,187.0 36.0,189.1 40.0,191.0 44.0,192.7 48.0,194.2 52.0,195.6 56.0,196.8 60.0,197.8 64.0,198.6 68.0,199.2 72.0,199.6 76.0,199.9 80.0,200.0 84.0,199.9 88.0,199.6 92.0,199.2 96.0,198.6 100.0,197.8 104.0,196.8 108.0,195.6 112.0,194.2 116.0,192.7 120.0,191.0 124.0,189.1 128.0,187.0 132.0,184.8 136.0,182.4 140.0,179.8 144.0,177.0 148.0,174.0 152.0,170.8 156.0,167.5 160.0,164.0 164.0,160.3 168.0,156.4 172.0,152.4 176.0,148.2 180.0,143.7 184.0,139.2 188.0,134.4 192.0,129.4 196.0,124.3 200.0,119.0 204.0,113.5 208.0,107.8 212.0,102.0 216.0,96.0 220.0,89.7 224.0,83.4 228.0,76.8 232.0,70.0 236.0,63.1 240.0,56.0 244.0,48.7 248.0,41.2 252.0,33.6"/><line x1="116.0" y1="223.4" x2="276.0" y2="7.4" stroke="var(--color-brand-text-dim)" stroke-width="2" stroke-dasharray="4 4"/><line x1="112.0" y1="207.2" x2="304.0" y2="34.4" stroke="var(--color-brand-orange)" stroke-width="2"/><circle cx="160.0" cy="164.0" r="5" fill="var(--color-brand-orange)"/><circle cx="240.0" cy="56.0" r="5" fill="var(--color-brand-blue)"/><text x="152" y="154" text-anchor="end" fill="currentColor" font-size="12">(1, 1)</text><text x="230" y="50" text-anchor="end" fill="currentColor" font-size="12">(2, 4)</text><text x="272" y="92" text-anchor="start" fill="var(--color-brand-orange)" font-size="12">tangent, slope 2</text><text x="268" y="11.4" text-anchor="end" fill="var(--color-brand-text-dim)" font-size="12">secant, slope 3</text></svg><figcaption class="mt-2 text-center text-xs text-brand-text-muted">For f(x) = x², the secant from x = 1 to x = 2 has slope 3. As h shrinks to 0, it turns into the tangent, whose slope is f′(1) = 2.</figcaption></figure>
 
 ---
 

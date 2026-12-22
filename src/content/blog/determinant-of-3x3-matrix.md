@@ -2,13 +2,13 @@
 title: "How to Find the Determinant of a 3x3 Matrix"
 description: "Learn cofactor expansion to compute 3x3 matrix determinants step by step, with three worked examples, sign rules, and practice problems."
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Linear Algebra"
 readTime: "6 min read"
 calculatorUrl: "/matrix"
 calculatorLabel: "SciCalcX Matrix Algebra"
-related: ["how-to-find-matrix-determinant-and-inverse", "matrix-multiplication", "inverse-of-2x2-and-3x3-matrix"]
+related: ["inverse-of-2x2-and-3x3-matrix", "matrix-multiplication", "system-of-two-equations"]
 tags: ["Linear Algebra", "Matrices", "Determinant", "3x3 Matrix"]
 ---
 
@@ -58,6 +58,8 @@ Expand along row 1:
 * First term ($+$): $1(4 \cdot 6 - 5 \cdot 0) = 1(24) = 24$.
 * Second term ($-$): $-2(0 \cdot 6 - 5 \cdot 1) = -2(-5) = 10$.
 * Third term ($+$): $+3(0 \cdot 0 - 4 \cdot 1) = 3(-4) = -12$.
+
+<figure class="my-6 text-brand-text"><svg viewBox="0 0 400 170" class="w-full max-w-md mx-auto" role="img" aria-label="The same 3 by 3 matrix shown three times, each highlighting one entry of row 1 and the 2 by 2 minor left after removing its row and column"><text x="28" y="34" text-anchor="middle" fill="var(--color-brand-orange)" font-size="15" font-weight="700">1</text><text x="60" y="34" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">2</text><text x="92" y="34" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">3</text><text x="28" y="64" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">0</text><rect x="45" y="45" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="15">4</text><rect x="77" y="45" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="92" y="64" text-anchor="middle" fill="currentColor" font-size="15">5</text><text x="28" y="94" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">1</text><rect x="45" y="75" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="60" y="94" text-anchor="middle" fill="currentColor" font-size="15">0</text><rect x="77" y="75" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="92" y="94" text-anchor="middle" fill="currentColor" font-size="15">6</text><text x="168" y="34" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">1</text><text x="200" y="34" text-anchor="middle" fill="var(--color-brand-orange)" font-size="15" font-weight="700">2</text><text x="232" y="34" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">3</text><rect x="153" y="45" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="168" y="64" text-anchor="middle" fill="currentColor" font-size="15">0</text><text x="200" y="64" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">4</text><rect x="217" y="45" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="232" y="64" text-anchor="middle" fill="currentColor" font-size="15">5</text><rect x="153" y="75" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="168" y="94" text-anchor="middle" fill="currentColor" font-size="15">1</text><text x="200" y="94" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">0</text><rect x="217" y="75" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="232" y="94" text-anchor="middle" fill="currentColor" font-size="15">6</text><text x="308" y="34" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">1</text><text x="340" y="34" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">2</text><text x="372" y="34" text-anchor="middle" fill="var(--color-brand-orange)" font-size="15" font-weight="700">3</text><rect x="293" y="45" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="308" y="64" text-anchor="middle" fill="currentColor" font-size="15">0</text><rect x="325" y="45" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="340" y="64" text-anchor="middle" fill="currentColor" font-size="15">4</text><text x="372" y="64" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">5</text><rect x="293" y="75" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="308" y="94" text-anchor="middle" fill="currentColor" font-size="15">1</text><rect x="325" y="75" width="30" height="28" fill="var(--color-brand-blue)" fill-opacity="0.18"/><text x="340" y="94" text-anchor="middle" fill="currentColor" font-size="15">0</text><text x="372" y="94" text-anchor="middle" fill="var(--color-brand-text-dim)" font-size="15" opacity="0.6">6</text><text x="60" y="130" text-anchor="middle" fill="currentColor" font-size="13">+1 × (24)</text><text x="200" y="130" text-anchor="middle" fill="currentColor" font-size="13">−2 × (−5)</text><text x="340" y="130" text-anchor="middle" fill="currentColor" font-size="13">+3 × (−4)</text><text x="60" y="152" text-anchor="middle" fill="var(--color-brand-blue)" font-size="13">= 24</text><text x="200" y="152" text-anchor="middle" fill="var(--color-brand-blue)" font-size="13">= 10</text><text x="340" y="152" text-anchor="middle" fill="var(--color-brand-blue)" font-size="13">= −12</text></svg><figcaption class="mt-2 text-center text-xs text-brand-text-muted">Each row 1 entry (orange) multiplies the 2×2 minor left after removing its row and column (blue).</figcaption></figure>
 
 Sum them: $\det(B) = 24 + 10 - 12 = 22$.
 
@@ -135,5 +137,11 @@ It means the three column vectors lie on the same plane (or line), squashing 3D 
 
 **Can I find determinants for $4 \times 4$ or $5 \times 5$ matrices on SciCalcX?**
 Yes. Switch Matrix A or B up to `5×5` on the [Matrix Calculator](/matrix/) to compute larger determinants directly.
+
+## References and further reading
+
+* **OpenStax College Algebra 2e** — [Solving Systems with Cramer's Rule (Section 7.8)](https://openstax.org/books/college-algebra-2e/pages/7-8-solving-systems-with-cramers-rule): Uses 2×2 and 3×3 determinants to solve systems.
+* **Wolfram MathWorld** — [Determinant Expansion by Minors](https://mathworld.wolfram.com/DeterminantExpansionbyMinors.html): The general cofactor expansion.
+* **MIT OpenCourseWare 18.06SC** — [Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/): Full free course with lectures and problem sets.
 
 **Related links:** [Inverse of a 2x2 and 3x3 Matrix](/blog/inverse-of-2x2-and-3x3-matrix/) · [Matrix Multiplication](/blog/matrix-multiplication/) · [System of Two Equations](/blog/system-of-two-equations/)

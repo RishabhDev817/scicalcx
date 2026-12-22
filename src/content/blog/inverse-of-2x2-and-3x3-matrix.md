@@ -1,14 +1,14 @@
 ---
 title: "How to Find the Inverse of a 2x2 and 3x3 Matrix"
-description: "Learn how to invert 2x2 matrices with the adjugate formula and 3x3 matrices using Gauss-Jordan row reduction, with worked examples and practice."
+description: "Invert 2x2 matrices by formula and 3x3 matrices by Gauss-Jordan or the adjugate method, with worked examples, checks and practice problems."
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Linear Algebra"
 readTime: "8 min read"
 calculatorUrl: "/matrix"
 calculatorLabel: "SciCalcX Matrix Algebra"
-related: ["determinant-of-3x3-matrix", "how-to-find-matrix-determinant-and-inverse", "system-of-two-equations"]
+related: ["determinant-of-3x3-matrix", "matrix-multiplication", "system-of-two-equations"]
 tags: ["Linear Algebra", "Matrix Inverse", "Gauss-Jordan", "2x2 Matrix", "3x3 Matrix"]
 ---
 
@@ -41,6 +41,15 @@ For $3 \times 3$ matrices, row reduction is cleaner and less error-prone than co
 2. Use elementary row operations to turn the left half ($A$) into $I_3$, working column by column from left to right.
 3. Make each pivot equal to $1$, then eliminate all entries above and below that pivot to $0$.
 4. Once the left side becomes $I_3$, the right side is $A^{-1}$.
+
+## Method 3: The $3 \times 3$ adjugate method
+
+When the determinant is a small whole number, the adjugate method avoids fractions until the last step:
+
+1. Compute $\det(A)$. Stop if it equals $0$.
+2. Find all nine cofactors $C_{ij} = (-1)^{i+j} M_{ij}$, where $M_{ij}$ is the $2 \times 2$ determinant left after deleting row $i$ and column $j$.
+3. Transpose the cofactor matrix to get the adjugate, $\operatorname{adj}(A)$.
+4. Divide every entry by $\det(A)$: $A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A)$.
 
 ## Worked examples
 
@@ -96,8 +105,24 @@ Check whether $D = \begin{pmatrix} 6 & 3 \\ 4 & 2 \end{pmatrix}$ has an inverse.
 
 Compute $\det(D) = 6(2) - 3(4) = 12 - 12 = 0$. Because dividing by $0$ is undefined, $D^{-1}$ does not exist. Column 1 is exactly double column 2, so the matrix collapses 2D space onto a single line.
 
+### Example 5: $3 \times 3$ inverse by the adjugate method
+
+Invert $E = \begin{pmatrix} 2 & 1 & 3 \\ 0 & 4 & 1 \\ 1 & 2 & 2 \end{pmatrix}$.
+
+* **Determinant**: $2(8 - 2) - 1(0 - 1) + 3(0 - 4) = 12 + 1 - 12 = 1$.
+* **Cofactors, row 1**: $+(8 - 2) = 6$, $-(0 - 1) = 1$, $+(0 - 4) = -4$.
+* **Cofactors, row 2**: $-(2 - 6) = 4$, $+(4 - 3) = 1$, $-(4 - 1) = -3$.
+* **Cofactors, row 3**: $+(1 - 12) = -11$, $-(2 - 0) = -2$, $+(8 - 0) = 8$.
+
+Transpose the cofactors and divide by $\det(E) = 1$:
+
+$$E^{-1} = \begin{pmatrix} 6 & 4 & -11 \\ 1 & 1 & -2 \\ -4 & -3 & 8 \end{pmatrix}$$
+
+Check row 1 of $E$ against column 1 of $E^{-1}$: $2(6) + 1(1) + 3(-4) = 1$.
+
 ## Common mistakes
 
+* **Skipping the transpose in the adjugate method**: Dividing the cofactor matrix by $\det(A)$ without transposing it gives $(A^{-1})^T$, not $A^{-1}$.
 * **Negating the main diagonal instead of the off-diagonal**: In a $2 \times 2$ inverse, swap $a$ and $d$ without changing their signs, and negate $b$ and $c$ without swapping their positions.
 * **Forgetting to apply row operations to the right half**: Every operation in Gauss-Jordan elimination must act across all six columns of $\big[\,A \mid I\,\big]$.
 * **Dividing before checking $\det(A) \neq 0$**: Always evaluate the determinant first so you do not waste time reducing a singular matrix.
@@ -132,5 +157,11 @@ No. Reversing two steps requires undoing the second step first, so $(AB)^{-1} = 
 
 **Which method is faster for $4 \times 4$ matrices?**
 Gauss-Jordan row reduction scales much faster than cofactor adjugates for $4 \times 4$ and $5 \times 5$ matrices.
+
+## References and further reading
+
+* **OpenStax College Algebra 2e** — [Solving Systems with Inverses (Section 7.7)](https://openstax.org/books/college-algebra-2e/pages/7-7-solving-systems-with-inverses): Finds inverses and uses them to solve systems.
+* **Wolfram MathWorld** — [Matrix Inverse](https://mathworld.wolfram.com/MatrixInverse.html): Formulas for 2×2 and 3×3 inverses.
+* **MIT OpenCourseWare 18.06SC** — [Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/): Full free course with lectures and problem sets.
 
 **Related links:** [Determinant of a 3x3 Matrix](/blog/determinant-of-3x3-matrix/) · [How to Solve a System of Two Equations](/blog/system-of-two-equations/) · [Matrix Multiplication](/blog/matrix-multiplication/)

@@ -2,6 +2,7 @@
 title: "How to Differentiate Polynomials"
 description: "Differentiate polynomial sums and powers of x step by step using the power rule, with three worked examples and common mistakes."
 pubDate: 2026-12-16
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Calculus & Analysis"
 readTime: "5 min read"
@@ -109,3 +110,10 @@ Before moving on to the next problem, scan your answer with two quick checks: fi
 Open the first worked example directly in the step-by-step derivative solver to inspect every rule and test your own polynomials:
 
 <a href="/calculus/?d=3x%5E2%2B2x-1" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-orange text-brand-black font-mono text-xs font-bold hover:bg-brand-orange-hover transition-colors no-underline">Try 3x^2 + 2x - 1 in the Calculus Calculator →</a>
+
+---
+
+## References and further reading
+
+* **OpenStax Calculus Volume 1** — [Differentiation Rules (Section 3.3)](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules): Derives the power, sum and constant multiple rules.
+* **Wolfram MathWorld** — [Power Rule](https://mathworld.wolfram.com/PowerRule.html): Statement of the rule.

@@ -2,7 +2,7 @@
 title: "Degrees and Radians: Converting and Calculators"
 description: "Learn how to convert between degrees and radians, why calculus uses radians, and how DEG vs RAD mode changes calculator answers."
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-22
 author: "SciCalcX"
 category: "Trigonometry"
 readTime: "7 min read"
@@ -156,5 +156,11 @@ $1\text{ radian} = \frac{180}{\pi} \approx 57.2957795^\circ$.
 
 **Does the Unit Converter also convert angles?**
 The [SciCalcX Converter](/converter/) focuses on length, mass, temperature, speed, area, volume, time, data, and currency; use `x * pi / 180` or `x * 180 / pi` on the [Scientific Calculator](/).
+
+## References and further reading
+
+* **OpenStax Precalculus 2e** — [Angles (Section 5.1)](https://openstax.org/books/precalculus-2e/pages/5-1-angles): Angle measure and conversion, with exercises.
+* **NIST Guide to the SI** — [Chapter 4: SI Units and Prefixes](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes): The official status of the radian as an SI unit.
+* **Wolfram MathWorld** — [Radian](https://mathworld.wolfram.com/Radian.html): Definition of the radian.
 
 **Related links:** [Scientific Calculator](/) · [Graphing Calculator](/graphing/) · [Chain Rule Explained](/blog/chain-rule-explained/)
